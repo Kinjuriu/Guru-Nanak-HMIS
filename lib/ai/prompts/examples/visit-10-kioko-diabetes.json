@@ -1,0 +1,36 @@
+{
+  "about": "Diabetes review, mostly Kiswahili with an older patient.",
+  "patient": {
+    "age": 67,
+    "sex": "M",
+    "allergies": [
+      "aspirin"
+    ],
+    "current_medicines": [
+      "Metformin 500 mg twice daily"
+    ],
+    "conditions": [
+      "Type 2 diabetes"
+    ],
+    "triage_vitals": {
+      "bp": "138/84",
+      "pulse": 78,
+      "weight_kg": 81,
+      "random_glucose": 13.6
+    }
+  },
+  "transcript": [
+    "Doctor: Shikamoo Mzee Kioko. Nitarekodi mazungumzo yetu ili niandike ripoti. Ni sawa?",
+    "Patient: Marahaba daktari. Ni sawa.",
+    "Doctor: Hali yako ikoje tangu mara ya mwisho?",
+    "Patient: Niko sawa, lakini nakojoa sana usiku na nina kiu mara kwa mara.",
+    "Doctor: Unameza metformin kila siku, asubuhi na jioni?",
+    "Patient: Asubuhi tu. Jioni nasahau.",
+    "Doctor: Sukari yako leo ni 13.6, iko juu. Miguu yako, kuna vidonda au ganzi?",
+    "Patient: Ganzi kidogo kwenye vidole.",
+    "Doctor: Let me check the feet. No ulcers, sensation reduced in both big toes.",
+    "Doctor: Meza metformin asubuhi na jioni kila siku, 500 milligrams. Tutapima HbA1c leo.",
+    "Doctor: Rudi baada ya mwezi mmoja tuangalie matokeo.",
+    "Patient: Asante sana daktari."
+  ]
+}

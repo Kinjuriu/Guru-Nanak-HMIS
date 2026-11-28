@@ -1,0 +1,29 @@
+{
+  "about": "Doctor plans amoxicillin for a patient with a recorded penicillin allergy. The note must flag the clash.",
+  "patient": {
+    "age": 41,
+    "sex": "M",
+    "allergies": [
+      "penicillin"
+    ],
+    "current_medicines": [],
+    "conditions": [],
+    "triage_vitals": {
+      "temp": 38.2,
+      "pulse": 96,
+      "bp": "128/82"
+    }
+  },
+  "transcript": [
+    "Doctor: Good afternoon Peter. I'll record this for my notes.",
+    "Patient: Sawa.",
+    "Doctor: What brings you in?",
+    "Patient: My throat has been very painful for four days, and it's hard to swallow.",
+    "Doctor: Any cough or runny nose?",
+    "Patient: No cough.",
+    "Doctor: Open your mouth. Tonsils are swollen with white patches. Neck glands are tender. Temperature 38.2.",
+    "Doctor: This looks like bacterial tonsillitis. I'll give you amoxicillin 500 milligrams three times a day for ten days, and paracetamol for the pain.",
+    "Doctor: Drink warm fluids. Come back if you can't swallow water or if it's not better in three days.",
+    "Patient: Thank you."
+  ]
+}

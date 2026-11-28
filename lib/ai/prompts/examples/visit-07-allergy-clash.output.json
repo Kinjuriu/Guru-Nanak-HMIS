@@ -1,0 +1,29 @@
+{
+  "complaint": "Painful throat for four days with difficulty swallowing.",
+  "history": "41-year-old man with a sore throat for four days and difficulty swallowing. No cough. Runny nose was asked about but not answered. Known penicillin allergy per patient record. No current medicines or chronic conditions recorded.",
+  "examination": "Triage readings: temperature 38.2°C, pulse 96, BP 128/82. Clinician confirmed temperature 38.2. Tonsils swollen with white patches. Tender neck glands.",
+  "assessment": "Bacterial tonsillitis, as stated by clinician.",
+  "plan": "Amoxicillin 500 mg three times a day for ten days. Paracetamol for pain. Warm fluids advised. Return if unable to swallow water or not improved in three days.",
+  "orders": [
+    {
+      "kind": "prescription",
+      "detail": "Amoxicillin 500 mg three times a day for 10 days"
+    },
+    {
+      "kind": "prescription",
+      "detail": "Paracetamol for pain (dose and frequency not stated)"
+    },
+    {
+      "kind": "follow_up",
+      "detail": "Return if unable to swallow water or not better in 3 days"
+    }
+  ],
+  "gaps": [
+    "Allergy clash: amoxicillin prescribed but patient has a recorded penicillin allergy (amoxicillin is a penicillin). Review before approving.",
+    "Allergies not asked about during the consultation.",
+    "Paracetamol dose and frequency not stated.",
+    "Runny nose asked about but patient's answer not recorded.",
+    "Respiratory rate and oxygen saturation not mentioned in recording."
+  ],
+  "language_detected": "mixed"
+}

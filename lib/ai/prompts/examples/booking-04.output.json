@@ -1,0 +1,11 @@
+{
+  "service_code": "MAT",
+  "preferred_day": "2026-11-30",
+  "preferred_time": "any",
+  "for_whom": "self",
+  "patient_name": null,
+  "reason": "antenatal visit, six months pregnant; asked for any day this week, first possible day used",
+  "urgent": false,
+  "language": "sw",
+  "confidence": 0.8
+}

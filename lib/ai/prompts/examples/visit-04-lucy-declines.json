@@ -1,0 +1,32 @@
+{
+  "about": "Blood pressure follow-up. Patient declines a new tablet.",
+  "patient": {
+    "age": 52,
+    "sex": "F",
+    "allergies": [],
+    "current_medicines": [
+      "Hydrochlorothiazide 25 mg daily"
+    ],
+    "conditions": [
+      "Hypertension"
+    ],
+    "triage_vitals": {
+      "bp": "158/98",
+      "pulse": 74,
+      "weight_kg": 78
+    }
+  },
+  "transcript": [
+    "Doctor: Good morning Lucy. I'll record this so I can write the notes, is that alright?",
+    "Patient: Yes, that's fine.",
+    "Doctor: How have you been since we added the water tablet last month?",
+    "Patient: I take it every morning. I go to the toilet a lot, but I'm okay. No headaches.",
+    "Doctor: Your pressure today is 158 over 98. It's better than last time, 162 over 100, but still not where we want it.",
+    "Doctor: I'd like to add a second tablet, amlodipine 5 milligrams once a day.",
+    "Patient: Doctor, honestly I can't afford another tablet this month. Can we wait?",
+    "Doctor: I understand. Then let's work on salt and walking for now. Cut down salt, no adding salt at the table, and walk thirty minutes most days.",
+    "Patient: I can do that.",
+    "Doctor: Keep taking the hydrochlorothiazide. Come back in four weeks and we'll check again. If it's still high, we'll talk about the amlodipine again.",
+    "Patient: Thank you, doctor."
+  ]
+}

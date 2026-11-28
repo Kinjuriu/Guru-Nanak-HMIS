@@ -1,0 +1,26 @@
+{
+  "complaint": "Cough for three days with fever at night, reported by the mother.",
+  "history": "7-year-old girl brought by her mother with a 3-day cough, worse at night, and fever at night. She did not eat well yesterday. The mother reports no difficulty breathing, no vomiting and no diarrhoea.",
+  "examination": "Triage readings: temperature 38.4 °C, pulse 118/min, respiratory rate 28/min, weight 20 kg. Chest clear on both sides with no crackles and no wheeze. Throat red. Ears normal.",
+  "assessment": "Viral upper respiratory tract infection. The clinician stated that antibiotics are not needed at this time.",
+  "plan": "Paracetamol syrup for three days and plenty of fluids. The mother was advised to bring the child back if she has difficulty breathing or if the fever does not settle after three days.",
+  "orders": [
+    {
+      "kind": "prescription",
+      "detail": "Paracetamol syrup 10 ml three times a day for 3 days"
+    },
+    {
+      "kind": "follow_up",
+      "detail": "Return to hospital if difficulty breathing or fever persists beyond 3 days"
+    }
+  ],
+  "gaps": [
+    "Allergies not asked about in recording (patient context lists none); confirm with mother",
+    "Paracetamol syrup strength (mg/5 ml) not stated; confirm the 10 ml dose against weight of 20 kg",
+    "Oxygen saturation not recorded",
+    "Triage pulse 118 and respiratory rate 28 not commented on by clinician",
+    "Duration of fever not stated",
+    "Medicines already given at home not asked about"
+  ],
+  "language_detected": "mixed"
+}

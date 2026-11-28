@@ -1,0 +1,31 @@
+{
+  "about": "Paediatrics, mother speaks Kiswahili, doctor mixes. Child with cough and fever.",
+  "patient": {
+    "age": 7,
+    "sex": "F",
+    "allergies": [],
+    "current_medicines": [],
+    "conditions": [],
+    "triage_vitals": {
+      "temp": 38.4,
+      "pulse": 118,
+      "weight_kg": 20,
+      "resp_rate": 28
+    }
+  },
+  "transcript": [
+    "Doctor: Hujambo Amina. Mama, tunarekodi mazungumzo haya kwa ajili ya kuandika ripoti. Ni sawa?",
+    "Mother: Ndiyo, ni sawa.",
+    "Doctor: Shida ni nini?",
+    "Mother: Amekuwa akikohoa kwa siku tatu, na usiku ana homa. Jana hakula vizuri.",
+    "Doctor: Is she breathing fast or struggling to breathe? Anapumua kwa shida?",
+    "Mother: Hapana, ila kikohozi ni kingi usiku.",
+    "Doctor: Any vomiting or diarrhoea? Anatapika au kuharisha?",
+    "Mother: Hapana.",
+    "Doctor: Okay, let me listen to the chest. Chest is clear on both sides, no crackles, no wheeze. Throat is red. Ears are fine.",
+    "Doctor: Temperature from triage is 38.4. I think this is a viral upper respiratory infection. Hakuna haja ya antibiotics sasa.",
+    "Doctor: Give paracetamol syrup, 10 ml three times a day for three days. Mpe maji mengi.",
+    "Doctor: Kama atapumua kwa shida, au homa haishuki baada ya siku tatu, mrudishe hospitali.",
+    "Mother: Asante daktari."
+  ]
+}

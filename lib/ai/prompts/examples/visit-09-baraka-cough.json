@@ -1,0 +1,28 @@
+{
+  "about": "Paediatrics in English with the father.",
+  "patient": {
+    "age": 5,
+    "sex": "M",
+    "allergies": [],
+    "current_medicines": [],
+    "conditions": [],
+    "triage_vitals": {
+      "temp": 37.2,
+      "pulse": 104,
+      "resp_rate": 24,
+      "weight_kg": 18
+    }
+  },
+  "transcript": [
+    "Doctor: Hello Baraka. Mr Wekesa, I'll record our chat for the notes, is that okay?",
+    "Father: Yes, no problem.",
+    "Doctor: What's been happening?",
+    "Father: He's had a cough for a week. No fever now, but he coughs at night and after running.",
+    "Doctor: Any wheezing, a whistling sound when he breathes? Anyone at home with asthma?",
+    "Father: Yes, sometimes a whistle at night. His mother has asthma.",
+    "Doctor: Let me listen. There's a mild wheeze on both sides. Breathing is not fast.",
+    "Doctor: This could be early asthma triggered by a cold. I'll give a salbutamol inhaler with a spacer, two puffs when he coughs or wheezes, up to four times a day.",
+    "Doctor: Come back in two weeks so we can see how he's doing.",
+    "Father: Thank you."
+  ]
+}

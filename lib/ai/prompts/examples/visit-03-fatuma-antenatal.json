@@ -1,0 +1,33 @@
+{
+  "about": "Maternity clinic, mostly Kiswahili with some English.",
+  "patient": {
+    "age": 42,
+    "sex": "F",
+    "allergies": [],
+    "current_medicines": [
+      "Ferrous sulphate and folic acid daily"
+    ],
+    "conditions": [
+      "Pregnancy, 28 weeks"
+    ],
+    "triage_vitals": {
+      "bp": "124/80",
+      "pulse": 84,
+      "weight_kg": 71
+    }
+  },
+  "transcript": [
+    "Doctor: Habari Fatuma, karibu. Tutarekodi mazungumzo, ni sawa?",
+    "Patient: Ndiyo daktari.",
+    "Doctor: Unajisikiaje leo? Mtoto anacheza vizuri?",
+    "Patient: Ninajisikia vizuri. Mtoto anacheza sana, hasa usiku.",
+    "Doctor: Kuna maumivu ya kichwa, kuvimba miguu, au damu kutoka?",
+    "Patient: Hapana. Miguu inavimba kidogo jioni tu.",
+    "Doctor: Unakunywa zile dawa za damu kila siku?",
+    "Patient: Ndiyo, kila asubuhi.",
+    "Doctor: Pressure is 124 over 80, that is fine. Let me check the tummy. Fundal height is 28 centimetres, fetal heart rate 142, normal.",
+    "Doctor: Kila kitu kiko sawa. Endelea na dawa za damu. Tutapima damu leo kuangalia kiwango cha hemoglobin.",
+    "Doctor: Rudi baada ya wiki nne. Kama utaona damu au maumivu makali ya kichwa, njoo mara moja.",
+    "Patient: Sawa, asante."
+  ]
+}
