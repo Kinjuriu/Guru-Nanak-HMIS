@@ -10,3 +10,23 @@ __pycache__/
 .venv/
 .DS_Store
 supabase/.temp/
+
+# Next.js and TypeScript build output
+next-env.d.ts
+*.tsbuildinfo
+/build/
+
+# Serwist generated service worker
+public/sw.js
+public/sw.js.map
+public/swe-worker-*.js
+
+# Logs, test output, editors
+*.log
+npm-debug.log*
+coverage/
+.pytest_cache/
+.vscode/*
+!.vscode/extensions.json
+.idea/
+Thumbs.db
