@@ -6,7 +6,9 @@ Paste everything below the line into Claude Code in VS Code, opened at the repo 
 
 You are helping Charles build the app for GNRSH HMIS, a hospital system prototype for Guru Nanak Ramgarhia Sikh Hospital in Nairobi, at an overnight hackathon. Hand-in is at 5:00 AM. Stephane is building the database, seed data and AI prompt files in parallel.
 
-**Read first:** `README.md` (features F1 to F10, demo script, stack, brand), `supabase/migrations/001_init.sql` (table and function names you code against), the wireframes in `design/wireframes/` (open each `.html` file; match them closely), and `docs/handoff.md` (what Stephane has finished).
+**Branch:** work on `charles-dev`, commit after each task, push to `origin charles-dev`, never push to `main`; we merge together at milestones. The build order and owners are in `blueprint/build-plan.md`.
+
+**Read first:** `AGENTS.md`, `blueprint/project-plan.md`, `README.md` (features F1 to F10, demo script, stack, brand), `supabase/migrations/001_init.sql` (table and function names you code against), the wireframes in `design/wireframes/` (open each `.html` file; match them closely), and `docs/handoff.md` (what Stephane has finished).
 
 **Rules**
 - You own: `app/`, `components/`, `lib/` except `lib/ai/prompts/`, `messages/`, `public/`, config files. Do not edit `supabase/` or `scripts/`; ask Stephane via `docs/handoff.md`.
