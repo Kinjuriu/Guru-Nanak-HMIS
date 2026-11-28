@@ -60,6 +60,7 @@ from rls_fix f where f.name in ('med_shift', 'mat_absent');
 -- Doctors and nurses read only their own shifts; the nurse in charge reads and edits
 -- shifts and cover on her own ward. Other staff see only their own staff row.
 -- audit_log: everyone signed in may add a row as themselves (W); only admin reads it.
+-- appointments: doctors may update status and checked_in_at on their own (004), so W.
 
 create temp table rls_expect (tbl text primary key, write_sql text not null, codes text[] not null);
 
@@ -67,7 +68,7 @@ insert into rls_expect values
   ('patients',            'update patients set id = id',            '{RW,R,R,R,-,R,-}'),
   ('guardians',           'update guardians set id = id',           '{RW,R,R,R,-,R,-}'),
   ('possible_duplicates', 'update possible_duplicates set id = id', '{RW,R,R,R,-,RW,-}'),
-  ('appointments',        'update appointments set id = id',        '{RW,R,R,R,R,R,-}'),
+  ('appointments',        'update appointments set id = id',        '{RW,RW,R,R,R,R,-}'),
   ('booking_requests',    'update booking_requests set id = id',    '{RW,-,-,-,-,R,-}'),
   ('visits',              'update visits set id = id',              '{-,RW,RW,RW,-,-,-}'),
   ('visit_notes',         'update visit_notes set id = id',         '{-,RW,RW,RW,-,-,-}'),
@@ -135,6 +136,12 @@ insert into rls_probe (role, tbl, action, label, sql, expect) values
      'update staff_directory set full_name = full_name', 'blocked'),
   ('anon',            'staff_directory',  'read',  'read staff names when not signed in',
      'select count(*) from staff_directory', 'blocked'),
+  ('doctor',          'appointments',     'write', 'update status on own appointment',
+     'update appointments set status = ''checked_in'', checked_in_at = now() where staff_id = {me} and status = ''confirmed''', 'allowed'),
+  ('doctor',          'appointments',     'write', 'move the time of own appointment',
+     'update appointments set starts_at = starts_at + interval ''30 minutes'', ends_at = ends_at + interval ''30 minutes'' where staff_id = {me}', 'blocked'),
+  ('doctor',          'appointments',     'write', 'update status on another doctor''s appointment',
+     'update appointments set status = ''done'' where staff_id is distinct from {me}', 'blocked'),
   ('doctor',          'audit_log',        'write', 'add an audit row as someone else',
      'insert into audit_log (staff_id, action, table_name, detail) values ({other_staff}, ''view'', ''rls_check'', ''forged'')', 'blocked'),
   ('front_desk',      'cover_candidates', 'read',  'list cover candidates',
