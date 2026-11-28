@@ -87,15 +87,11 @@ explicit-only `autopilot` and `continuous`.
 
 ## Commands
 
-> TODO: the Next.js app is not scaffolded yet (no `package.json`). The npm
-> commands below are the planned defaults from `create-next-app` with npm; confirm
-> them against `package.json` once the scaffold lands.
-
 - Install: `npm install`
-- Dev server: `npm run dev` (http://localhost:3000) (planned)
-- Build: `npm run build` (planned)
-- Production server: `npm run start` (planned)
-- Lint: `npm run lint` (planned)
+- Dev server: `npm run dev` (http://localhost:3000)
+- Build: `npm run build`
+- Production server: `npm run start` (run `npm run build` first)
+- Lint: `npm run lint`
 - Apply schema: `npx supabase db push`, or paste
   `supabase/migrations/001_init.sql` into the Supabase SQL editor
 - Seed fictional data: `python scripts/seed.py` (planned, owned by the data track)
