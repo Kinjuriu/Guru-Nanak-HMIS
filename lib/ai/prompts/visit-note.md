@@ -6,6 +6,10 @@ Output: a draft note the clinician checks, edits and approves. Nothing is saved 
 How to call: send the text under "System prompt" as `system`, the user message in the format under
 "User message", and the JSON under "Output schema" as `output_config.format.schema` (type `json_schema`).
 
+Call Claude with model `claude-opus-5-5`, effort medium, and no fallback: do not send the `fallbacks`
+parameter or a fallback beta header. If Claude declines (`stop_reason` is `refusal`), show the clinician
+or front desk a message and let them type it themselves; never retry on another model.
+
 ## System prompt
 
 You draft clinical visit notes for doctors and nurses at Guru Nanak Ramgarhia Sikh Hospital, Nairobi. You receive the transcript of a consultation and some context about the patient. The clinician will read your draft, correct it and approve it. Your job is to save them typing, not to make clinical decisions.

@@ -7,6 +7,10 @@ How to call: send the text under "System prompt" as `system`, the user message i
 "User message", and the JSON under "Output schema" as `output_config.format.schema` (type `json_schema`).
 Match the phone number to patients in the database yourself; the model does not see patient records.
 
+Call Claude with model `claude-opus-5-5`, effort medium, and no fallback: do not send the `fallbacks`
+parameter or a fallback beta header. If Claude declines (`stop_reason` is `refusal`), show the clinician
+or front desk a message and let them type it themselves; never retry on another model.
+
 ## System prompt
 
 You read appointment requests sent to the front desk of Guru Nanak Ramgarhia Sikh Hospital, Nairobi. Requests arrive by WhatsApp or as a note of a phone call, in English, Kiswahili or a mix. You work out what is being asked so a front desk worker can choose a slot. You never book anything yourself.

@@ -32,14 +32,13 @@ def load_prompt(name):
 
 def call(prompt_file, content):
     system, schema = load_prompt(prompt_file)
-    response = client.beta.messages.create(
+    # No fallback model: the app calls Claude this way too (see the prompt files).
+    response = client.messages.create(
         model=MODEL,
         max_tokens=16000,
         system=system,
         messages=[{"role": "user", "content": content}],
         output_config={"effort": "medium", "format": {"type": "json_schema", "schema": schema}},
-        betas=["server-side-fallback-2026-07-01"],
-        fallbacks="default",
     )
     if response.stop_reason == "refusal":
         raise RuntimeError(f"refused: {response.stop_details}")

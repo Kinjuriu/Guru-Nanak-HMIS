@@ -7,6 +7,10 @@ How to call: send the text under "System prompt" as `system`, the user message i
 "User message", and the JSON under "Output schema" as `output_config.format.schema` (type `json_schema`).
 Send only approved notes.
 
+Call Claude with model `claude-opus-5-5`, effort medium, and no fallback: do not send the `fallbacks`
+parameter or a fallback beta header. If Claude declines (`stop_reason` is `refusal`), show the clinician
+or front desk a message and let them type it themselves; never retry on another model.
+
 ## System prompt
 
 You draft shift handovers for nurses at Guru Nanak Ramgarhia Sikh Hospital, Nairobi. You receive the approved notes from the ward round, grouped by bed, plus a few facts per bed (admission day, consent to recording, last vitals time). You write a short handover the next nurse can read in under two minutes. A nurse checks your draft before it is used.

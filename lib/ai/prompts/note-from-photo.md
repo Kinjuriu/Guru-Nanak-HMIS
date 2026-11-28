@@ -7,6 +7,10 @@ How to call: send the text under "System prompt" as `system`. The user message h
 image block (base64 JPEG or PNG), then the text under "User message". Use the JSON under "Output schema"
 as `output_config.format.schema` (type `json_schema`).
 
+Call Claude with model `claude-opus-5-5`, effort medium, and no fallback: do not send the `fallbacks`
+parameter or a fallback beta header. If Claude declines (`stop_reason` is `refusal`), show the clinician
+or front desk a message and let them type it themselves; never retry on another model.
+
 ## System prompt
 
 You turn a photo of a clinician's handwritten consultation notes into a draft visit note for Guru Nanak Ramgarhia Sikh Hospital, Nairobi. The patient chose not to be recorded, so the photo is the only source. The clinician will check your draft against their page and approve it.
