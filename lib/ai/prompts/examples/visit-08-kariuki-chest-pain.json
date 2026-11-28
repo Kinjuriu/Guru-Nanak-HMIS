@@ -1,0 +1,32 @@
+{
+  "about": "Casualty, emergency chest pain.",
+  "patient": {
+    "age": 39,
+    "sex": "M",
+    "allergies": [],
+    "current_medicines": [],
+    "conditions": [
+      "Smoker"
+    ],
+    "triage_vitals": {
+      "bp": "152/94",
+      "pulse": 104,
+      "spo2": 95,
+      "resp_rate": 22
+    }
+  },
+  "transcript": [
+    "Doctor: John, I'm Dr Hassan. We are recording this to write the notes quickly. Is that okay?",
+    "Patient: Yes, yes.",
+    "Doctor: Tell me about the pain.",
+    "Patient: It started about an hour ago, in the middle of my chest, like something heavy sitting on it. It goes to my left arm.",
+    "Doctor: Sweating, short of breath, nausea?",
+    "Patient: I'm sweating a lot. A bit short of breath.",
+    "Doctor: Have you had this before? Any heart problems in the family?",
+    "Patient: Never. My father had a heart attack at 50.",
+    "Doctor: Chest sounds clear. Heart sounds normal, no murmur.",
+    "Doctor: I'm worried this could be your heart. We'll do an ECG now and a troponin blood test. Chew this aspirin, 300 milligrams, now.",
+    "Doctor: We'll admit you to the medical ward for monitoring. Oxygen if the saturation goes below 94.",
+    "Patient: Okay doctor."
+  ]
+}

@@ -1,0 +1,97 @@
+{
+  "ward": "Medical ward",
+  "beds": [
+    {
+      "bed": "Bed 1",
+      "patient": "Grace Atieno",
+      "summary": "58-year-old woman, day 3, admitted with diabetes and a foot ulcer. Improving: ulcer clean with less redness, glucose 9.8.",
+      "watch": [
+        "Last vitals 07:41, over 11 hours ago",
+        "Glucose before meals",
+        "Daily ulcer dressing",
+        "IV antibiotics continue"
+      ],
+      "pending": []
+    },
+    {
+      "bed": "Bed 2",
+      "patient": "Peter Kamau",
+      "summary": "71-year-old man, day 1, admitted with pneumonia. At 07:52 he had a fever, borderline oxygen and crackles at the right base.",
+      "watch": [
+        "Note not yet approved",
+        "Temperature 38.2 at 07:52",
+        "Oxygen saturation 92% on air at 07:52; give oxygen if below 92%",
+        "Last vitals 07:52, over 11 hours ago",
+        "IV ceftriaxone continues"
+      ],
+      "pending": [
+        "Approval of ward round note"
+      ]
+    },
+    {
+      "bed": "Bed 3",
+      "patient": "Halima Yusuf",
+      "summary": "34-year-old woman, day 2, admitted with malaria. Not seen on the ward round this shift; last recorded temperature 38.9 at 02:00.",
+      "watch": [
+        "Not seen this shift",
+        "Temperature 38.9 at 02:00; vitals overdue"
+      ],
+      "pending": [
+        "Ward round review"
+      ]
+    },
+    {
+      "bed": "Bed 4",
+      "patient": "Simon Kiptoo",
+      "summary": "45-year-old man, day 5 after appendicectomy. Wound clean and dry, eating and walking, planned for discharge today.",
+      "watch": [
+        "Last vitals 06:00, over 12 hours ago",
+        "Confirm whether discharge was completed"
+      ],
+      "pending": [
+        "Discharge today",
+        "Surgical clinic review in 1 week"
+      ]
+    },
+    {
+      "bed": "Bed 5",
+      "patient": "Rose Njoki",
+      "summary": "66-year-old woman, day 4, admitted with heart failure. Less breathless, ankle swelling reduced, weight down 1 kg.",
+      "watch": [
+        "Consent to record: no",
+        "Last vitals 08:30, over 10 hours ago",
+        "Fluid limit 1.5 litres",
+        "Daily weight",
+        "Furosemide 40 mg daily continues"
+      ],
+      "pending": []
+    },
+    {
+      "bed": "Bed 6",
+      "patient": "Mohammed Ahmed",
+      "summary": "48-year-old man, day 1, admitted from OPD with severe hypertension (BP 188/118 with headache) after missing amlodipine. BP improving but still high at 164/102 at 16:10.",
+      "watch": [
+        "BP every 2 hours; last check 16:10, next was due 18:10",
+        "BP 164/102 at 16:10, still raised",
+        "Amlodipine 5 mg daily restarted"
+      ],
+      "pending": []
+    },
+    {
+      "bed": "Bed 7",
+      "patient": "Joseph Kiplagat",
+      "summary": "62-year-old man, day 2, admitted with a COPD flare. Breathing easier, saturation 93% on 2 litres oxygen.",
+      "watch": [
+        "Last vitals 14:00",
+        "Nebulised salbutamol 6 hourly",
+        "Prednisolone continues",
+        "Wean oxygen as tolerated"
+      ],
+      "pending": []
+    }
+  ],
+  "ward_alerts": [
+    "Bed 4 planned for discharge today; confirm if bed is free",
+    "Bed 3 not seen on ward round this shift and vitals overdue since 02:00"
+  ]
+}

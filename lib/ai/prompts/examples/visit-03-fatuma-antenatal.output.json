@@ -1,0 +1,30 @@
+{
+  "complaint": "Routine antenatal review at 28 weeks of pregnancy. Patient reports feeling well.",
+  "history": "42-year-old woman, 28 weeks pregnant. She feels well and reports good fetal movements, especially at night. She denies headache and bleeding. She reports mild leg swelling in the evenings only. She takes her iron tablets (ferrous sulphate and folic acid) every morning.",
+  "examination": "BP 124/80 (stated by clinician, matches triage). Triage pulse 84, weight 71 kg. Fundal height 28 cm. Fetal heart rate 142 bpm, described as normal.",
+  "assessment": "Clinician stated that everything is fine (normal antenatal review at 28 weeks).",
+  "plan": "Continue ferrous sulphate and folic acid daily. Blood test today to check haemoglobin. Return in four weeks. Advised to come immediately if she notices bleeding or severe headache.",
+  "orders": [
+    {
+      "kind": "lab",
+      "detail": "Haemoglobin level"
+    },
+    {
+      "kind": "prescription",
+      "detail": "Continue ferrous sulphate and folic acid, once daily in the morning (dose not stated)"
+    },
+    {
+      "kind": "follow_up",
+      "detail": "Antenatal review in 4 weeks; return immediately if bleeding or severe headache"
+    }
+  ],
+  "gaps": [
+    "Leg swelling reported but no oedema examination documented",
+    "Urine protein check not mentioned in recording",
+    "Allergies not asked in recording (patient context lists none)",
+    "Dose/strength of ferrous sulphate and folic acid not stated",
+    "Temperature not mentioned in recording",
+    "Fetal presentation not mentioned in recording"
+  ],
+  "language_detected": "mixed"
+}

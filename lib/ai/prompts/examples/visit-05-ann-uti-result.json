@@ -1,0 +1,31 @@
+{
+  "about": "Result review. Culture shows E. coli resistant to the current antibiotic.",
+  "patient": {
+    "age": 29,
+    "sex": "F",
+    "allergies": [],
+    "current_medicines": [
+      "Ciprofloxacin 500 mg twice daily (day 3)"
+    ],
+    "conditions": [],
+    "triage_vitals": {
+      "bp": "110/70",
+      "pulse": 88,
+      "temp": 37.4,
+      "weight_kg": 61
+    }
+  },
+  "transcript": [
+    "Doctor: Hello Ann, I'm recording this for my notes, okay?",
+    "Patient: Okay.",
+    "Doctor: How is the burning when you pass urine?",
+    "Patient: It's a bit better, but still there. And I still go many times.",
+    "Doctor: Any fever, back pain, vomiting?",
+    "Patient: No back pain. I felt warm last night.",
+    "Doctor: Your urine culture came back. It grew E. coli, and that germ is resistant to ciprofloxacin, the medicine you're on. So we need to change it.",
+    "Doctor: Stop the ciprofloxacin. Start nitrofurantoin 100 milligrams twice a day for five days.",
+    "Doctor: Drink plenty of water. If you get back pain, fever or vomiting, come back straight away.",
+    "Doctor: Come back in one week if it's not fully better.",
+    "Patient: Okay, thank you."
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "about": "Adult with fever. Doctor examines but never says pulse or temperature.",
+  "patient": {
+    "age": 36,
+    "sex": "M",
+    "allergies": [],
+    "current_medicines": [],
+    "conditions": [],
+    "triage_vitals": {
+      "bp": "124/80",
+      "weight_kg": 72
+    }
+  },
+  "transcript": [
+    "Doctor: Brian, I'm going to record our conversation for the notes. Okay?",
+    "Patient: Fine.",
+    "Doctor: What's the problem?",
+    "Patient: Fever and body pains since Saturday. Headache too. I was in Kisumu last week.",
+    "Doctor: Any cough, diarrhoea, pain passing urine?",
+    "Patient: No, just the fever and feeling weak.",
+    "Doctor: Let me examine you. No neck stiffness. Chest clear. Tummy soft, not tender. No rash.",
+    "Doctor: Since you were in Kisumu, we need to rule out malaria. I'll request a malaria test and a full blood count.",
+    "Doctor: Paracetamol one gram three times a day for the fever. Come back to me with the results today.",
+    "Patient: Okay."
+  ]
+}

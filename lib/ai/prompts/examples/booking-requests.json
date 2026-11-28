@@ -1,0 +1,30 @@
+{
+  "about": "The 5 seeded booking requests (fictional). Today is Monday 30 November 2026.",
+  "today": "Monday 2026-11-30",
+  "requests": [
+    {
+      "channel": "whatsapp",
+      "text": "Habari, nataka kumleta mtoto wangu kwa daktari wa watoto kesho asubuhi."
+    },
+    {
+      "channel": "phone",
+      "text": "Grace Atieno, diabetes clinic follow-up, any day this week. From the health camp list, not yet called back."
+    },
+    {
+      "channel": "whatsapp",
+      "text": "Habari daktari, mama yangu ana kisukari na anahitaji kumwona daktari Jumatano mchana."
+    },
+    {
+      "channel": "phone",
+      "text": "Naomba miadi ya kliniki ya wajawazito wiki hii. Nina mimba ya miezi sita."
+    },
+    {
+      "channel": "whatsapp",
+      "text": "Hi, can I book my son Baraka for a check-up on Monday morning? He has a cough."
+    },
+    {
+      "channel": "whatsapp",
+      "text": "Tafadhali msaada, mtoto wangu wa miezi minne anapumua kwa shida tangu asubuhi."
+    }
+  ]
+}

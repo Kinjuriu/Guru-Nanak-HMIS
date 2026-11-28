@@ -1,0 +1,37 @@
+{
+  "about": "Demo visit (F3, F4). Mixed English and Kiswahili. The doctor never says the pulse.",
+  "patient": {
+    "age": 48,
+    "sex": "M",
+    "allergies": [
+      "sulfa drugs",
+      "penicillin (from linked record)"
+    ],
+    "current_medicines": [
+      "Amlodipine 5 mg daily"
+    ],
+    "conditions": [
+      "Hypertension since 2021"
+    ],
+    "triage_vitals": {
+      "bp": "188/118",
+      "temp": 36.8,
+      "weight_kg": 84
+    }
+  },
+  "transcript": [
+    "Doctor: Habari Mohammed. Before we start, I will record our conversation so I can write the note afterwards. Is that okay?",
+    "Patient: Sawa, ni sawa daktari.",
+    "Doctor: What brings you in today?",
+    "Patient: Kichwa kinauma tangu wiki iliyopita, especially mornings. Asubuhi ni mbaya zaidi.",
+    "Doctor: Any vomiting, weakness in the arms or legs, problems with your eyes?",
+    "Patient: Hapana, no vomiting. Macho ni sawa.",
+    "Doctor: Are you still taking the amlodipine every day?",
+    "Patient: Hapana, the tablets finished last week and I did not go back for more.",
+    "Doctor: Okay. The nurse got your blood pressure as 188 over 118. That is very high, and with the headache I am worried.",
+    "Doctor: I would like to admit you to the medical ward so we can watch your pressure closely. I will also request a CT scan of the head to make sure there is no bleeding, and a kidney function test.",
+    "Doctor: We will restart the amlodipine today, 5 milligrams every day.",
+    "Patient: Sawa daktari, nimeelewa.",
+    "Doctor: Good. The nurse will take you to the ward shortly."
+  ]
+}
