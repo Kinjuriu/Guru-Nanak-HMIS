@@ -4,6 +4,7 @@ import { SerwistProvider } from "@serwist/turbopack/react";
 import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import { Header } from "@/components/layout/Header";
+import { getStaffProfile } from "@/lib/auth/session";
 import "./globals.css";
 
 const plex = IBM_Plex_Sans({
@@ -22,7 +23,7 @@ export const viewport: Viewport = {
 };
 
 export default async function RootLayout({ children }: LayoutProps<"/">) {
-  const locale = await getLocale();
+  const [locale, profile] = await Promise.all([getLocale(), getStaffProfile()]);
   return (
     <html lang={locale} className={plex.variable}>
       <body className="flex min-h-screen flex-col">
@@ -31,7 +32,7 @@ export default async function RootLayout({ children }: LayoutProps<"/">) {
           disable={process.env.NODE_ENV === "development"}
         >
           <NextIntlClientProvider>
-            <Header navItems={[{ href: "/", labelKey: "nav.home" }]} />
+            <Header profile={profile} />
             {children}
           </NextIntlClientProvider>
         </SerwistProvider>

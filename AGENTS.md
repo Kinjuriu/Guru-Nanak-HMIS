@@ -92,6 +92,11 @@ explicit-only `autopilot` and `continuous`.
 - Build: `npm run build`
 - Production server: `npm run start` (run `npm run build` first)
 - Lint: `npm run lint`
+- Environment: copy `.env.example` to `.env.local` (git-ignored) and fill
+  `NEXT_PUBLIC_SUPABASE_URL` and `NEXT_PUBLIC_SUPABASE_ANON_KEY` for real sign-in.
+  Set `NEXT_PUBLIC_DEMO_ROLE_SWITCHER=true` to show the browser-only demo role
+  switcher on `/login`. `NEXT_PUBLIC_*` values are read at dev or build start, so
+  restart the server after changing them.
 - Apply schema: `npx supabase db push`, or paste
   `supabase/migrations/001_init.sql` into the Supabase SQL editor
 - Seed fictional data: `python scripts/seed.py` (planned, owned by the data track)
