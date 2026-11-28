@@ -1,0 +1,28 @@
+{
+  "layout": {
+    "logoAlt": "Guru Nanak Ramgarhia Sikh Hospital",
+    "mainNav": "Main",
+    "language": "Language",
+    "notSignedIn": "Not signed in"
+  },
+  "nav": {
+    "home": "Home"
+  },
+  "home": {
+    "title": "GNRSH HMIS",
+    "intro": "Shared theme check. This page is temporary and is replaced by each role's home screen.",
+    "bannerTitle": "Draft for review.",
+    "bannerBody": "Notes drafted by the system are saved only after a clinician approves them.",
+    "primaryAction": "Search",
+    "outlineAction": "Register new patient",
+    "colName": "Name",
+    "colNumber": "Hospital no.",
+    "colBorn": "Sex, born",
+    "colStatus": "Status",
+    "statusInService": "In service",
+    "statusWaiting": "Waiting",
+    "statusAbnormal": "Abnormal result",
+    "statusDone": "Done",
+    "open": "Open"
+  }
+}

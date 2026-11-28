@@ -1,0 +1,28 @@
+{
+  "layout": {
+    "logoAlt": "Hospitali ya Guru Nanak Ramgarhia Sikh",
+    "mainNav": "Kuu",
+    "language": "Lugha",
+    "notSignedIn": "Hujaingia"
+  },
+  "nav": {
+    "home": "Mwanzo"
+  },
+  "home": {
+    "title": "GNRSH HMIS",
+    "intro": "Ukaguzi wa mandhari ya pamoja. Ukurasa huu ni wa muda na utabadilishwa na skrini ya mwanzo ya kila jukumu.",
+    "bannerTitle": "Rasimu ya kukaguliwa.",
+    "bannerBody": "Maelezo yaliyoandaliwa na mfumo huhifadhiwa tu baada ya mtaalamu wa afya kuyaidhinisha.",
+    "primaryAction": "Tafuta",
+    "outlineAction": "Sajili mgonjwa mpya",
+    "colName": "Jina",
+    "colNumber": "Nambari ya hospitali",
+    "colBorn": "Jinsia, kuzaliwa",
+    "colStatus": "Hali",
+    "statusInService": "Anahudumiwa",
+    "statusWaiting": "Anasubiri",
+    "statusAbnormal": "Matokeo yasiyo ya kawaida",
+    "statusDone": "Imekamilika",
+    "open": "Fungua"
+  }
+}

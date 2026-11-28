@@ -73,6 +73,8 @@ Ownership: the app track owns `app/`, `components/`, `lib/` except
 - Light theme; square corners; 44 px minimum touch targets
 - No gradients, glows, glassmorphism, scroll animations, emoji, stock icon packs,
   or three-card feature rows
+- No icon library is installed (`components.json` sets `iconLibrary: "none"`);
+  use text or inline SVG where a wireframe needs a glyph
 - Motion only to show data changed, under 250 ms, and off under reduced motion
 - Match the numbered wireframe in `design/wireframes/` for each feature
 - Check screens at 375 px and 1440 px

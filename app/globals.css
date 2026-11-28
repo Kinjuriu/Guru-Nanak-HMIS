@@ -1,0 +1,44 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: #f4f6f8;
+  --color-surface: #ffffff;
+  --color-foreground: #1b2430;
+  --color-muted-foreground: #52606d;
+  --color-border: #d5dbe1;
+  --color-border-subtle: #e6eaee;
+  --color-input: #9aa5b1;
+  --color-primary: #1f3a5f;
+  --color-primary-hover: #142842;
+  --color-primary-foreground: #ffffff;
+  --color-tint: #e8eef5;
+  --color-ring: #1f3a5f;
+  --color-brand-yellow: #fbd007;
+  --color-warning: #8a3b00;
+  --color-warning-bg: #fdf3ec;
+  --color-warning-border: #c2610f;
+  --color-danger: #b42318;
+  --color-success: #1e7b4f;
+
+  --font-sans: var(--font-plex), system-ui, sans-serif;
+
+  --radius-sm: 0;
+  --radius-md: 0;
+  --radius-lg: 0;
+  --radius-xl: 0;
+  --radius-2xl: 0;
+  --radius-3xl: 0;
+  --radius-4xl: 0;
+}
+
+@layer base {
+  html {
+    @apply bg-background font-sans text-foreground;
+  }
+  a {
+    @apply text-primary hover:text-primary-hover;
+  }
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-ring;
+  }
+}
