@@ -1,0 +1,124 @@
+{
+  "note": "Fictional test data. Pairs are hospital numbers.",
+  "planted": [
+    {
+      "a": "GN-004512",
+      "b": "GN-009871",
+      "names": [
+        "Mohammed Ahmed",
+        "Mohamed Ahmed"
+      ],
+      "kind": "spelling variant, same DOB and phone, different allergy (demo)"
+    },
+    {
+      "a": "GN-002930",
+      "b": "GN-003381",
+      "names": [
+        "Wanjiku Mwangi",
+        "Wanjiru Mwangi"
+      ],
+      "kind": "spelling variant (Wanjiku/Wanjiru), same DOB and phone"
+    },
+    {
+      "a": "GN-011374",
+      "b": "GN-007711",
+      "names": [
+        "Brian Ochieng",
+        "Bryan Ochieng"
+      ],
+      "kind": "spelling variant, same DOB and phone"
+    },
+    {
+      "a": "GN-012869",
+      "b": "GN-006472",
+      "names": [
+        "Catherine Wanjala",
+        "Katherine Wanjala"
+      ],
+      "kind": "spelling variant, same DOB and phone"
+    },
+    {
+      "a": "GN-006351",
+      "b": "GN-005536",
+      "names": [
+        "Abdirahman Hassan",
+        "Abdirahman Hasan"
+      ],
+      "kind": "surname spelling, same DOB and phone"
+    },
+    {
+      "a": "GN-008593",
+      "b": "GN-010299",
+      "names": [
+        "Mwanaisha Salim",
+        "Mwanaisha Saleem"
+      ],
+      "kind": "surname spelling, same DOB and phone"
+    },
+    {
+      "a": "GN-004790",
+      "b": "GN-006692",
+      "names": [
+        "Kipchumba Kiprotich",
+        "Kipchumba Kiprotch"
+      ],
+      "kind": "typing error, same DOB and phone"
+    },
+    {
+      "a": "GN-006999",
+      "b": "GN-012892",
+      "names": [
+        "Harpreet Kaur",
+        "Harprit Kaur"
+      ],
+      "kind": "spelling variant, same DOB, new phone number"
+    },
+    {
+      "a": "GN-006209",
+      "b": "GN-003856",
+      "names": [
+        "Mwende Musyoka",
+        "Mwende Musyoka"
+      ],
+      "kind": "same name and phone, DOB day and month swapped"
+    },
+    {
+      "a": "GN-007272",
+      "b": "GN-004519",
+      "names": [
+        "Neema Wafula",
+        "Neema Wafula"
+      ],
+      "kind": "child registered twice under the same guardian"
+    }
+  ],
+  "not_duplicates": [
+    {
+      "a": "GN-003490",
+      "b": "GN-011763",
+      "names": [
+        "Achieng Odera",
+        "Akinyi Odera"
+      ],
+      "kind": "sisters sharing a phone (Achieng/Akinyi)"
+    },
+    {
+      "a": "GN-004056",
+      "b": "GN-008629",
+      "names": [
+        "John Kamau",
+        "John Kamau"
+      ],
+      "kind": "same common name, different people"
+    },
+    {
+      "a": "GN-011869",
+      "b": "GN-003796",
+      "names": [
+        "Peter Mutuku",
+        "Paul Mutuku"
+      ],
+      "kind": "twins, same DOB and guardian"
+    }
+  ]
+}
