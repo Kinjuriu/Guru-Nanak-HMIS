@@ -1,0 +1,26 @@
+{
+  "complaint": "Follow-up of burning on passing urine and urinary frequency, partially improved on ciprofloxacin.",
+  "history": "29-year-old woman on day 3 of ciprofloxacin 500 mg twice daily. She reports the burning on passing urine is \"a bit better, but still there\" and she is still passing urine frequently. She denies back pain and reports feeling warm last night. Urine culture grew E. coli resistant to ciprofloxacin.",
+  "examination": "Triage readings: BP 110/70, pulse 88, temperature 37.4 °C, weight 61 kg. No physical examination findings were mentioned in the recording.",
+  "assessment": "Not stated by clinician.",
+  "plan": "Stop ciprofloxacin because the urine culture grew E. coli resistant to it. Start nitrofurantoin 100 mg twice daily for five days. Patient advised to drink plenty of water. She should return immediately if she develops back pain, fever or vomiting, and return in one week if not fully better.",
+  "orders": [
+    {
+      "kind": "prescription",
+      "detail": "Nitrofurantoin 100 mg twice daily for 5 days (replaces ciprofloxacin, which is stopped)"
+    },
+    {
+      "kind": "follow_up",
+      "detail": "Review in one week if symptoms not fully resolved; return sooner if back pain, fever or vomiting"
+    }
+  ],
+  "gaps": [
+    "Assessment or diagnosis not stated by clinician",
+    "No physical examination findings recorded (for example renal angle or suprapubic tenderness)",
+    "Pregnancy status not asked; relevant to nitrofurantoin use",
+    "Patient did not answer about vomiting",
+    "Allergies not asked in recording; patient context lists none",
+    "Culture sensitivity to nitrofurantoin not confirmed in recording"
+  ],
+  "language_detected": "en"
+}

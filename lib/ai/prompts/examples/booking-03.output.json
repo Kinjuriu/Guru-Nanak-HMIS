@@ -1,0 +1,11 @@
+{
+  "service_code": "GEN",
+  "preferred_day": "2026-12-02",
+  "preferred_time": "afternoon",
+  "for_whom": "parent",
+  "patient_name": null,
+  "reason": "diabetes consultation for mother",
+  "urgent": false,
+  "language": "sw",
+  "confidence": 0.85
+}

@@ -1,2 +1,6 @@
 psycopg2-binary
 python-dotenv
+faster-whisper
+fastapi
+uvicorn
+python-multipart

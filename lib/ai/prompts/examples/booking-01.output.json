@@ -1,0 +1,11 @@
+{
+  "service_code": "PAED",
+  "preferred_day": "2026-12-01",
+  "preferred_time": "morning",
+  "for_whom": "child",
+  "patient_name": null,
+  "reason": null,
+  "urgent": false,
+  "language": "sw",
+  "confidence": 0.9
+}

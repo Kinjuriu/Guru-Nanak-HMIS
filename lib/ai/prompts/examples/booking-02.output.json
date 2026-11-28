@@ -1,0 +1,11 @@
+{
+  "service_code": "GEN",
+  "preferred_day": "2026-11-30",
+  "preferred_time": "any",
+  "for_whom": "self",
+  "patient_name": "Grace Atieno",
+  "reason": "Diabetes clinic follow-up; any day this week, first possible day used; from health camp list, not yet called back",
+  "urgent": false,
+  "language": "en",
+  "confidence": 0.7
+}

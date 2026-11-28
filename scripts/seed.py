@@ -266,15 +266,15 @@ def build(day: date, stage: str, ref):
                              covered_by=None, approved_by=None))
 
     prev = week_start - timedelta(days=7)
-    # Patterns: {week: {weekday: "D" or "N"}}; D = 07:00 to 19:00, N = 19:00 to 07:00.
+    # Patterns: {week: {weekday: "D", "S" or "N"}}; D = 07:00 to 19:00, S = 07:00 to 16:00, N = 19:00 to 07:00.
     # Maternity patterns are hand-set so wireframe 05 holds on the demo day:
-    #   Faith 24 h this week, last shift ended yesterday 19:00; Ruth 36 h, last ended today 07:00;
+    #   Faith 24 h this week, last shift ended yesterday 19:00; Ruth 33 h, last ended today 07:00;
     #   Gurpreet (locum) 0 h, last shift 3 days ago, available tonight; Akinyi on tonight;
     #   Moraa 48 h (over the limit); Mary's night shift tonight is absent.
     patterns = {
         "Sr. Mary Wanjiku":    ("MAT_WARD", {0: {0: "N", 2: "N", 4: "N"}, 1: {0: "N", 2: "N", 4: "N"}}),
         "Sr. Faith Chebet":    ("MAT_WARD", {0: {0: "D", 2: "D", 6: "D"}, 1: {1: "D", 3: "D"}}),
-        "Sr. Ruth Nyambura":   ("MAT_WARD", {0: {1: "D", 3: "D", 6: "N"}, 1: {2: "D", 4: "D", 5: "D"}}),
+        "Sr. Ruth Nyambura":   ("MAT_WARD", {0: {1: "D", 3: "D", 6: "N"}, 1: {2: "D", 4: "D", 5: "S"}}),
         "Sr. Gurpreet Sandhu": ("MAT_WARD", {0: {1: "N", 4: "D"}, 1: {}}),
         "Sr. Jane Akinyi":     ("MAT_WARD", {0: {1: "N", 3: "N", 5: "D"}, 1: {0: "N", 3: "D"}}),
         "Sr. Beatrice Moraa":  ("MAT_WARD", {0: {1: "D", 4: "D", 5: "N"}, 1: {0: "D", 1: "D", 2: "D", 3: "D"}}),
@@ -293,13 +293,13 @@ def build(day: date, stage: str, ref):
     for name, (service, weeks) in patterns.items():
         for w, days in weeks.items():
             for wd, kind in days.items():
-                start = ts((prev if w == 0 else week_start) + timedelta(days=wd), 7 if kind == "D" else 19)
+                start = ts((prev if w == 0 else week_start) + timedelta(days=wd), 19 if kind == "N" else 7)
                 status, reason = "scheduled", None
                 if name == "Sr. Mary Wanjiku" and start == ts(day, 19):
                     status, reason = "absent", "Called in sick at 14:20"
                 if name == "Dr Kevin Kiprono" and start == ts(d(1), 7):
                     status, reason = "absent", "Approved leave"
-                shift(name, service, start, 12, status, reason)
+                shift(name, service, start, 9 if kind == "S" else 12, status, reason)
     # Outpatient doctors: Monday to Friday, 08:00 to 17:00
     for name, service in [("Dr Daniel Otieno", "GEN"), ("Dr Esther Wambui", "GEN"), ("Dr Simran Kaur", "PAED"), ("Dr Nelson Mutua", "IMG")]:
         for w in (prev, week_start):

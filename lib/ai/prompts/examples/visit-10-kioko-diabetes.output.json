@@ -1,0 +1,30 @@
+{
+  "complaint": "Frequent urination at night and frequent thirst, at routine diabetes review.",
+  "history": "67-year-old man with type 2 diabetes on metformin 500 mg twice daily. Reports he feels generally well but is passing urine frequently at night and is often thirsty. Admits he takes metformin in the morning only and forgets the evening dose. Reports mild numbness in his toes. Known aspirin allergy per patient record.",
+  "examination": "Triage readings: BP 138/84, pulse 78, weight 81 kg, random glucose 13.6 mmol/L. The clinician noted the glucose is high. Feet: no ulcers, sensation reduced in both big toes.",
+  "assessment": "Not stated by clinician.",
+  "plan": "Patient advised to take metformin 500 mg morning and evening every day. HbA1c to be done today. Return in one month to review results.",
+  "orders": [
+    {
+      "kind": "lab",
+      "detail": "HbA1c, today"
+    },
+    {
+      "kind": "prescription",
+      "detail": "Metformin 500 mg twice daily (morning and evening), continue with adherence counselling"
+    },
+    {
+      "kind": "follow_up",
+      "detail": "Review in 1 month with HbA1c results"
+    }
+  ],
+  "gaps": [
+    "Clinician assessment not stated in recording",
+    "Duration of nocturia and thirst not stated",
+    "Duration and progression of toe numbness not stated",
+    "Foot pulses and other foot examination findings not mentioned",
+    "Allergies not confirmed with patient during consultation",
+    "Other current medicines not asked about"
+  ],
+  "language_detected": "mixed"
+}

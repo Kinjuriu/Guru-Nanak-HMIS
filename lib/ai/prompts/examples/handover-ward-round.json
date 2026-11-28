@@ -1,0 +1,120 @@
+{
+  "about": "Medical ward round on the demo day (wireframe 08), fictional.",
+  "ward": "Medical ward",
+  "shift_end": "Monday 30 November 2026, 19:00",
+  "beds": [
+    {
+      "bed": "Bed 1",
+      "patient": "Grace Atieno",
+      "age": 58,
+      "sex": "F",
+      "day_of_admission": 3,
+      "admission_reason": "Diabetes, foot ulcer",
+      "consent_recording": true,
+      "last_vitals": "07:41",
+      "notes": [
+        {
+          "time": "07:41",
+          "status": "approved",
+          "text": "Ulcer clean, less redness. Glucose 9.8. Improving. Continue dressing daily and IV antibiotics. Glucose before meals."
+        }
+      ]
+    },
+    {
+      "bed": "Bed 2",
+      "patient": "Peter Kamau",
+      "age": 71,
+      "sex": "M",
+      "day_of_admission": 1,
+      "admission_reason": "Pneumonia",
+      "consent_recording": true,
+      "last_vitals": "07:52",
+      "notes": [
+        {
+          "time": "07:52",
+          "status": "draft",
+          "text": "Temperature 38.2, oxygen saturation 92% on air, crackles right base. Continue IV ceftriaxone. Oxygen if saturation below 92%."
+        }
+      ]
+    },
+    {
+      "bed": "Bed 3",
+      "patient": "Halima Yusuf",
+      "age": 34,
+      "sex": "F",
+      "day_of_admission": 2,
+      "admission_reason": "Malaria",
+      "consent_recording": true,
+      "last_vitals": "02:00, temperature 38.9",
+      "notes": []
+    },
+    {
+      "bed": "Bed 4",
+      "patient": "Simon Kiptoo",
+      "age": 45,
+      "sex": "M",
+      "day_of_admission": 5,
+      "admission_reason": "Post-op, appendicectomy",
+      "consent_recording": true,
+      "last_vitals": "06:00",
+      "notes": [
+        {
+          "time": "10:15",
+          "status": "approved",
+          "text": "Wound clean and dry. Eating and walking. For discharge today with review in surgical clinic in 1 week."
+        }
+      ]
+    },
+    {
+      "bed": "Bed 5",
+      "patient": "Rose Njoki",
+      "age": 66,
+      "sex": "F",
+      "day_of_admission": 4,
+      "admission_reason": "Heart failure",
+      "consent_recording": false,
+      "last_vitals": "08:30",
+      "notes": [
+        {
+          "time": "08:30",
+          "status": "approved",
+          "text": "Typed note. Less breathless, ankle swelling reduced. Weight down 1 kg. Continue furosemide 40 mg daily. Daily weight, fluid limit 1.5 litres."
+        }
+      ]
+    },
+    {
+      "bed": "Bed 6",
+      "patient": "Mohammed Ahmed",
+      "age": 48,
+      "sex": "M",
+      "day_of_admission": 1,
+      "admission_reason": "Severe hypertension",
+      "consent_recording": true,
+      "last_vitals": "16:10, BP 164/102",
+      "notes": [
+        {
+          "time": "12:10",
+          "status": "approved",
+          "text": "Admitted from OPD by Dr Otieno. BP 188/118 with headache after missed amlodipine. Restarted amlodipine 5 mg daily. BP checks every 2 hours. CT head: no acute abnormality. U&E normal."
+        }
+      ]
+    },
+    {
+      "bed": "Bed 7",
+      "patient": "Joseph Kiplagat",
+      "age": 62,
+      "sex": "M",
+      "day_of_admission": 2,
+      "admission_reason": "COPD flare",
+      "consent_recording": true,
+      "last_vitals": "14:00",
+      "notes": [
+        {
+          "time": "11:30",
+          "status": "approved",
+          "text": "Breathing easier. Saturation 93% on 2 litres oxygen. Continue nebulised salbutamol 6 hourly and prednisolone. Wean oxygen as tolerated."
+        }
+      ]
+    }
+  ]
+}
