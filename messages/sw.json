@@ -6,7 +6,9 @@
     "signOut": "Toka"
   },
   "nav": {
-    "home": "Mwanzo"
+    "home": "Mwanzo",
+    "patients": "Wagonjwa",
+    "children": "Watoto"
   },
   "login": {
     "title": "Ingia",
@@ -61,6 +63,160 @@
       "F8": "Mzunguko wa wodi (F8)",
       "F9": "Matokeo (F9)",
       "F10": "Watumiaji na mipangilio (F10)"
+    }
+  },
+  "frontDesk": {
+    "demoNotice": "Hali ya onyesho haina data ya wagonjwa. Ingia kwa akaunti ya mfanyakazi ili kutumia skrini hii.",
+    "languages": {
+      "en": "Kiingereza",
+      "sw": "Kiswahili"
+    },
+    "search": {
+      "title": "Tafuta mgonjwa",
+      "phoneLabel": "Nambari ya simu (mgonjwa au mlezi)",
+      "submit": "Tafuta"
+    },
+    "errors": {
+      "invalidPhone": "Weka nambari ya simu ya Kenya, kwa mfano 0712 345 678.",
+      "invalid": "Angalia fomu na ujaribu tena.",
+      "selectSlot": "Chagua muda.",
+      "slotTaken": "Muda huo umechukuliwa. Chagua muda mwingine.",
+      "unexpected": "Kuna tatizo. Jaribu tena.",
+      "noteRequired": "Eleza jinsi ulivyothibitisha (hadi herufi 500).",
+      "alreadyDecided": "Jozi hii tayari ina uamuzi.",
+      "notCandidate": "Rekodi hizi hazionekani kuwa mbili za mtu mmoja.",
+      "nameInvalid": "Weka jina la kwanza na la mwisho la mtoto.",
+      "dobInvalid": "Weka tarehe sahihi ya kuzaliwa isiyo ya baadaye.",
+      "dobAdult": "Mtoto lazima awe chini ya miaka 18.",
+      "sexRequired": "Chagua jinsia ya mtoto.",
+      "guardianInvalid": "Weka jina la mlezi 1, uhusiano na nambari sahihi ya simu.",
+      "guardian2Partial": "Jaza maelezo yote ya mlezi 2, au yaache wazi.",
+      "guardian2Invalid": "Mlezi 2 anahitaji jina na nambari sahihi ya simu.",
+      "duplicateFound": "Mtoto mwenye jina linalofanana na tarehe ileile ya kuzaliwa tayari ameunganishwa na mlezi huyu.",
+      "bookingUnavailable": "Kupanga miadi bado hakuwezekani kwa sababu zamu za madaktari haziwezi kusomwa. Timu ya data imeombwa kuiwezesha."
+    },
+    "results": {
+      "count": "{count, plural, one {Rekodi # inatumia nambari hii.} other {Rekodi # zinatumia nambari hii.}} Chagua mtu aliye mbele yako.",
+      "none": "Hakuna rekodi za nambari hii.",
+      "truncated": "Inaonyesha rekodi {count} za kwanza.",
+      "name": "Jina",
+      "number": "Nambari ya hospitali",
+      "sexBorn": "Jinsia, kuzaliwa",
+      "link": "Uhusiano na nambari",
+      "lastVisit": "Ziara ya mwisho",
+      "own": "Nambari yake mwenyewe",
+      "guardian": "Mlezi ({relationship})",
+      "child": "mtoto",
+      "neverSeen": "Hajawahi kuonekana",
+      "open": "Fungua",
+      "openFor": "Fungua {name}",
+      "linked": "Imeunganishwa na {number}",
+      "sexF": "K",
+      "sexM": "M"
+    },
+    "dup": {
+      "banner": "Huenda ni rekodi mbili za mtu mmoja: {name} anaweza kuwa pia {number} ({otherName}). Kagua kabla ya kupanga miadi.",
+      "escalated": "Imepelekwa ofisi ya kumbukumbu.",
+      "review": "Kagua",
+      "warning": "Imeshindwa kukagua rekodi mbili. Jaribu tena kabla ya kupanga miadi."
+    },
+    "booking": {
+      "title": "Panga miadi ya {name}",
+      "service": "Huduma",
+      "showSlots": "Onyesha muda",
+      "slots": "Muda wa karibu usio na mtu, kwa daktari",
+      "noSlots": "Hakuna muda wazi katika siku 7 zijazo.",
+      "noDoctors": "Hakuna madaktari waliopangwa kwa huduma hii.",
+      "today": "Leo",
+      "book": "Panga na utume SMS ({language})",
+      "walkIn": "Mpokee sasa bila miadi",
+      "walkInDoctor": "Daktari wa mgonjwa asiye na miadi (hiari)",
+      "unassigned": "Hajapangiwa",
+      "pending": "Inahifadhi...",
+      "noService": "Hakuna huduma za wagonjwa wa nje.",
+      "unavailable": "Muda wazi bado haupatikani: hifadhidata haimruhusu mpokeaji kusoma zamu za madaktari. Timu ya data imeombwa kuiwezesha."
+    },
+    "booked": {
+      "confirmed": "Miadi imepangwa: {service} na {doctor}, {date} saa {time}.",
+      "checkedIn": "Amepokelewa bila miadi kwa {service}.",
+      "smsHeading": "SMS (ya majaribio, haikutumwa)",
+      "smsTo": "Kwa: {phone}",
+      "smsNoPhone": "Hakuna nambari ya simu ya mgonjwa huyu au mlezi.",
+      "smsOff": "SMS za uthibitisho zimezimwa katika mipangilio."
+    },
+    "sms": {
+      "confirmed": "GNRSH: Miadi yako imethibitishwa. {service} na {doctor} tarehe {date} saa {time}."
+    },
+    "compare": {
+      "title": "Je, hawa ni mtu mmoja?",
+      "intro": "{reason}. Muulize mgonjwa kabla ya kuamua. Mfumo haujaunganisha rekodi zenyewe kamwe.",
+      "born": "Kuzaliwa",
+      "phone": "Simu",
+      "nationalId": "Kitambulisho",
+      "notRecorded": "haijarekodiwa",
+      "allergies": "Mzio",
+      "noAllergies": "hakuna uliorekodiwa",
+      "visits": "{count, plural, one {Ziara # iliyokamilika} other {Ziara # zilizokamilika}}",
+      "registered": "alisajiliwa {year}",
+      "imported": "ameingizwa kutoka mfumo wa zamani",
+      "differ": "Mizio inatofautiana. Kama ni mtu mmoja, daktari anahitaji kuona yote mawili.",
+      "confirmLabel": "Ulithibitishaje? (inahifadhiwa kwenye kumbukumbu ya ukaguzi)",
+      "same": "Mtu mmoja, unganisha rekodi",
+      "different": "Watu tofauti",
+      "escalate": "Sina uhakika, uliza ofisi ya kumbukumbu",
+      "keepNote": "Kuunganisha kunaacha rekodi zote mbili zikisomeka. Msimamizi anaweza kutengua.",
+      "back": "Rudi kwenye utafutaji",
+      "pending": "Inahifadhi...",
+      "notDuplicate": "Rekodi hizi hazijawekwa alama kuwa mbili za mtu mmoja.",
+      "decision": {
+        "same_person": "Mtu mmoja (rekodi zimeunganishwa)",
+        "different_people": "Watu tofauti",
+        "escalated": "Imepelekwa ofisi ya kumbukumbu",
+        "open": "Haijaamuliwa"
+      },
+      "decidedBy": "Aliyeamua: {name}, {date}. Alithibitishaje: {note}",
+      "male": "Mwanaume",
+      "female": "Mwanamke",
+      "unknownStaff": "mfanyakazi"
+    },
+    "children": {
+      "title": "Tafuta mtoto kwa simu ya mlezi",
+      "phoneLabel": "Nambari ya simu ya mlezi",
+      "submit": "Tafuta",
+      "belongs": "Nambari hii ni ya {owners}.",
+      "linkedCount": "{count, plural, one {Mtoto # ameunganishwa na nambari hii.} other {Watoto # wameunganishwa na nambari hii.}}",
+      "child": "Mtoto",
+      "born": "Kuzaliwa",
+      "guardians": "Walezi",
+      "lastVisit": "Ziara ya mwisho",
+      "open": "Fungua",
+      "openFor": "Fungua {name}",
+      "hint": "Amemleta mtu mwingine, kama bibi? Tafuta nambari yake, au mwongeze kama mlezi wa pili.",
+      "empty": "Hakuna watoto walioungwa na nambari hii. Unaweza kusajili mtoto hapa chini."
+    },
+    "register": {
+      "title": "Sajili mtoto mpya",
+      "childName": "Majina kamili ya mtoto",
+      "dateOfBirth": "Tarehe ya kuzaliwa",
+      "sex": "Jinsia",
+      "female": "Kike",
+      "male": "Kiume",
+      "guardian1": "Mlezi 1",
+      "guardian2": "Mlezi 2 (hiari)",
+      "gName": "Majina kamili",
+      "gRelationship": "Uhusiano (kwa mfano mama)",
+      "gPhone": "Nambari ya simu",
+      "check": "Kabla ya kuhifadhi, mfumo hukagua mtoto mwenye jina linalofanana na tarehe ileile ya kuzaliwa chini ya mlezi yeyote.",
+      "submit": "Sajili na upange miadi",
+      "pending": "Inahifadhi...",
+      "found": "Tayari ameunganishwa na mlezi huyu:",
+      "openExisting": "Fungua mtoto aliyepo",
+      "differentNote": "Ulithibitishaje kuwa ni mtoto tofauti?",
+      "anyway": "Ni mtoto tofauti, sajili hata hivyo"
+    },
+    "errorPage": {
+      "title": "Kuna tatizo kwenye skrini hii.",
+      "retry": "Jaribu tena"
     }
   }
 }

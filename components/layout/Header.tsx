@@ -2,12 +2,22 @@ import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import { DemoUserArea } from "@/components/auth/DemoUserArea";
 import { Button } from "@/components/ui/button";
-import { homeForRole } from "@/lib/auth/roles";
+import { homeForRole, type RoleName } from "@/lib/auth/roles";
 import { signOut } from "@/lib/auth/actions";
 import type { StaffProfile } from "@/lib/auth/session";
 import { isDemoEnabled } from "@/lib/demo-role";
 import { LanguageToggle } from "./LanguageToggle";
-import { Nav } from "./Nav";
+import { Nav, type NavItem } from "./Nav";
+
+function navItemsFor(role: RoleName): NavItem[] {
+  if (role === "front_desk") {
+    return [
+      { href: "/front-desk", labelKey: "nav.patients" },
+      { href: "/front-desk/children", labelKey: "nav.children" },
+    ];
+  }
+  return [{ href: homeForRole(role), labelKey: "nav.home" }];
+}
 
 export async function Header({ profile }: { profile: StaffProfile | null }) {
   const t = await getTranslations();
@@ -21,7 +31,7 @@ export async function Header({ profile }: { profile: StaffProfile | null }) {
         priority
         className="h-11 w-auto"
       />
-      {profile && <Nav items={[{ href: homeForRole(profile.role), labelKey: "nav.home" }]} />}
+      {profile && <Nav items={navItemsFor(profile.role)} />}
       <div className="flex flex-wrap items-center gap-3 text-sm">
         {!profile && isDemoEnabled() && <DemoUserArea />}
         <LanguageToggle />

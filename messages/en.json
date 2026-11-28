@@ -6,7 +6,9 @@
     "signOut": "Sign out"
   },
   "nav": {
-    "home": "Home"
+    "home": "Home",
+    "patients": "Patients",
+    "children": "Children"
   },
   "login": {
     "title": "Sign in",
@@ -61,6 +63,160 @@
       "F8": "Ward round (F8)",
       "F9": "Results (F9)",
       "F10": "Users and settings (F10)"
+    }
+  },
+  "frontDesk": {
+    "demoNotice": "Demonstration mode has no patient data. Sign in with a staff account to use this screen.",
+    "languages": {
+      "en": "English",
+      "sw": "Kiswahili"
+    },
+    "search": {
+      "title": "Find a patient",
+      "phoneLabel": "Phone number (patient or guardian)",
+      "submit": "Search"
+    },
+    "errors": {
+      "invalidPhone": "Enter a Kenyan phone number, for example 0712 345 678.",
+      "invalid": "Check the form and try again.",
+      "selectSlot": "Choose a time slot.",
+      "slotTaken": "That time was just taken. Choose another slot.",
+      "unexpected": "Something went wrong. Try again.",
+      "noteRequired": "Say how you confirmed (up to 500 characters).",
+      "alreadyDecided": "This pair already has a decision.",
+      "notCandidate": "These records are not a possible duplicate.",
+      "nameInvalid": "Enter the child's first and last name.",
+      "dobInvalid": "Enter a valid date of birth that is not in the future.",
+      "dobAdult": "A child must be under 18.",
+      "sexRequired": "Choose the child's sex.",
+      "guardianInvalid": "Enter guardian 1's name, relationship and a valid phone number.",
+      "guardian2Partial": "Fill in all of guardian 2's details, or leave them empty.",
+      "guardian2Invalid": "Guardian 2 needs a valid phone number and name.",
+      "duplicateFound": "A child with a similar name and the same date of birth is already linked to this guardian.",
+      "bookingUnavailable": "Booking is not available yet because doctors' shifts cannot be read. The data team has been asked to enable it."
+    },
+    "results": {
+      "count": "{count, plural, one {# record shares this number.} other {# records share this number.}} Pick the person in front of you.",
+      "none": "No records found for this number.",
+      "truncated": "Showing the first {count} records.",
+      "name": "Name",
+      "number": "Hospital no.",
+      "sexBorn": "Sex, born",
+      "link": "Link to number",
+      "lastVisit": "Last visit",
+      "own": "Own number",
+      "guardian": "Guardian ({relationship})",
+      "child": "child",
+      "neverSeen": "Never seen",
+      "open": "Open",
+      "openFor": "Open {name}",
+      "linked": "Linked to {number}",
+      "sexF": "F",
+      "sexM": "M"
+    },
+    "dup": {
+      "banner": "Possible duplicate: {name} may also be {number} ({otherName}). Review before booking.",
+      "escalated": "Escalated to the records office.",
+      "review": "Review",
+      "warning": "Could not check for duplicate records. Try again before booking."
+    },
+    "booking": {
+      "title": "Book for {name}",
+      "service": "Service",
+      "showSlots": "Show slots",
+      "slots": "Next free slots, by doctor",
+      "noSlots": "No free slots in the next 7 days.",
+      "noDoctors": "No doctors are scheduled for this service.",
+      "today": "Today",
+      "book": "Book and send SMS ({language})",
+      "walkIn": "Check in now as walk-in",
+      "walkInDoctor": "Doctor for the walk-in (optional)",
+      "unassigned": "Unassigned",
+      "pending": "Saving...",
+      "noService": "No outpatient services are available.",
+      "unavailable": "Free slots are not available yet: the database does not let the front desk read doctors' shifts. The data team has been asked to enable it."
+    },
+    "booked": {
+      "confirmed": "Appointment booked: {service} with {doctor}, {date} at {time}.",
+      "checkedIn": "Checked in as a walk-in for {service}.",
+      "smsHeading": "SMS (simulated, not sent)",
+      "smsTo": "To: {phone}",
+      "smsNoPhone": "No phone number on record for this patient or guardian.",
+      "smsOff": "SMS confirmations are turned off in settings."
+    },
+    "sms": {
+      "confirmed": "GNRSH: Your appointment is confirmed. {service} with {doctor} on {date} at {time}."
+    },
+    "compare": {
+      "title": "Are these the same person?",
+      "intro": "{reason}. Ask the patient before you decide. The system never merges records on its own.",
+      "born": "Born",
+      "phone": "Phone",
+      "nationalId": "National ID",
+      "notRecorded": "not recorded",
+      "allergies": "Allergy",
+      "noAllergies": "none recorded",
+      "visits": "{count, plural, one {# completed visit} other {# completed visits}}",
+      "registered": "registered {year}",
+      "imported": "imported from old system",
+      "differ": "The allergies differ. If these are the same person, the doctor needs to see both.",
+      "confirmLabel": "How did you confirm? (saved to audit log)",
+      "same": "Same person, link records",
+      "different": "Different people",
+      "escalate": "Not sure, ask records office",
+      "keepNote": "Linking keeps both records readable. It can be undone by an admin.",
+      "back": "Back to search",
+      "pending": "Saving...",
+      "notDuplicate": "These records are not flagged as a possible duplicate.",
+      "decision": {
+        "same_person": "Same person (records linked)",
+        "different_people": "Different people",
+        "escalated": "Escalated to the records office",
+        "open": "Not decided"
+      },
+      "decidedBy": "Decided by {name} on {date}. How confirmed: {note}",
+      "male": "Male",
+      "female": "Female",
+      "unknownStaff": "a staff member"
+    },
+    "children": {
+      "title": "Find a child by guardian's phone",
+      "phoneLabel": "Guardian's phone number",
+      "submit": "Search",
+      "belongs": "This number belongs to {owners}.",
+      "linkedCount": "{count, plural, one {# child is linked to this number.} other {# children are linked to this number.}}",
+      "child": "Child",
+      "born": "Born",
+      "guardians": "Guardians",
+      "lastVisit": "Last visit",
+      "open": "Open",
+      "openFor": "Open {name}",
+      "hint": "Brought in by someone else, such as a grandmother? Search their number, or add them as a second guardian.",
+      "empty": "No children are linked to this number. You can register a child below."
+    },
+    "register": {
+      "title": "Register a new child",
+      "childName": "Child's full name",
+      "dateOfBirth": "Date of birth",
+      "sex": "Sex",
+      "female": "Female",
+      "male": "Male",
+      "guardian1": "Guardian 1",
+      "guardian2": "Guardian 2 (optional)",
+      "gName": "Full name",
+      "gRelationship": "Relationship (for example mother)",
+      "gPhone": "Phone number",
+      "check": "Before saving, the system checks for a child with a similar name and the same birth date under either guardian.",
+      "submit": "Register and book",
+      "pending": "Saving...",
+      "found": "Already linked to this guardian:",
+      "openExisting": "Open existing child",
+      "differentNote": "How did you confirm this is a different child?",
+      "anyway": "This is a different child, register anyway"
+    },
+    "errorPage": {
+      "title": "Something went wrong on this screen.",
+      "retry": "Try again"
     }
   }
 }

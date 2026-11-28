@@ -8,12 +8,14 @@ import { homeForRole, isRoleName, type RoleName } from "./roles";
 
 export interface StaffProfile {
   userId: string;
+  staffId: string;
   fullName: string;
   department: string | null;
   role: RoleName;
 }
 
 interface StaffRow {
+  id: string;
   full_name: string;
   department: string | null;
   active: boolean;
@@ -26,7 +28,7 @@ export async function fetchStaffProfile(
 ): Promise<StaffProfile | null> {
   const { data: row, error } = await supabase
     .from("staff")
-    .select("full_name, department, active, roles(name)")
+    .select("id, full_name, department, active, roles(name)")
     .eq("user_id", userId)
     .maybeSingle<StaffRow>();
   if (error) throw new Error("Could not load the staff profile");
@@ -35,7 +37,13 @@ export async function fetchStaffProfile(
   const roleRow = Array.isArray(row.roles) ? row.roles[0] : row.roles;
   if (!isRoleName(roleRow?.name)) return null;
 
-  return { userId, fullName: row.full_name, department: row.department, role: roleRow.name };
+  return {
+    userId,
+    staffId: row.id,
+    fullName: row.full_name,
+    department: row.department,
+    role: roleRow.name,
+  };
 }
 
 export const getStaffProfile = cache(async (): Promise<StaffProfile | null> => {
