@@ -10,7 +10,7 @@ Charles's app features for the GNRSH HMIS, in build order. The Supabase schema, 
 ## Your features
 
 - [x] 1. **Scaffold, shared layout, language toggle, deploy** - Next.js and TypeScript project with Tailwind, shadcn/ui and IBM Plex Sans; extract the theme from `design/wireframes/` into shared tokens and a common layout (header, navigation, banners, buttons, tables); `next-intl` English and Kiswahili toggle, PWA setup, and a first deploy to Vercel
-- [ ] 2. **Login and role home screens** - Supabase login by role (front desk, doctor, nurse, shift manager, admin), a home screen for each role in the shared theme, and a demo role switcher
+- [x] 2. **Login and role home screens** - Supabase login by role (front desk, doctor, nurse, shift manager, admin), a home screen for each role in the shared theme, and a demo role switcher
 - [ ] 3. **Front desk screens (F1, F1b, F1c)** - Build from wireframes `01`, `01b`, `01c`: find a patient by phone number and book, duplicate check with side-by-side records and a recorded decision, and child registration via up to two guardians
 - [ ] 4. **Appointments board and booking request reading (F2)** - Build from wireframe `02`: live board by doctor or service, active/waiting strip, floating next-arrivals window, and an inbox where Claude reads English and Kiswahili requests for front desk to confirm
 - [ ] 5. **Record, draft and approve (F3, F4)** - Build from wireframes `03` and `04`: consent banner, recording with Whisper transcription, handwritten-note photo flow read by Claude, a draft note with gaps flagged and suggested order chips, nothing saved until approval; tested on an iPhone

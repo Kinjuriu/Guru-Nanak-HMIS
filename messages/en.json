@@ -3,26 +3,64 @@
     "logoAlt": "Guru Nanak Ramgarhia Sikh Hospital",
     "mainNav": "Main",
     "language": "Language",
-    "notSignedIn": "Not signed in"
+    "signOut": "Sign out"
   },
   "nav": {
     "home": "Home"
   },
-  "home": {
-    "title": "GNRSH HMIS",
-    "intro": "Shared theme check. This page is temporary and is replaced by each role's home screen.",
-    "bannerTitle": "Draft for review.",
-    "bannerBody": "Notes drafted by the system are saved only after a clinician approves them.",
-    "primaryAction": "Search",
-    "outlineAction": "Register new patient",
-    "colName": "Name",
-    "colNumber": "Hospital no.",
-    "colBorn": "Sex, born",
-    "colStatus": "Status",
-    "statusInService": "In service",
-    "statusWaiting": "Waiting",
-    "statusAbnormal": "Abnormal result",
-    "statusDone": "Done",
-    "open": "Open"
+  "login": {
+    "title": "Sign in",
+    "email": "Email",
+    "password": "Password",
+    "submit": "Sign in",
+    "submitting": "Signing in...",
+    "errors": {
+      "invalid": "Email or password is incorrect.",
+      "noAccess": "This account does not have access to the portal. Ask an administrator.",
+      "unexpected": "Could not sign in. Try again."
+    }
+  },
+  "roles": {
+    "front_desk": "Front desk",
+    "doctor": "Doctor",
+    "nurse": "Nurse",
+    "nurse_in_charge": "Nurse in charge",
+    "shift_manager": "Shift manager",
+    "admin": "Admin"
+  },
+  "demo": {
+    "badge": "Demo",
+    "heading": "Demonstration mode",
+    "note": "For judges: pick a role to explore the screens. This uses no account and shows no patient data.",
+    "openAs": "Open as {role}",
+    "storageBlocked": "Your browser blocked local storage, so demonstration mode cannot start."
+  },
+  "roleHome": {
+    "titles": {
+      "front-desk": "Front desk",
+      "doctor": "Doctor",
+      "nurse": "Nurse",
+      "shift-manager": "Shift manager",
+      "admin": "Admin"
+    },
+    "greeting": "Welcome, {name}.",
+    "department": "Department: {department}.",
+    "demoGreeting": "Welcome. You are in demonstration mode: no account and no patient data.",
+    "screensHeading": "Your screens",
+    "comingSoon": "These screens arrive in later features.",
+    "screens": {
+      "F1": "Find patient and book (F1)",
+      "F1b": "Duplicate check (F1b)",
+      "F1c": "Child via guardian (F1c)",
+      "F2": "Appointments board (F2)",
+      "F3": "Record visit (F3)",
+      "F4": "Approve draft note (F4)",
+      "F5": "Shift cover (F5)",
+      "F6": "Roles and audit log (F6)",
+      "F7": "Doctor desktop (F7)",
+      "F8": "Ward round (F8)",
+      "F9": "Results (F9)",
+      "F10": "Users and settings (F10)"
+    }
   }
 }

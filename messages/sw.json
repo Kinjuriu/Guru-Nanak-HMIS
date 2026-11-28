@@ -3,26 +3,64 @@
     "logoAlt": "Hospitali ya Guru Nanak Ramgarhia Sikh",
     "mainNav": "Kuu",
     "language": "Lugha",
-    "notSignedIn": "Hujaingia"
+    "signOut": "Toka"
   },
   "nav": {
     "home": "Mwanzo"
   },
-  "home": {
-    "title": "GNRSH HMIS",
-    "intro": "Ukaguzi wa mandhari ya pamoja. Ukurasa huu ni wa muda na utabadilishwa na skrini ya mwanzo ya kila jukumu.",
-    "bannerTitle": "Rasimu ya kukaguliwa.",
-    "bannerBody": "Maelezo yaliyoandaliwa na mfumo huhifadhiwa tu baada ya mtaalamu wa afya kuyaidhinisha.",
-    "primaryAction": "Tafuta",
-    "outlineAction": "Sajili mgonjwa mpya",
-    "colName": "Jina",
-    "colNumber": "Nambari ya hospitali",
-    "colBorn": "Jinsia, kuzaliwa",
-    "colStatus": "Hali",
-    "statusInService": "Anahudumiwa",
-    "statusWaiting": "Anasubiri",
-    "statusAbnormal": "Matokeo yasiyo ya kawaida",
-    "statusDone": "Imekamilika",
-    "open": "Fungua"
+  "login": {
+    "title": "Ingia",
+    "email": "Barua pepe",
+    "password": "Nenosiri",
+    "submit": "Ingia",
+    "submitting": "Inaingia...",
+    "errors": {
+      "invalid": "Barua pepe au nenosiri si sahihi.",
+      "noAccess": "Akaunti hii haina ruhusa ya kutumia mfumo. Muulize msimamizi.",
+      "unexpected": "Imeshindwa kuingia. Jaribu tena."
+    }
+  },
+  "roles": {
+    "front_desk": "Dawati la mapokezi",
+    "doctor": "Daktari",
+    "nurse": "Muuguzi",
+    "nurse_in_charge": "Muuguzi mkuu",
+    "shift_manager": "Msimamizi wa zamu",
+    "admin": "Msimamizi"
+  },
+  "demo": {
+    "badge": "Onyesho",
+    "heading": "Hali ya onyesho",
+    "note": "Kwa majaji: chagua jukumu ili kuona skrini. Hii haitumii akaunti wala kuonyesha data ya wagonjwa.",
+    "openAs": "Fungua kama {role}",
+    "storageBlocked": "Kivinjari chako kimezuia hifadhi ya ndani, kwa hivyo hali ya onyesho haiwezi kuanza."
+  },
+  "roleHome": {
+    "titles": {
+      "front-desk": "Dawati la mapokezi",
+      "doctor": "Daktari",
+      "nurse": "Muuguzi",
+      "shift-manager": "Msimamizi wa zamu",
+      "admin": "Msimamizi"
+    },
+    "greeting": "Karibu, {name}.",
+    "department": "Idara: {department}.",
+    "demoGreeting": "Karibu. Uko katika hali ya onyesho: hakuna akaunti wala data ya wagonjwa.",
+    "screensHeading": "Skrini zako",
+    "comingSoon": "Skrini hizi zitaongezwa katika huduma zijazo.",
+    "screens": {
+      "F1": "Tafuta mgonjwa na weka miadi (F1)",
+      "F1b": "Ukaguzi wa rekodi mbili (F1b)",
+      "F1c": "Mtoto kupitia mlezi (F1c)",
+      "F2": "Ubao wa miadi (F2)",
+      "F3": "Rekodi ziara (F3)",
+      "F4": "Idhinisha rasimu ya maelezo (F4)",
+      "F5": "Kujaza zamu (F5)",
+      "F6": "Majukumu na kumbukumbu za ukaguzi (F6)",
+      "F7": "Dawati la daktari (F7)",
+      "F8": "Mzunguko wa wodi (F8)",
+      "F9": "Matokeo (F9)",
+      "F10": "Watumiaji na mipangilio (F10)"
+    }
   }
 }
