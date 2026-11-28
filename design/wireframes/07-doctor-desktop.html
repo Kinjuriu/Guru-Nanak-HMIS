@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Doctor desktop: queue and patient chart</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F8}
+a{color:#1F3A5F}a:hover{color:#142842}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'IBM Plex Sans', sans-serif; color: #1B2430; min-height: 860px; display: flex; flex-direction: column; position: relative">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; background: #FFFFFF; border-bottom: 4px solid #FBD007">
+    <img src="assets/gnrsh-logo.png" alt="Guru Nanak Ramgarhia Sikh Hospital" style="height: 44px; width: auto">
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #1F3A5F">
+      <span style="font-weight: 600; text-decoration: underline">My queue</span><span>Ward round</span><a href="09-doctor-results.html" style="color: #1F3A5F; text-decoration: none">Results (3 new)</a>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+      <div role="group" aria-label="Language" style="display: flex; border: 1px solid #1F3A5F"><button style="background: #1F3A5F; color: #FFFFFF; border: 0; padding: 6px 10px; font-weight: 600">EN</button><button style="background: #FFFFFF; color: #1F3A5F; border: 0; padding: 6px 10px">SW</button></div>
+      <span>Dr Otieno · General</span>
+    </div>
+  </header>
+
+  <main style="display: flex; flex-wrap: wrap; gap: 20px; padding: 20px 24px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
+    <aside aria-label="My queue" style="flex: 1 1 220px; min-width: 0; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Waiting for me (4)</h2>
+      <div style="background: #E8EEF5; border: 1px solid #1F3A5F; padding: 10px; display: flex; flex-direction: column; gap: 2px"><strong>Mohammed Ahmed</strong><span>In service · 6 min</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px; display: flex; flex-direction: column; gap: 2px"><strong>Lucy Odhiambo</strong><span>Waiting 41 min</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px; display: flex; flex-direction: column; gap: 2px"><strong>Brian Wekesa</strong><span>Waiting 18 min</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px; display: flex; flex-direction: column; gap: 2px"><strong>Ann Muthoni</strong><span>Lab result back</span></div>
+    </aside>
+
+    <section style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 14px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px">
+        <div style="display: flex; flex-direction: column; gap: 2px"><strong style="font-size: 18px">Mohammed Ahmed</strong><span style="font-size: 13px; color: #52606D">M, 48 · GN-004512 · Phone 0722 *** 410 · Consent to record: yes</span></div>
+        <span style="align-self: center; padding: 4px 8px; border: 2px solid #B42318; color: #B42318; font-weight: 600; font-size: 13px">Allergies: sulfa drugs, penicillin (from linked record)</span>
+      </div>
+      <div style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px; font-size: 13px">
+        <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px"><span style="color: #52606D">BP</span><br><strong style="font-size: 17px">188/118</strong></div>
+        <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px"><span style="color: #52606D">Pulse</span><br><strong style="font-size: 17px">88</strong></div>
+        <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px"><span style="color: #52606D">Temp</span><br><strong style="font-size: 17px">36.8 °C</strong></div>
+        <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 10px"><span style="color: #52606D">Weight</span><br><strong style="font-size: 17px">84 kg</strong></div>
+      </div>
+      <p style="margin: 0; font-size: 12px; color: #52606D">Vitals taken at triage by Nurse Achieng, 09:14</p>
+      <div style="display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; font-size: 13px">
+        <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; display: flex; flex-direction: column; gap: 4px"><strong>Conditions</strong><span>Hypertension, since 2021</span><strong style="margin-top: 6px">Current medicines</strong><span>Amlodipine 5 mg daily</span></div>
+        <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; display: flex; flex-direction: column; gap: 4px"><strong>Past visits</strong><span>2 Sep 2026 · BP review · Dr Kaur</span><span>14 May 2026 · Headache · Dr Otieno</span><span>Results: U&amp;E normal, Mar 2026</span></div>
+      </div>
+    </section>
+
+    <aside aria-label="Visit note" style="flex: 1 1 300px; min-width: 0; background: #FFFFFF; border: 1px solid #D5DBE1; padding: 14px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+      <h2 style="margin: 0; font-size: 16px; font-weight: 600">Today's note</h2>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <button style="height: 44px; background: #B42318; color: #FFFFFF; border: 0; font-weight: 600">Start recording</button>
+        <button style="height: 44px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F">Upload photo of notes</button>
+        <button style="height: 44px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F">Type instead</button>
+      </div>
+      <p style="margin: 0; color: #52606D">Or record on your phone; the draft appears here for review.</p>
+      <h2 style="margin: 6px 0 0; font-size: 16px; font-weight: 600">Orders and referrals</h2>
+      <button style="height: 40px; background: #1F3A5F; color: #FFFFFF; border: 0; text-align: left; padding: 0 12px; font-weight: 600">Admit to ward</button>
+      <button style="height: 40px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F; text-align: left; padding: 0 12px">Lab test</button>
+      <button style="height: 40px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F; text-align: left; padding: 0 12px">Imaging</button>
+      <button style="height: 40px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F; text-align: left; padding: 0 12px">Prescription</button>
+      <button style="height: 40px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F; text-align: left; padding: 0 12px">Book follow-up</button>
+    </aside>
+  </main>
+  <div role="status" aria-live="polite" style="position: absolute; right: 24px; bottom: 24px; width: 260px; background: #FFFFFF; border: 1px solid #1F3A5F; box-shadow: 0 4px 16px rgba(27,36,48,0.18); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div style="display: flex; justify-content: space-between; color: #52606D"><span>Next patient</span><button aria-label="Minimise" style="border: 0; background: transparent; color: #52606D; padding: 0 4px">_</button></div><strong style="font-size: 15px">Lucy Odhiambo</strong><span>Waiting 41 min · follow-up, BP</span><button style="height: 40px; background: #1F3A5F; color: #FFFFFF; border: 0; font-weight: 600">Call in when done</button></div>
+</div>
+
+
+</body>
+</html>

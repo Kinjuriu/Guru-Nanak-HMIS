@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Front desk: find patient</title>
+
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F8}
+a{color:#1F3A5F}a:hover{color:#142842}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'IBM Plex Sans', sans-serif; color: #1B2430; min-height: 860px; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; background: #FFFFFF; color: #1B2430; border-bottom: 4px solid #FBD007"><img src="assets/gnrsh-logo.png" alt="Guru Nanak Ramgarhia Sikh Hospital" style="height: 44px; width: auto"><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><a href="01-front-desk-find-and-book.html" style="color: #1F3A5F; text-decoration: underline; font-weight: 600">Patients</a><a href="02-front-desk-appointments-board.html" style="color: #1F3A5F; text-decoration: none; font-weight: 500">Appointments</a><span style="color: #1F3A5F; text-decoration: none; font-weight: 500">Doctors' calendars</span></nav><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><div role="group" aria-label="Language" style="display: flex; border: 1px solid #1F3A5F"><button style="background: #1F3A5F; color: #FFFFFF; border: 0; padding: 6px 10px; font-weight: 600">EN</button><button style="background: #FFFFFF; color: #1F3A5F; border: 0; padding: 6px 10px">SW</button></div><span>Wanjiru K. · Front desk</span></div></header>
+
+  <main style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
+    <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 16px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 600">Find a patient</h1>
+      <form style="display: flex; flex-wrap: wrap; gap: 8px; align-items: flex-end">
+        <div style="display: flex; flex-direction: column; gap: 4px; flex: 1 1 280px">
+          <label for="phone" style="font-size: 13px; font-weight: 500">Phone number (patient or guardian)</label>
+          <input id="phone" value="0712 345 678" style="font-family: inherit; font-size: 16px; padding: 10px 12px; border: 1px solid #9AA5B1; background: #FFFFFF">
+        </div>
+        <button type="button" style="height: 44px; padding: 0 20px; background: #1F3A5F; color: #FFFFFF; border: 0; font-size: 15px; font-weight: 600">Search</button>
+        <button type="button" style="height: 44px; padding: 0 20px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F; font-size: 15px">Register new patient</button>
+      </form>
+      <p style="margin: 0; font-size: 14px; color: #52606D">3 records share this number. Pick the person in front of you.</p>
+      <a href="01b-front-desk-duplicate-check.html" style="display: block; padding: 10px 12px; background: #FDF3EC; border: 1px solid #C2610F; color: #8A3B00; font-size: 14px; text-decoration: none"><strong>Possible duplicate:</strong> Mohammed Ahmed may also be GN-009871 (Mohamed Ahmed, old system). Review before booking.</a>
+
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 560px">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #D5DBE1; color: #52606D">
+              <th style="padding: 10px 12px; font-weight: 500">Name</th>
+              <th style="padding: 10px 12px; font-weight: 500">Hospital no.</th>
+              <th style="padding: 10px 12px; font-weight: 500">Sex, born</th>
+              <th style="padding: 10px 12px; font-weight: 500">Link to number</th>
+              <th style="padding: 10px 12px; font-weight: 500">Last visit</th>
+              <th style="padding: 10px 12px"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 12px; font-weight: 600">Mohammed Ahmed</td>
+              <td style="padding: 12px">GN-004512</td>
+              <td style="padding: 12px">M, 12 Mar 1978</td>
+              <td style="padding: 12px">Own number</td>
+              <td style="padding: 12px">3 Oct 2026, General</td>
+              <td style="padding: 12px"><button style="padding: 6px 12px; background: #1F3A5F; color: #FFFFFF; border: 0">Open</button></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 12px; font-weight: 600">Fatuma Ahmed</td>
+              <td style="padding: 12px">GN-009871</td>
+              <td style="padding: 12px">F, 2 Aug 1984</td>
+              <td style="padding: 12px">Own number</td>
+              <td style="padding: 12px">12 Nov 2026, Maternity</td>
+              <td style="padding: 12px"><button style="padding: 6px 12px; background: #1F3A5F; color: #FFFFFF; border: 0">Open</button></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px; font-weight: 600">Amina Ahmed</td>
+              <td style="padding: 12px">GN-011203</td>
+              <td style="padding: 12px">F, 4 Jun 2019 (child)</td>
+              <td style="padding: 12px">Guardian 1 of 2</td>
+              <td style="padding: 12px">21 Nov 2026, Paediatrics</td>
+              <td style="padding: 12px"><button style="padding: 6px 12px; background: #1F3A5F; color: #FFFFFF; border: 0">Open</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <aside aria-label="Book appointment" style="flex: 1 1 360px; min-width: 0; background: #FFFFFF; border: 1px solid #D5DBE1; padding: 20px; display: flex; flex-direction: column; gap: 12px; font-size: 14px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Book for Mohammed Ahmed</h2>
+      <div style="display: flex; flex-direction: column; gap: 4px"><label for="bsvc" style="font-size: 13px; font-weight: 500">Service</label><select id="bsvc" style="font-family: inherit; font-size: 15px; padding: 10px; border: 1px solid #9AA5B1; background: #FFFFFF"><option>General consultation</option></select></div>
+      <span style="font-size: 13px; font-weight: 500">Next free slots, by doctor</span>
+      <div style="display: flex; flex-direction: column; gap: 8px">
+        <div style="border: 1px solid #D5DBE1; padding: 10px; display: flex; flex-direction: column; gap: 6px"><strong>Dr Otieno</strong><div style="display: flex; flex-wrap: wrap; gap: 6px"><button style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #1F3A5F; color: #1F3A5F">Today 9:30</button><button style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #1F3A5F; color: #1F3A5F">Today 10:30</button><button style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #1F3A5F; color: #1F3A5F">Tue 8:00</button></div></div>
+        <div style="border: 1px solid #D5DBE1; padding: 10px; display: flex; flex-direction: column; gap: 6px"><strong>Dr Wambui</strong><div style="display: flex; flex-wrap: wrap; gap: 6px"><button style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #1F3A5F; color: #1F3A5F">Today 14:00</button><button style="padding: 6px 10px; background: #FFFFFF; border: 1px solid #1F3A5F; color: #1F3A5F">Wed 9:00</button></div></div>
+      </div>
+      <button style="height: 44px; background: #1F3A5F; color: #FFFFFF; border: 0; font-size: 15px; font-weight: 600">Book and send SMS (English)</button>
+      <button style="height: 44px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F; font-size: 14px">Check in now as walk-in</button>
+    </aside>
+  </main>
+</div>
+
+
+</body>
+</html>

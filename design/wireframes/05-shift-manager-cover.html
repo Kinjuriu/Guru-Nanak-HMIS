@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Shift manager: cover a missed shift</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F8}
+a{color:#1F3A5F}a:hover{color:#142842}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'IBM Plex Sans', sans-serif; color: #1B2430; min-height: 860px; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; background: #FFFFFF; color: #1B2430; border-bottom: 4px solid #FBD007"><img src="assets/gnrsh-logo.png" alt="Guru Nanak Ramgarhia Sikh Hospital" style="height: 44px; width: auto"><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><span style="color: #1F3A5F; text-decoration: underline; font-weight: 600">Roster</span><span style="color: #1F3A5F; text-decoration: none; font-weight: 500">Staff</span><span style="color: #1F3A5F; text-decoration: none; font-weight: 500">Locums</span></nav><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><div role="group" aria-label="Language" style="display: flex; border: 1px solid #1F3A5F"><button style="background: #1F3A5F; color: #FFFFFF; border: 0; padding: 6px 10px; font-weight: 600">EN</button><button style="background: #FFFFFF; color: #1F3A5F; border: 0; padding: 6px 10px">SW</button></div><span>Sr. Harjit K. · Shift manager</span></div></header>
+
+  <main style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
+    <section style="flex: 1 1 380px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <h1 style="margin: 0; font-size: 22px; font-weight: 600">Uncovered shifts (2)</h1>
+      <div style="background: #FFFFFF; border: 2px solid #B42318; padding: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+        <strong style="font-size: 15px">Maternity ward · Nurse</strong>
+        <span>Tonight 19:00 to 07:00</span>
+        <span style="color: #52606D">Sr. Mary Wanjiku called in sick at 14:20</span>
+        <span style="color: #B42318; font-weight: 600">Starts in 4 hours</span>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 14px">
+        <strong style="font-size: 15px">Casualty · Medical officer</strong>
+        <span>Tomorrow 07:00 to 19:00</span>
+        <span style="color: #52606D">Dr Kiprono on approved leave</span>
+      </div>
+    </section>
+
+    <section style="flex: 999 1 560px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Who can cover Maternity, tonight 19:00 to 07:00</h2>
+      <p style="margin: 0; font-size: 13px; color: #52606D">Shows staff with the right cadre and qualification who are not on shift and under their weekly hours limit. Regular staff first, then locums.</p>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 600px">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #D5DBE1; color: #52606D">
+              <th style="padding: 10px 12px; font-weight: 500">Name</th>
+              <th style="padding: 10px 12px; font-weight: 500">Type</th>
+              <th style="padding: 10px 12px; font-weight: 500">Qualification</th>
+              <th style="padding: 10px 12px; font-weight: 500">Hours this week</th>
+              <th style="padding: 10px 12px; font-weight: 500">Last shift ended</th>
+              <th style="padding: 10px 12px"></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 12px; font-weight: 600">Sr. Faith Chebet</td>
+              <td style="padding: 12px">Regular</td>
+              <td style="padding: 12px">Midwife, KRCHN</td>
+              <td style="padding: 12px">24 of 45</td>
+              <td style="padding: 12px">Yesterday 19:00</td>
+              <td style="padding: 12px"><button style="padding: 8px 14px; background: #1F3A5F; color: #FFFFFF; border: 0">Ask to cover</button></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 12px; font-weight: 600">Sr. Ruth Nyambura</td>
+              <td style="padding: 12px">Regular</td>
+              <td style="padding: 12px">Midwife, KRCHN</td>
+              <td style="padding: 12px">36 of 45</td>
+              <td style="padding: 12px">Today 07:00</td>
+              <td style="padding: 12px"><button style="padding: 8px 14px; background: #1F3A5F; color: #FFFFFF; border: 0">Ask to cover</button></td>
+            </tr>
+            <tr>
+              <td style="padding: 12px; font-weight: 600">Sr. Gurpreet Sandhu</td>
+              <td style="padding: 12px">Locum</td>
+              <td style="padding: 12px">Midwife, KRCHN</td>
+              <td style="padding: 12px">Available tonight</td>
+              <td style="padding: 12px">3 days ago</td>
+              <td style="padding: 12px"><button style="padding: 8px 14px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F">Ask to cover</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 8px"><button style="height: 44px; padding: 0 16px; background: #1F3A5F; color: #FFFFFF; border: 0; font-weight: 600">Offer to all 3 by SMS, first to accept gets it</button><span style="align-self: center; font-size: 13px; color: #52606D">Licences checked: all valid to 2027</span></div>
+      <p style="margin: 0; font-size: 13px; color: #52606D">2 others hidden: Sr. Akinyi (already on shift tonight), Sr. Moraa (over hours limit). <a href="#">Show anyway</a></p>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; font-size: 13px">
+        <strong>Status:</strong> SMS sent to Sr. Faith Chebet at 14:31. Waiting for her reply. You confirm the cover once she accepts.
+      </div>
+    </section>
+  </main>
+</div>
+
+
+</body>
+</html>

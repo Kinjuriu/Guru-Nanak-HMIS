@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Nurse: ward round</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F8}
+a{color:#1F3A5F}a:hover{color:#142842}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'IBM Plex Sans', sans-serif; color: #1B2430; min-height: 820px; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; background: #FFFFFF; border-bottom: 4px solid #FBD007">
+    <img src="assets/gnrsh-logo.png" alt="Guru Nanak Ramgarhia Sikh Hospital" style="height: 44px; width: auto">
+    <nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px; color: #1F3A5F">
+      <span style="font-weight: 600; text-decoration: underline">Ward round</span><span>Admissions (2)</span><span>Handover</span>
+    </nav>
+    <div style="display: flex; align-items: center; gap: 12px; font-size: 14px">
+      <div role="group" aria-label="Language" style="display: flex; border: 1px solid #1F3A5F"><button style="background: #1F3A5F; color: #FFFFFF; border: 0; padding: 6px 10px; font-weight: 600">EN</button><button style="background: #FFFFFF; color: #1F3A5F; border: 0; padding: 6px 10px">SW</button></div>
+      <span>Sr. Achieng · Medical ward</span>
+    </div>
+  </header>
+
+  <main style="padding: 20px 24px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto; display: flex; flex-direction: column; gap: 14px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+      <div><h1 style="margin: 0; font-size: 22px; font-weight: 600">Medical ward · 7 of 8 beds occupied</h1><span style="font-size: 13px; color: #52606D">Morning round, 07:30 · 2 patients seen</span></div>
+      <button style="height: 44px; padding: 0 18px; background: #1F3A5F; color: #FFFFFF; border: 0; font-weight: 600">Start round at next bed</button>
+    </div>
+    <div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; font-size: 13px">
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><strong>Bed 1 · Grace Atieno</strong><span style="color: #1E7B4F; font-weight: 600">Seen 07:41</span></div><span>F, 58 · Day 3 · Diabetes, foot ulcer</span><span style="color: #52606D">Note approved by Sr. Achieng</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><strong>Bed 2 · Peter Kamau</strong><span style="color: #1E7B4F; font-weight: 600">Seen 07:52</span></div><span>M, 71 · Day 1 · Pneumonia</span><span style="color: #8A3B00">Draft note waiting for approval</span></div>
+      <div style="background: #FFFFFF; border: 2px solid #B42318; padding: 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><strong>Bed 3 · Halima Yusuf</strong><span style="color: #B42318; font-weight: 600">Vitals overdue</span></div><span>F, 34 · Day 2 · Malaria</span><span>Last temp 38.9 °C at 02:00</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><strong>Bed 4 · Simon Kiptoo</strong><span style="color: #52606D">Not seen</span></div><span>M, 45 · Day 5 · Post-op</span><span style="color: #52606D">For discharge today</span></div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><strong>Bed 5 · Rose Njoki</strong><span style="color: #52606D">Not seen</span></div><span>F, 66 · Day 4 · Heart failure</span><span style="color: #52606D">Consent to record: no, use photo or typing</span></div>
+      <div style="background: #E8EEF5; border: 1px solid #1F3A5F; padding: 12px; display: flex; flex-direction: column; gap: 4px"><div style="display: flex; justify-content: space-between"><strong>Bed 6 · Mohammed Ahmed</strong><span style="font-weight: 600">New</span></div><span>M, 48 · Admitted 12:10 from OPD by Dr Otieno</span><span>Severe hypertension · BP checks every 2 hours</span></div>
+    </div>
+    <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 12px; align-items: center; justify-content: space-between">
+      <span><strong>Shift handover:</strong> Claude can summarise every approved note from this round into a handover list for the night nurse.</span>
+      <button style="height: 40px; padding: 0 14px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F">Draft handover</button>
+    </div>
+  </main>
+</div>
+
+
+</body>
+</html>

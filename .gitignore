@@ -1,0 +1,12 @@
+node_modules/
+.next/
+out/
+.env
+.env.local
+.env*.local
+.vercel/
+__pycache__/
+*.pyc
+.venv/
+.DS_Store
+supabase/.temp/

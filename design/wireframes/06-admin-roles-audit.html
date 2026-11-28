@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Admin: roles and audit log</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F8}
+a{color:#1F3A5F}a:hover{color:#142842}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'IBM Plex Sans', sans-serif; color: #1B2430; min-height: 820px; display: flex; flex-direction: column">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; background: #FFFFFF; color: #1B2430; border-bottom: 4px solid #FBD007"><img src="assets/gnrsh-logo.png" alt="Guru Nanak Ramgarhia Sikh Hospital" style="height: 44px; width: auto"><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><a href="10-admin-users-settings.html" style="color: #1F3A5F; text-decoration: none; font-weight: 500">Users and settings</a><span style="color: #1F3A5F; text-decoration: underline; font-weight: 600">Roles</span><span style="color: #1F3A5F; text-decoration: none; font-weight: 500">Services</span><span style="color: #1F3A5F; text-decoration: none; font-weight: 500">Audit log</span></nav><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><span>P. Singh · Admin</span></div></header>
+
+  <main style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
+    <section style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 12px">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 600">Roles and what they can see</h1>
+        <button style="height: 40px; padding: 0 16px; background: #1F3A5F; color: #FFFFFF; border: 0; font-weight: 600">Add role</button>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px; min-width: 620px">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #D5DBE1; color: #52606D">
+              <th style="padding: 10px 12px; font-weight: 500">Role</th>
+              <th style="padding: 10px 12px; font-weight: 500">Contact details</th>
+              <th style="padding: 10px 12px; font-weight: 500">Visit notes</th>
+              <th style="padding: 10px 12px; font-weight: 500">Appointments</th>
+              <th style="padding: 10px 12px; font-weight: 500">Roster</th>
+              <th style="padding: 10px 12px; font-weight: 500">Staff</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E6EAEE"><td style="padding: 12px; font-weight: 600">Front desk</td><td style="padding: 12px">Edit</td><td style="padding: 12px; color: #52606D">No access</td><td style="padding: 12px">Edit</td><td style="padding: 12px; color: #52606D">No access</td><td style="padding: 12px; color: #52606D">No access</td></tr>
+            <tr style="border-bottom: 1px solid #E6EAEE"><td style="padding: 12px; font-weight: 600">Doctor</td><td style="padding: 12px">View</td><td style="padding: 12px">Edit own patients</td><td style="padding: 12px">View</td><td style="padding: 12px">View own</td><td style="padding: 12px; color: #52606D">No access</td></tr>
+            <tr style="border-bottom: 1px solid #E6EAEE"><td style="padding: 12px; font-weight: 600">Nurse</td><td style="padding: 12px">View</td><td style="padding: 12px">Edit own ward</td><td style="padding: 12px">View</td><td style="padding: 12px">View own</td><td style="padding: 12px; color: #52606D">No access</td></tr>
+            <tr style="border-bottom: 1px solid #E6EAEE"><td style="padding: 12px; font-weight: 600">Nurse in charge<br><span style="font-weight: 400; font-size: 12px; color: #52606D">Nurse + roster edit</span></td><td style="padding: 12px">View</td><td style="padding: 12px">Edit own ward</td><td style="padding: 12px">View</td><td style="padding: 12px">Edit own ward</td><td style="padding: 12px; color: #52606D">No access</td></tr>
+            <tr style="border-bottom: 1px solid #E6EAEE"><td style="padding: 12px; font-weight: 600">Shift manager</td><td style="padding: 12px; color: #52606D">No access</td><td style="padding: 12px; color: #52606D">No access</td><td style="padding: 12px">View</td><td style="padding: 12px">Edit</td><td style="padding: 12px">View</td></tr>
+            <tr><td style="padding: 12px; font-weight: 600">Admin</td><td style="padding: 12px">View</td><td style="padding: 12px; color: #52606D">No access</td><td style="padding: 12px">View</td><td style="padding: 12px">View</td><td style="padding: 12px">Edit</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #52606D">Roles can build on other roles, as in OpenMRS. These rules are enforced in the database, so hiding a screen is never the only protection.</p>
+    </section>
+
+    <aside aria-label="Audit log" style="flex: 1 1 340px; min-width: 0; background: #FFFFFF; border: 1px solid #D5DBE1; padding: 16px; display: flex; flex-direction: column; gap: 10px; font-size: 13px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Audit log, today</h2>
+      <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #E6EAEE; padding-bottom: 8px"><span style="color: #52606D">14:31 · Sr. Harjit K.</span><span>Asked Sr. Faith Chebet to cover Maternity night shift</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #E6EAEE; padding-bottom: 8px"><span style="color: #52606D">11:05 · Dr Otieno</span><span>Approved visit note for GN-004512</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px; border-bottom: 1px solid #E6EAEE; padding-bottom: 8px"><span style="color: #52606D">09:12 · Wanjiru K.</span><span>Confirmed WhatsApp booking for GN-011203</span></div>
+      <div style="display: flex; flex-direction: column; gap: 2px"><span style="color: #52606D">08:40 · Wanjiru K.</span><span>Viewed record GN-011203</span></div>
+      <a href="#" style="font-size: 13px">Export log (CSV)</a>
+    </aside>
+  </main>
+</div>
+
+
+</body>
+</html>

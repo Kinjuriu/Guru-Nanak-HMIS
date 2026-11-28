@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Live appointments board</title>
+
+
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#F4F6F8}
+a{color:#1F3A5F}a:hover{color:#142842}
+button{font-family:inherit}
+</style>
+</head>
+<body>
+
+
+<div style="font-family: 'IBM Plex Sans', sans-serif; color: #1B2430; min-height: 860px; display: flex; flex-direction: column; position: relative">
+  <header style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; padding: 10px 24px; background: #FFFFFF; color: #1B2430; border-bottom: 4px solid #FBD007"><img src="assets/gnrsh-logo.png" alt="Guru Nanak Ramgarhia Sikh Hospital" style="height: 44px; width: auto"><nav aria-label="Main" style="display: flex; flex-wrap: wrap; gap: 20px; font-size: 14px"><a href="01-front-desk-find-and-book.html" style="color: #1F3A5F; text-decoration: none; font-weight: 500">Patients</a><a href="02-front-desk-appointments-board.html" style="color: #1F3A5F; text-decoration: underline; font-weight: 600">Appointments</a><span style="color: #1F3A5F; text-decoration: none; font-weight: 500">Doctors' calendars</span></nav><div style="display: flex; align-items: center; gap: 12px; font-size: 14px"><div role="group" aria-label="Language" style="display: flex; border: 1px solid #1F3A5F"><button style="background: #1F3A5F; color: #FFFFFF; border: 0; padding: 6px 10px; font-weight: 600">EN</button><button style="background: #FFFFFF; color: #1F3A5F; border: 0; padding: 6px 10px">SW</button></div><span>Wanjiru K. · Front desk</span></div></header>
+
+  <main style="display: flex; flex-wrap: wrap; gap: 24px; padding: 24px; max-width: 1280px; width: 100%; box-sizing: border-box; margin: 0 auto">
+    <section style="flex: 999 1 600px; min-width: 0; display: flex; flex-direction: column; gap: 14px">
+      <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+        <h1 style="margin: 0; font-size: 22px; font-weight: 600">Today, Monday 30 November</h1>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px; font-size: 13px">
+          <label for="svc" style="align-self: center">Service</label>
+          <select id="svc" style="font-family: inherit; font-size: 14px; padding: 8px; border: 1px solid #9AA5B1; background: #FFFFFF"><option>All services</option></select>
+          <button style="height: 40px; padding: 0 16px; background: #1F3A5F; color: #FFFFFF; border: 0; font-weight: 600">Check in walk-in</button>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 12px 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="display: flex; flex-wrap: wrap; gap: 24px"><span><strong style="font-size: 18px">14</strong> active visits</span><span><strong style="font-size: 18px">6</strong> waiting</span><span><strong style="font-size: 18px">22 min</strong> average wait</span></div>
+        <div style="display: flex; flex-wrap: wrap; gap: 8px">
+          <span style="padding: 6px 10px; border: 2px solid #B42318">J. Kariuki · Casualty · Emergency · 2 min</span>
+          <span style="padding: 6px 10px; border: 1px solid #9AA5B1">L. Odhiambo · General · Waiting 41 min</span>
+          <span style="padding: 6px 10px; border: 1px solid #9AA5B1">K. Patel · Lab · Waiting 25 min</span>
+          <span style="padding: 6px 10px; background: #E8EEF5">M. Ahmed · General · In service</span>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; overflow-x: auto">
+        <table style="width: 100%; border-collapse: collapse; font-size: 13px; min-width: 640px">
+          <thead>
+            <tr style="text-align: left; border-bottom: 1px solid #D5DBE1; color: #52606D">
+              <th style="padding: 10px; font-weight: 500; width: 64px">Time</th>
+              <th style="padding: 10px; font-weight: 500">General · Dr Otieno</th>
+              <th style="padding: 10px; font-weight: 500">Paediatrics · Dr Kaur</th>
+              <th style="padding: 10px; font-weight: 500">Imaging · X-ray</th>
+              <th style="padding: 10px; font-weight: 500">Lab</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 10px; color: #52606D">9:00</td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #E8EEF5; border-left: 0">M. Ahmed · Checked in</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #E8EEF5">A. Ahmed · Confirmed</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #E8EEF5">P. Njeri · Confirmed</div></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 10px; color: #52606D">9:30</td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #FDF3EC; color: #8A3B00">Requested · needs confirming</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #E8EEF5">S. Singh · Referral</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+            </tr>
+            <tr style="border-bottom: 1px solid #E6EAEE">
+              <td style="padding: 10px; color: #52606D">10:00</td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #E8EEF5">M. Achieng · Confirmed</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #F2F2F2; color: #52606D">D. Kamau · No-show</div></td>
+            </tr>
+            <tr>
+              <td style="padding: 10px; color: #52606D">10:30</td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; background: #E8EEF5">B. Wekesa · Confirmed</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+              <td style="padding: 6px"><div style="padding: 8px; border: 1px dashed #9AA5B1; color: #52606D">Free</div></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="margin: 0; font-size: 13px; color: #52606D">Updates live. Dashed cells are free slots; click one to book.</p>
+    </section>
+
+    <aside aria-label="Booking requests" style="flex: 1 1 340px; min-width: 0; display: flex; flex-direction: column; gap: 12px">
+      <h2 style="margin: 0; font-size: 18px; font-weight: 600">Requests to confirm (4)</h2>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 14px; display: flex; flex-direction: column; gap: 8px; font-size: 13px">
+        <div style="display: flex; justify-content: space-between; color: #52606D"><span>WhatsApp · 08:12</span><span>Kiswahili</span></div>
+        <p style="margin: 0; font-style: italic">"Habari, nataka kumleta mtoto wangu kwa daktari wa watoto kesho asubuhi."</p>
+        <div style="border-top: 1px solid #E6EAEE; padding-top: 8px; display: flex; flex-direction: column; gap: 2px">
+          <span><strong>Claude read this as:</strong> Paediatrics, tomorrow morning, for a child</span>
+          <span>Phone matches: Amina Ahmed (guardian Fatuma Ahmed)</span>
+          <span>Suggested slot: 9:30, Dr Kaur</span>
+        </div>
+        <div style="display: flex; gap: 8px">
+          <button style="flex: 1; height: 44px; background: #1F3A5F; color: #FFFFFF; border: 0; font-weight: 600">Confirm and send SMS</button>
+          <button style="flex: 1; height: 44px; background: #FFFFFF; color: #1F3A5F; border: 1px solid #1F3A5F">Pick another slot</button>
+        </div>
+      </div>
+      <div style="background: #FFFFFF; border: 1px solid #D5DBE1; padding: 14px; display: flex; flex-direction: column; gap: 4px; font-size: 13px">
+        <div style="display: flex; justify-content: space-between; color: #52606D"><span>Phone call · 07:55</span><span>English</span></div>
+        <span><strong>Grace Atieno</strong>, diabetes clinic follow-up, any day this week</span>
+        <span style="color: #8A3B00">From the health camp list, not yet called back</span>
+      </div>
+    </aside>
+  </main>
+  <div role="status" aria-live="polite" style="position: absolute; right: 24px; bottom: 24px; width: 260px; background: #FFFFFF; border: 1px solid #1F3A5F; box-shadow: 0 4px 16px rgba(27,36,48,0.18); padding: 12px 14px; display: flex; flex-direction: column; gap: 6px; font-size: 13px"><div style="display: flex; justify-content: space-between; color: #52606D"><span>Live · next arrivals</span><button aria-label="Minimise" style="border: 0; background: transparent; color: #52606D; padding: 0 4px">_</button></div><span><strong>9:30</strong> Amina Ahmed, Dr Kaur, not arrived</span><span><strong>9:30</strong> S. Singh, X-ray, arrived</span><span style="color: #8A3B00"><strong>Dr Otieno</strong> is free now, 2 walk-ins waiting</span></div>
+</div>
+
+
+</body>
+</html>
