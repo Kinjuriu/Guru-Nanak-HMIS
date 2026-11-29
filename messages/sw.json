@@ -11,7 +11,11 @@
     "children": "Watoto",
     "appointments": "Miadi",
     "myPatients": "Wagonjwa wangu",
-    "shiftCover": "Kujaza zamu"
+    "shiftCover": "Kujaza zamu",
+    "results": "Majibu",
+    "wardRound": "Mzunguko wa wodi",
+    "usersSettings": "Watumiaji na mipangilio",
+    "rolesAudit": "Majukumu na ukaguzi"
   },
   "login": {
     "title": "Ingia",

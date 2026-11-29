@@ -17,7 +17,21 @@ function navItemsFor(role: RoleName): NavItem[] {
       { href: "/front-desk/children", labelKey: "nav.children" },
     ];
   }
-  if (role === "doctor") return [{ href: "/doctor", labelKey: "nav.myPatients" }];
+  if (role === "doctor") {
+    return [
+      { href: "/doctor", labelKey: "nav.myPatients" },
+      { href: "/doctor/results", labelKey: "nav.results" },
+    ];
+  }
+  if (role === "nurse" || role === "nurse_in_charge") {
+    return [{ href: "/nurse", labelKey: "nav.wardRound" }];
+  }
+  if (role === "admin") {
+    return [
+      { href: "/admin", labelKey: "nav.usersSettings" },
+      { href: "/admin/roles", labelKey: "nav.rolesAudit" },
+    ];
+  }
   if (role === "shift_manager") {
     return [
       { href: homeForRole(role), labelKey: "nav.home" },

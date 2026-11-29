@@ -11,7 +11,11 @@
     "children": "Children",
     "appointments": "Appointments",
     "myPatients": "My patients",
-    "shiftCover": "Shift cover"
+    "shiftCover": "Shift cover",
+    "results": "Results",
+    "wardRound": "Ward round",
+    "usersSettings": "Users and settings",
+    "rolesAudit": "Roles and audit"
   },
   "login": {
     "title": "Sign in",
