@@ -1,9 +1,11 @@
 import { cn } from "@/lib/utils";
 import type { Copy } from "./copy";
 
-export function AdminTabs({ current, c }: { current: "users" | "roles"; c: Copy }) {
+export function AdminTabs({ current, c }: { current: "users" | "staff" | "patients" | "roles"; c: Copy }) {
   const tabs = [
     { key: "users", href: "/admin", label: c.tabUsers },
+    { key: "staff", href: "/admin/staff/all", label: c.tabStaff },
+    { key: "patients", href: "/admin/patients", label: c.tabPatients },
     { key: "roles", href: "/admin/roles", label: c.tabRoles },
   ] as const;
   return (

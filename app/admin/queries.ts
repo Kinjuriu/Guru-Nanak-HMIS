@@ -18,6 +18,7 @@ export interface StaffUser {
   id: string;
   fullName: string;
   roleId: string;
+  cadre: string;
   department: string | null;
   employmentType: "regular" | "locum";
   active: boolean;
@@ -59,7 +60,7 @@ export async function loadRoles(supabase: SupabaseClient): Promise<Role[]> {
 export async function loadUsers(supabase: SupabaseClient): Promise<StaffUser[]> {
   const { data, error } = await supabase
     .from("staff")
-    .select("id, full_name, role_id, department, employment_type, active")
+    .select("id, full_name, role_id, cadre, department, employment_type, active")
     .order("active", { ascending: false })
     .order("full_name");
   if (error) throw new Error("Could not load staff");
@@ -68,6 +69,7 @@ export async function loadUsers(supabase: SupabaseClient): Promise<StaffUser[]> 
       id: string;
       full_name: string;
       role_id: string;
+      cadre: string;
       department: string | null;
       employment_type: "regular" | "locum";
       active: boolean;
@@ -76,6 +78,7 @@ export async function loadUsers(supabase: SupabaseClient): Promise<StaffUser[]> 
     id: s.id,
     fullName: s.full_name,
     roleId: s.role_id,
+    cadre: s.cadre,
     department: s.department,
     employmentType: s.employment_type,
     active: s.active,
@@ -148,4 +151,88 @@ export async function loadAudit(supabase: SupabaseClient): Promise<AuditEntry[]>
     detail: r.detail,
     table: r.table_name,
   }));
+}
+
+// Staff lists by role. Lab and radiographer staff hold the nurse role (see docs/handoff.md).
+export const STAFF_GROUPS = {
+  doctors: ["doctor"],
+  nurses: ["nurse", "nurse_in_charge"],
+  "front-desk": ["front_desk"],
+  managers: ["shift_manager", "admin"],
+  all: null,
+} as const satisfies Record<string, readonly string[] | null>;
+export type StaffGroup = keyof typeof STAFF_GROUPS;
+
+export function isStaffGroup(value: unknown): value is StaffGroup {
+  return typeof value === "string" && Object.hasOwn(STAFF_GROUPS, value);
+}
+
+export function inGroup(user: StaffUser, group: StaffGroup, roles: Role[]): boolean {
+  const names: readonly string[] | null = STAFF_GROUPS[group];
+  if (!names) return true;
+  return names.includes(roles.find((r) => r.id === user.roleId)?.name ?? "");
+}
+
+export const PATIENT_PAGE = 50;
+
+export interface PatientListRow {
+  id: string;
+  hospital_number: string;
+  first_name: string;
+  middle_name: string | null;
+  last_name: string;
+  sex: "F" | "M";
+  date_of_birth: string;
+  phone: string | null;
+  preferred_language: "en" | "sw";
+  allergies: string[];
+  source: "new" | "migrated";
+}
+
+export async function countPatients(supabase: SupabaseClient): Promise<number> {
+  const { count, error } = await supabase.from("patients").select("id", { count: "exact", head: true });
+  if (error) throw new Error("Could not count patients");
+  return count ?? 0;
+}
+
+// Every word must match a name part, the hospital number or the phone. Words are reduced to
+// letters, digits, hyphens and apostrophes so they cannot break the PostgREST or-filter.
+// Counts first and clamps the page, because PostgREST rejects a range past the last row.
+export async function searchPatients(
+  supabase: SupabaseClient,
+  query: string,
+  requestedPage: number
+): Promise<{ rows: PatientListRow[]; total: number; page: number; pages: number }> {
+  const words = query
+    .split(/\s+/)
+    .map((w) => w.replace(/[^\p{L}\p{N}'-]/gu, ""))
+    .filter(Boolean)
+    .slice(0, 4);
+  const filters = words.map((w) => {
+    const parts = [`first_name.ilike.*${w}*`, `middle_name.ilike.*${w}*`, `last_name.ilike.*${w}*`, `hospital_number.ilike.*${w}*`];
+    if (/^\d+$/.test(w)) parts.push(`phone.ilike.*${w}*`);
+    return parts.join(",");
+  });
+
+  let counting = supabase.from("patients").select("id", { count: "exact", head: true });
+  for (const f of filters) counting = counting.or(f);
+  const { count, error: countError } = await counting;
+  if (countError) throw new Error("Could not count patients");
+  const total = count ?? 0;
+  const pages = Math.max(1, Math.ceil(total / PATIENT_PAGE));
+  const page = Math.min(Math.max(1, requestedPage), pages);
+  if (total === 0) return { rows: [], total, page, pages };
+
+  let request = supabase
+    .from("patients")
+    .select("id, hospital_number, first_name, middle_name, last_name, sex, date_of_birth, phone, preferred_language, allergies, source");
+  for (const f of filters) request = request.or(f);
+  const from = (page - 1) * PATIENT_PAGE;
+  const { data, error } = await request
+    .order("last_name")
+    .order("first_name")
+    .order("id")
+    .range(from, from + PATIENT_PAGE - 1);
+  if (error) throw new Error("Could not load patients");
+  return { rows: (data ?? []) as PatientListRow[], total, page, pages };
 }

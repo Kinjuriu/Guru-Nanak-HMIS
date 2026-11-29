@@ -7,11 +7,13 @@ export function UsersTable({
   users,
   roles,
   myStaffId,
+  showCadre = false,
   c,
 }: {
   users: StaffUser[];
   roles: Role[];
   myStaffId: string;
+  showCadre?: boolean;
   c: Copy;
 }) {
   const options = roles.map((r) => ({ id: r.id, label: c.roleNames[r.name] ?? r.name }));
@@ -22,6 +24,7 @@ export function UsersTable({
         <TableRow>
           <TableHead>{c.name}</TableHead>
           <TableHead>{c.role}</TableHead>
+          {showCadre && <TableHead>{c.cadreCol}</TableHead>}
           <TableHead>{c.department}</TableHead>
           <TableHead>{c.type}</TableHead>
           <TableHead>{c.status}</TableHead>
@@ -40,6 +43,7 @@ export function UsersTable({
                 <RoleSelect staffId={u.id} name={u.fullName} roleId={u.roleId} roles={options} c={c} />
               )}
             </TableCell>
+            {showCadre && <TableCell>{c.cadres[u.cadre] ?? u.cadre}</TableCell>}
             <TableCell>{u.department ?? ""}</TableCell>
             <TableCell>{u.employmentType === "locum" ? c.locum : c.regular}</TableCell>
             <TableCell className={u.active ? undefined : "text-muted-foreground"}>
