@@ -1,9 +1,9 @@
 {
-  "complaint": "Fever, body pains and headache since Saturday, with recent travel to Kisumu.",
-  "history": "36-year-old man with fever, body pains and headache since Saturday, and generalised weakness. He travelled to Kisumu last week. He denies cough, diarrhoea and dysuria. No known medical conditions or current medicines on record.",
-  "examination": "Triage BP 124/80, weight 72 kg. No neck stiffness. Chest clear. Abdomen soft and non-tender. No rash.",
-  "assessment": "Febrile illness after recent travel to Kisumu; malaria to be ruled out.",
-  "plan": "Malaria test and full blood count requested. Paracetamol 1 g three times a day for fever. Patient to return to the doctor with the results today.",
+  "complaint": "Fever and body pains since Saturday, with headache and weakness.",
+  "history": "36-year-old man with fever, body pains and headache since Saturday, and feeling weak. He travelled to Kisumu last week. He denies cough, diarrhoea and pain on passing urine. No known conditions, allergies or current medicines in the record.",
+  "examination": "Triage readings: BP 124/80, weight 72 kg. No neck stiffness. Chest clear. Abdomen soft and non-tender. No rash.",
+  "assessment": "Fever with recent travel to Kisumu; malaria to be ruled out.",
+  "plan": "Malaria test and full blood count requested. Paracetamol 1 g three times a day for the fever. Patient to return to the doctor with the results today.",
   "orders": [
     {
       "kind": "lab",
@@ -23,10 +23,11 @@
     }
   ],
   "gaps": [
-    "Temperature not recorded in recording or triage",
-    "Pulse not recorded in recording or triage",
-    "Allergies not asked in recording (none listed on record); please confirm",
-    "Current or recent medicines, including any antimalarials or prophylaxis taken, not asked",
+    "Temperature not recorded in triage or in the recording",
+    "Pulse not mentioned in recording",
+    "Allergies not asked about in the recording",
+    "Current medicines not asked about in the recording",
+    "Type of malaria test (RDT or blood smear) not specified",
     "Duration of paracetamol course not stated"
   ],
   "language_detected": "en"

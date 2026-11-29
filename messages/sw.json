@@ -218,5 +218,47 @@
       "title": "Kuna tatizo kwenye skrini hii.",
       "retry": "Jaribu tena"
     }
+  },
+  "notes": {
+    "patientCard": {
+      "meta": "{sex}, {age} · {number} · {service}",
+      "lastVisit": "Ziara ya mwisho {date}: {summary}",
+      "firstVisit": "Hakuna ziara za awali"
+    },
+    "consent": {
+      "yesTitle": "Idhini ya kurekodi: ndiyo",
+      "yesGiven": ", ilitolewa {date}. Mwambie mgonjwa unaanza.",
+      "yesNoDate": ". Mwambie mgonjwa unaanza.",
+      "noTitle": "Idhini ya kurekodi: hapana",
+      "noBody": ". Usirekodi ziara hii. Piga picha ya maandishi yako ya mkono badala yake."
+    },
+    "record": {
+      "title": "Rekodi ziara",
+      "start": "Anza kurekodi",
+      "startHint": "Gusa ili kuanza. Kiingereza, Kiswahili au vyote.",
+      "stop": "Simamisha kurekodi",
+      "stopHint": "Gusa ili kusimamisha na kuandaa rasimu",
+      "recording": "Inarekodi · Kiingereza na Kiswahili",
+      "timer": "Muda wa kurekodi",
+      "micBlocked": "Maikrofoni imezuiwa. Iruhusu kwenye mipangilio ya kivinjari, au piga picha au andika maelezo.",
+      "notSupported": "Kivinjari hiki hakiwezi kurekodi sauti. Piga picha au andika maelezo badala yake.",
+      "photoAlt": "Mgonjwa amekataa? Piga picha ya maelezo",
+      "photo": "Piga picha ya maelezo",
+      "photoHint": "Piga picha wazi ya ukurasa mzima.",
+      "typeInstead": "Andika maelezo badala yake"
+    },
+    "drafting": {
+      "title": "Tunaandaa rasimu yako",
+      "body": "Hii inachukua sekunde 15 hadi 30. Usifunge skrini hii."
+    },
+    "errors": {
+      "whisperDown": "Huduma ya kubadilisha sauti kuwa maandishi haifanyi kazi sasa, kwa hivyo hakuna rasimu. Andika maelezo badala yake.",
+      "notHeard": "Rekodi haikueleweka. Rekodi tena, au andika maelezo.",
+      "declined": "Claude hakuweza kuandaa maelezo haya. Yaandike mwenyewe katika sehemu zile zile.",
+      "claudeDown": "Uandaaji wa rasimu haufanyi kazi sasa. Andika maelezo mwenyewe katika sehemu zile zile.",
+      "badPhoto": "Picha hiyo haikuweza kutumika. Ipige tena kama JPEG au PNG, au andika maelezo.",
+      "noConsent": "Mgonjwa huyu hakukubali kurekodiwa. Piga picha au andika maelezo badala yake.",
+      "failed": "Hitilafu imetokea na hakuna rasimu. Jaribu tena, au andika maelezo."
+    }
   }
 }
