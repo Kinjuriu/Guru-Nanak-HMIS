@@ -7,15 +7,20 @@ export function PhoneSearchForm({
   submitLabel,
   value,
   error,
+  hidden = {},
 }: {
   action: string;
   label: string;
   submitLabel: string;
   value: string;
   error: string | null;
+  hidden?: Record<string, string>;
 }) {
   return (
     <form method="get" action={action} className="flex flex-wrap items-end gap-2">
+      {Object.entries(hidden).map(([name, v]) => (
+        <input key={name} type="hidden" name={name} value={v} />
+      ))}
       <div className="flex min-w-[240px] flex-1 flex-col gap-1">
         <label htmlFor="phone" className={labelClass}>
           {label}
