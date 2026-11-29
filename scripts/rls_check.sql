@@ -48,7 +48,9 @@ insert into rls_fix values
                    where sv.code = 'MED_WARD' order by sh.starts_at limit 1)),
   ('mat_absent',  (select sh.id from shifts sh join services sv on sv.id = sh.service_id
                    where sv.code = 'MAT_WARD' and sh.status = 'absent' order by sh.starts_at limit 1)),
-  ('other_staff', (select id from staff where id not in (select staff_id from rls_who) order by full_name limit 1));
+  ('other_staff', (select id from staff where id not in (select staff_id from rls_who) order by full_name limit 1)),
+  ('gen',         (select id from services where code = 'GEN')),
+  ('any_patient', (select id from patients order by hospital_number limit 1));
 
 insert into cover_offers (shift_id, staff_id)
 select f.id, (select staff_id from rls_who where role = 'nurse')
@@ -151,7 +153,25 @@ insert into rls_probe (role, tbl, action, label, sql, expect) values
   ('nurse_in_charge', 'cover_candidates', 'read',  'list cover on own ward',
      'select count(*) from cover_candidates({med_shift})', 'allowed'),
   ('nurse_in_charge', 'cover_candidates', 'read',  'list cover on another ward',
-     'select count(*) from cover_candidates({mat_absent})', 'blocked');
+     'select count(*) from cover_candidates({mat_absent})', 'blocked'),
+  -- Front desk booking (005): bookable_doctors() lists doctors' GEN shifts for
+  -- front desk and admin only. Week of the demo day, 30 Nov 2026.
+  ('front_desk',      'bookable_doctors', 'read',  'list doctors to book in GEN',
+     'select count(*) from bookable_doctors({gen}, ''2026-11-30 00:00+03'')', 'allowed'),
+  ('front_desk',      'bookable_doctors', 'read',  'list non-doctors through booking',
+     'select count(*) from bookable_doctors({gen}, ''2026-11-30 00:00+03'') b join staff_directory d on d.id = b.staff_id where d.cadre not in (''doctor'', ''clinical_officer'')', 'blocked'),
+  ('admin',           'bookable_doctors', 'read',  'list doctors to book in GEN',
+     'select count(*) from bookable_doctors({gen}, ''2026-11-30 00:00+03'')', 'allowed'),
+  ('doctor',          'bookable_doctors', 'read',  'list doctors to book in GEN',
+     'select count(*) from bookable_doctors({gen}, ''2026-11-30 00:00+03'')', 'blocked'),
+  ('shift_manager',   'bookable_doctors', 'read',  'list doctors to book in GEN',
+     'select count(*) from bookable_doctors({gen}, ''2026-11-30 00:00+03'')', 'blocked'),
+  ('anon',            'bookable_doctors', 'read',  'list doctors when not signed in',
+     'select count(*) from bookable_doctors({gen}, ''2026-11-30 00:00+03'')', 'blocked'),
+  ('front_desk',      'appointments',     'write', 'book a doctor from bookable_doctors',
+     'insert into appointments (patient_id, service_id, staff_id, starts_at, ends_at, channel) select {any_patient}, {gen}, b.staff_id, b.starts_at, b.starts_at + interval ''15 minutes'', ''phone'' from bookable_doctors({gen}, ''2026-11-30 00:00+03'') b limit 1', 'allowed'),
+  ('doctor',          'appointments',     'write', 'book an appointment',
+     'insert into appointments (patient_id, service_id, staff_id, starts_at, ends_at, channel) values ({any_patient}, {gen}, {me}, ''2026-11-30 10:00+03'', ''2026-11-30 10:15+03'', ''phone'')', 'blocked');
 
 -- ---------- Run ----------
 -- Each probe runs in its own subtransaction as the test login. The block always ends
