@@ -1,0 +1,78 @@
+// F9 strings. Kept here because this screen may not edit messages/*.json; move them
+// into a "results" namespace there when convenient.
+const en = {
+  title: "Results",
+  demoNotice: "Demonstration mode has no patient data. Sign in with a staff account to use this screen.",
+  inbox: "For my patients",
+  empty: "No results for your patients yet.",
+  abnormal: "Abnormal",
+  normal: "Normal",
+  isNew: "new",
+  seen: "Seen",
+  reported: "Reported",
+  final: "Final",
+  inLab: "In the lab",
+  waitingReport: "Waiting for report",
+  ordered: (time: string) => `ordered ${time}`,
+  reason: "Reason for exam",
+  technique: "Technique",
+  comparison: "Comparison",
+  findings: "Findings",
+  impression: "Impression",
+  reportedBy: (who: string) => `Reported by ${who}`,
+  cultureTitle: (specimen: string | undefined) => (specimen ? `${specimen} culture and sensitivity` : "Culture and sensitivity"),
+  organism: "Organism",
+  noGrowth: "No growth",
+  antibiotic: "Antibiotic",
+  result: "Result",
+  test: "Test",
+  value: "Value",
+  range: "Range",
+  sensitive: "Sensitive",
+  resistant: "Resistant",
+  resistedAlert: (drug: string) => `Currently prescribed: ${drug}, which this organism resists. Review the prescription.`,
+  markSeen: "Mark as seen",
+  seenError: "Could not mark this result as seen. It may already be marked, or it is not for one of your patients.",
+};
+
+type Copy = typeof en;
+
+const sw: Copy = {
+  title: "Majibu",
+  demoNotice: "Hali ya maonyesho haina data ya wagonjwa. Ingia kwa akaunti ya mfanyakazi kutumia skrini hii.",
+  inbox: "Kwa wagonjwa wangu",
+  empty: "Bado hakuna majibu ya wagonjwa wako.",
+  abnormal: "Si ya kawaida",
+  normal: "Kawaida",
+  isNew: "mpya",
+  seen: "Limeonwa",
+  reported: "Ripoti imetolewa",
+  final: "Mwisho",
+  inLab: "Iko maabara",
+  waitingReport: "Inasubiri ripoti",
+  ordered: (time) => `imeagizwa ${time}`,
+  reason: "Sababu ya kipimo",
+  technique: "Mbinu",
+  comparison: "Ulinganisho",
+  findings: "Matokeo",
+  impression: "Hitimisho",
+  reportedBy: (who) => `Ripoti na ${who}`,
+  cultureTitle: (specimen) => (specimen ? `Kipimo cha vimelea na dawa (${specimen})` : "Kipimo cha vimelea na dawa"),
+  organism: "Kimelea",
+  noGrowth: "Hakuna kimelea kilichoota",
+  antibiotic: "Dawa ya viuavijasumu",
+  result: "Jibu",
+  test: "Kipimo",
+  value: "Thamani",
+  range: "Kiwango",
+  sensitive: "Inafanya kazi",
+  resistant: "Haifanyi kazi",
+  resistedAlert: (drug) => `Dawa ya sasa: ${drug}, ambayo kimelea hiki kinaishinda. Kagua dawa hii.`,
+  markSeen: "Weka kuwa limeonwa",
+  seenError: "Imeshindikana kuweka jibu hili kuwa limeonwa. Huenda tayari limewekwa, au si la mgonjwa wako.",
+};
+
+export function resultsCopy(locale: string): Copy {
+  return locale === "sw" ? sw : en;
+}
+export type { Copy };
