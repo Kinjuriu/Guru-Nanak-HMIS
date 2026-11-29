@@ -17,6 +17,13 @@ function navItemsFor(role: RoleName): NavItem[] {
       { href: "/front-desk/children", labelKey: "nav.children" },
     ];
   }
+  if (role === "doctor") return [{ href: "/doctor", labelKey: "nav.myPatients" }];
+  if (role === "shift_manager") {
+    return [
+      { href: homeForRole(role), labelKey: "nav.home" },
+      { href: "/staffing/cover", labelKey: "nav.shiftCover" },
+    ];
+  }
   return [{ href: homeForRole(role), labelKey: "nav.home" }];
 }
 

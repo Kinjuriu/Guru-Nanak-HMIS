@@ -10,6 +10,8 @@
     "patients": "Patients",
     "children": "Children",
     "appointments": "Appointments"
+    "myPatients": "My patients",
+    "shiftCover": "Shift cover"
   },
   "login": {
     "title": "Sign in",
@@ -292,7 +294,8 @@
       "photoAlt": "Patient said no? Photograph notes",
       "photo": "Photograph notes",
       "photoHint": "Take a clear photo of the whole page.",
-      "typeInstead": "Type the note instead"
+      "typeInstead": "Type the note instead",
+      "photoAi": "Your written notes will be read by AI to save typing. You check every word before saving."
     },
     "drafting": {
       "title": "Drafting your note",
@@ -306,6 +309,57 @@
       "badPhoto": "That photo could not be used. Take it again as a JPEG or PNG, or type the note.",
       "noConsent": "This patient did not agree to recording. Photograph or type the note instead.",
       "failed": "Something went wrong and no draft was made. Try again, or type the note."
+    },
+    "draft": {
+      "title": "Draft note · {name}",
+      "approvedTitle": "Visit note · {name}",
+      "notSaved": "Not saved",
+      "saved": "Saved to record",
+      "introAudio": "Drafted by Claude from the recording. Check every line; tap any section to edit.",
+      "introPhoto": "Drafted by Claude from the photo of your notes. Check every line against the page; tap any section to edit.",
+      "introTyped": "Type the note in the sections below. Nothing is saved until you approve.",
+      "checkTitle": "Check before approving",
+      "sections": {
+        "complaint": "Complaint",
+        "history": "History",
+        "examination": "Examination",
+        "assessment": "Assessment",
+        "plan": "Plan"
+      },
+      "ordersTitle": "Orders",
+      "ordersHint": "Tick the orders you want. Nothing is ordered until you approve.",
+      "kinds": {
+        "lab": "Lab",
+        "imaging": "Imaging",
+        "prescription": "Prescription",
+        "admission": "Admit",
+        "follow_up": "Follow-up"
+      },
+      "ward": "Ward",
+      "bed": "Bed",
+      "chooseBed": "Choose a bed",
+      "noFreeBeds": "No free beds on this ward",
+      "addOrder": "Add an order",
+      "orderKind": "Kind",
+      "orderDetail": "What to order",
+      "add": "Add",
+      "approve": "Approve and save to record",
+      "approving": "Saving",
+      "showTranscript": "Show transcript",
+      "hideTranscript": "Hide transcript",
+      "transcript": "Transcript",
+      "needSections": "Write the complaint and the assessment before approving.",
+      "needBed": "Choose a bed for the admission, or untick Admit.",
+      "errors": {
+        "note_not_draft": "This note was already approved, so nothing was changed.",
+        "bad_input": "Something in the note could not be saved. Check the sections and orders.",
+        "bed_taken": "That bed was just taken. Choose another bed.",
+        "already_admitted": "This patient is already admitted, so nothing was saved. Untick Admit and approve again.",
+        "failed": "The note was not saved. Try again."
+      },
+      "approvedBy": "Approved by {name} on {date} at {time}.",
+      "noOrders": "No orders.",
+      "back": "Back to my patients"
     }
   }
 }

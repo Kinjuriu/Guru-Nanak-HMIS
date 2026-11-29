@@ -10,6 +10,8 @@
     "patients": "Wagonjwa",
     "children": "Watoto",
     "appointments": "Miadi"
+    "myPatients": "Wagonjwa wangu",
+    "shiftCover": "Kujaza zamu"
   },
   "login": {
     "title": "Ingia",
@@ -292,7 +294,8 @@
       "photoAlt": "Mgonjwa amekataa? Piga picha ya maelezo",
       "photo": "Piga picha ya maelezo",
       "photoHint": "Piga picha wazi ya ukurasa mzima.",
-      "typeInstead": "Andika maelezo badala yake"
+      "typeInstead": "Andika maelezo badala yake",
+      "photoAi": "Maelezo yako yaliyoandikwa yatasomwa na AI ili kupunguza uandishi. Unakagua kila neno kabla ya kuhifadhi."
     },
     "drafting": {
       "title": "Tunaandaa rasimu yako",
@@ -306,6 +309,57 @@
       "badPhoto": "Picha hiyo haikuweza kutumika. Ipige tena kama JPEG au PNG, au andika maelezo.",
       "noConsent": "Mgonjwa huyu hakukubali kurekodiwa. Piga picha au andika maelezo badala yake.",
       "failed": "Hitilafu imetokea na hakuna rasimu. Jaribu tena, au andika maelezo."
+    },
+    "draft": {
+      "title": "Rasimu ya maelezo · {name}",
+      "approvedTitle": "Maelezo ya ziara · {name}",
+      "notSaved": "Haijahifadhiwa",
+      "saved": "Imehifadhiwa kwenye rekodi",
+      "introAudio": "Imeandaliwa na Claude kutoka kwenye rekodi. Kagua kila mstari; gusa sehemu yoyote ili kuhariri.",
+      "introPhoto": "Imeandaliwa na Claude kutoka kwenye picha ya maelezo yako. Linganisha kila mstari na ukurasa; gusa sehemu yoyote ili kuhariri.",
+      "introTyped": "Andika maelezo katika sehemu zilizo hapa chini. Hakuna kinachohifadhiwa hadi uidhinishe.",
+      "checkTitle": "Kagua kabla ya kuidhinisha",
+      "sections": {
+        "complaint": "Malalamiko",
+        "history": "Historia",
+        "examination": "Uchunguzi",
+        "assessment": "Tathmini",
+        "plan": "Mpango"
+      },
+      "ordersTitle": "Maagizo",
+      "ordersHint": "Weka alama kwenye maagizo unayotaka. Hakuna kinachoagizwa hadi uidhinishe.",
+      "kinds": {
+        "lab": "Maabara",
+        "imaging": "Picha",
+        "prescription": "Dawa",
+        "admission": "Lazwa",
+        "follow_up": "Ufuatiliaji"
+      },
+      "ward": "Wodi",
+      "bed": "Kitanda",
+      "chooseBed": "Chagua kitanda",
+      "noFreeBeds": "Hakuna kitanda kilicho wazi kwenye wodi hii",
+      "addOrder": "Ongeza agizo",
+      "orderKind": "Aina",
+      "orderDetail": "Unachoagiza",
+      "add": "Ongeza",
+      "approve": "Idhinisha na uhifadhi kwenye rekodi",
+      "approving": "Inahifadhi",
+      "showTranscript": "Onyesha maandishi ya rekodi",
+      "hideTranscript": "Ficha maandishi ya rekodi",
+      "transcript": "Maandishi ya rekodi",
+      "needSections": "Andika malalamiko na tathmini kabla ya kuidhinisha.",
+      "needBed": "Chagua kitanda kwa ajili ya kulazwa, au ondoa alama ya Lazwa.",
+      "errors": {
+        "note_not_draft": "Maelezo haya yameshaidhinishwa, kwa hivyo hakuna kilichobadilishwa.",
+        "bad_input": "Sehemu fulani ya maelezo haikuweza kuhifadhiwa. Kagua sehemu na maagizo.",
+        "bed_taken": "Kitanda hicho kimechukuliwa sasa hivi. Chagua kitanda kingine.",
+        "already_admitted": "Mgonjwa huyu tayari amelazwa, kwa hivyo hakuna kilichohifadhiwa. Ondoa alama ya Lazwa na uidhinishe tena.",
+        "failed": "Maelezo hayakuhifadhiwa. Jaribu tena."
+      },
+      "approvedBy": "Imeidhinishwa na {name} tarehe {date} saa {time}.",
+      "noOrders": "Hakuna maagizo.",
+      "back": "Rudi kwa wagonjwa wangu"
     }
   }
 }

@@ -56,6 +56,31 @@ insert into cover_offers (shift_id, staff_id)
 select f.id, (select staff_id from rls_who where role = 'nurse')
 from rls_fix f where f.name in ('med_shift', 'mat_absent');
 
+-- approve_note (006): a visit whose patient is not admitted, a draft and an approved
+-- note on it, a free Medical ward bed, and a second bed someone else is in.
+insert into rls_fix values
+  ('note_visit', (select v.id from visits v
+                  where not exists (select 1 from admissions a where a.patient_id = v.patient_id and a.discharged_at is null)
+                  order by v.started_at desc limit 1));
+with n as (insert into visit_notes (visit_id, source, draft, status)
+           select id, 'typed', '{}'::jsonb, 'draft' from rls_fix where name = 'note_visit' returning id)
+insert into rls_fix select 'draft_note', id from n;
+with n as (insert into visit_notes (visit_id, source, final, status)
+           select id, 'typed', '{}'::jsonb, 'approved' from rls_fix where name = 'note_visit' returning id)
+insert into rls_fix select 'approved_note', id from n;
+insert into rls_fix
+select case row_number() over (order by b.label) when 1 then 'free_bed' else 'taken_bed' end, b.id
+from beds b join services s on s.id = b.ward_id
+where s.code = 'MED_WARD' and not exists (select 1 from admissions a where a.bed_id = b.id and a.discharged_at is null)
+order by b.label limit 2;
+insert into admissions (patient_id, ward_id, bed_id, admitted_by, reason)
+select p.id, (select id from rls_fix where name = 'med_ward'), (select id from rls_fix where name = 'taken_bed'),
+       (select id from rls_fix where name = 'other_staff'), 'rls_check fixture'
+from patients p
+where p.id <> (select patient_id from visits where id = (select id from rls_fix where name = 'note_visit'))
+  and not exists (select 1 from admissions a where a.patient_id = p.id and a.discharged_at is null)
+limit 1;
+
 -- ---------- Expected access (wireframe 06) ----------
 -- Role order: front_desk, doctor, nurse, nurse_in_charge, shift_manager, admin, anon.
 -- "Contact details" covers patients, guardians and possible_duplicates.
@@ -171,7 +196,26 @@ insert into rls_probe (role, tbl, action, label, sql, expect) values
   ('front_desk',      'appointments',     'write', 'book a doctor from bookable_doctors',
      'insert into appointments (patient_id, service_id, staff_id, starts_at, ends_at, channel) select {any_patient}, {gen}, b.staff_id, b.starts_at, b.starts_at + interval ''15 minutes'', ''phone'' from bookable_doctors({gen}, ''2026-11-30 00:00+03'') b limit 1', 'allowed'),
   ('doctor',          'appointments',     'write', 'book an appointment',
-     'insert into appointments (patient_id, service_id, staff_id, starts_at, ends_at, channel) values ({any_patient}, {gen}, {me}, ''2026-11-30 10:00+03'', ''2026-11-30 10:15+03'', ''phone'')', 'blocked');
+     'insert into appointments (patient_id, service_id, staff_id, starts_at, ends_at, channel) values ({any_patient}, {gen}, {me}, ''2026-11-30 10:00+03'', ''2026-11-30 10:15+03'', ''phone'')', 'blocked'),
+  -- Approve a note (006). Refusals inside approve_note() count as blocked.
+  ('doctor',          'approve_note',     'read',  'approve a draft with a CT order and a free bed',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'', ''[{"kind": "imaging", "detail": "CT head"}]'', jsonb_build_object(''ward_id'', {med_ward}, ''bed_id'', {free_bed}, ''reason'', ''probe''))) x', 'allowed'),
+  ('nurse',           'approve_note',     'read',  'approve a draft',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'')) x', 'allowed'),
+  ('doctor',          'approve_note',     'read',  'type and approve a note with no draft',
+     'select count(*) from (select approve_note({note_visit}, null, ''{"assessment": "probe"}'')) x', 'allowed'),
+  ('doctor',          'approve_note',     'read',  'approve a note that is already approved',
+     'select count(*) from (select approve_note({note_visit}, {approved_note}, ''{"assessment": "probe"}'')) x', 'blocked'),
+  ('doctor',          'approve_note',     'read',  'admit to a bed someone is in',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'', ''[]'', jsonb_build_object(''ward_id'', {med_ward}, ''bed_id'', {taken_bed}, ''reason'', ''probe''))) x', 'blocked'),
+  ('doctor',          'approve_note',     'read',  'order an admission without a bed',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'', ''[{"kind": "admission", "detail": "Medical ward"}]'')) x', 'blocked'),
+  ('front_desk',      'approve_note',     'read',  'approve a draft',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'')) x', 'blocked'),
+  ('shift_manager',   'approve_note',     'read',  'approve a draft',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'')) x', 'blocked'),
+  ('anon',            'approve_note',     'read',  'approve a draft when not signed in',
+     'select count(*) from (select approve_note({note_visit}, {draft_note}, ''{"assessment": "probe"}'')) x', 'blocked');
 
 -- ---------- Run ----------
 -- Each probe runs in its own subtransaction as the test login. The block always ends
@@ -217,6 +261,9 @@ begin
         v_got := case when sqlerrm::bigint > 0 then 'allowed' else 'blocked' end;
         v_detail := sqlerrm || ' rows';
       when insufficient_privilege then
+        v_got := 'blocked';
+        v_detail := sqlerrm;
+      when raise_exception then  -- a refusal raised by approve_note() (006)
         v_got := 'blocked';
         v_detail := sqlerrm;
       when others then
