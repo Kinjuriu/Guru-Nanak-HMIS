@@ -1,6 +1,6 @@
 # GNRSH HMIS - Project Overview
 
-<!-- blueprint:source-hash c8e145535f4310ca69c05884bee06600d48d0c2d05f93a6001e0817d489d662d -->
+<!-- blueprint:source-hash b8a843719d9abfc4e4db26361add99b8b90bad93b01bfc941b53b6ebd613d306 -->
 
 > One portal with one shared patient record for Guru Nanak Ramgarhia Sikh Hospital, Nairobi: front desk booking with duplicate checks, AI-drafted visit notes a clinician approves, and shift cover. An open-source (MIT) prototype built for the Claude Impact Lab: Health hackathon (28 to 29 November 2026) and donated to the hospital.
 

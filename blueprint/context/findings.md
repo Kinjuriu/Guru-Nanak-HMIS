@@ -70,3 +70,59 @@
 **Why it matters:** The actions use `appointmentMinutes()` (finite and greater than zero, else 30), but the page uses `Number(...) || 30`, which accepts a negative value. With a negative admin setting, `computeFreeSlots` steps backwards and its loop never ends, hanging the F1 render. Only reachable through an admin misconfiguration, hence P3; it is also duplicated logic.
 **Suggested fix:** Export `appointmentMinutes` from a non-action module (for example `queries.ts`) and use it in both places. No current requirement is lost.
 **Resolution:**
+
+### F-09 [P2] open - Next-arrivals window can grow taller than the fixed bottom space the board reserves
+
+**File:** app/front-desk/appointments/page.tsx:55, components/front-desk/board/NextArrivals.tsx:30
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** The spec (In scope, step 4) requires that the page keeps enough bottom space for every grid row to scroll clear of the fixed window. The page reserves a constant `pb-72` (18rem), but the window has no maximum height and lists every arrival in the next hour plus the free-doctors line and walk-ins line, each wrapping at a 20rem width. With the verified demo load (7 next-hour arrivals, several doctors free), the expanded window is estimated at well over 18rem, so the last rows' right-hand columns stay under it. The user did not confirm the layout in the browser.
+**Suggested fix:** Cap the list (for example `max-h-[...]` with `overflow-y-auto` on the `ul`, sized to fit inside the reserved space), or derive the reserved space from the window's cap. No current requirement is lost.
+**Resolution:**
+
+### F-10 [P3] open - Service filter hides a doctor's other-service bookings, so the board can show Free (and "free now") where F1 will refuse
+
+**File:** lib/front-desk/board-data.ts:79, lib/front-desk/board.ts:129, lib/front-desk/board.ts:201
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** With a service filter, appointments are loaded only for that service, and with no filter only for outpatient, lab and imaging services. The busy check and `doctorsFreeNow` only see those rows, while F1 availability (`loadAvailability`) blocks on every appointment for the doctor. A doctor with shifts or bookings in more than one service can therefore appear Free or "free now" on the filtered board, and the Free link lands on the "slot is no longer free" note. Booking still re-validates, so this is a display inconsistency, not a data risk.
+**Suggested fix:** Load the busy windows for the displayed doctors without the service filter (one extra `appointments` query on `staff_id in (...)`), or keep the filter only for which columns and cells are listed. No current requirement is lost.
+**Resolution:**
+
+### F-11 [P3] open - Board slot grid and F1 slots use different alignment and minute parsing
+
+**File:** lib/front-desk/board.ts:59, lib/front-desk/board-data.ts:61, lib/front-desk/slots.ts:43, app/front-desk/page.tsx:121
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** Board rows start at the `outpatient_hours` open time and use a third `appointment_minutes` parser (integer 5 to 240, else 30). F1 slots start at each shift's start and use `Number(...) || 30` (page) or `appointmentMinutes()` (actions). A shift that does not start on the open-time grid (for example a covered shift from 13:15) or a non-integer or out-of-range setting makes every board Free link for that doctor resolve to "slot is no longer free" in F1. Seeded shifts appear to start on the grid, so this is latent. It extends the duplicated-parser drift in F-08.
+**Suggested fix:** Share one `appointmentMinutes` helper across board, page and actions (as F-08 suggests), and either derive board free cells from `computeFreeSlots` for the doctor's shifts or document that shifts must align with opening time. No current requirement is lost.
+**Resolution:**
+
+### F-12 [P3] open - Free link name drops its visible text, and two buttons share the name "Show"
+
+**File:** components/front-desk/board/BoardGrid.tsx:58, components/front-desk/board/NextArrivals.tsx:36, app/front-desk/appointments/page.tsx:73
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** The dashed link shows "Free" but its `aria-label` is "Book 09:30 with Dr ...", so the visible label is not part of the accessible name (WCAG 2.5.3 label in name); voice-control users saying "click Free" get no match. When the arrivals window is minimised, its toggle is named "Show", the same as the filter submit button, so a screen-reader button list has two identical "Show" entries. The toggle also has no `aria-controls` (optional, but the controlled list is removed from the DOM).
+**Suggested fix:** Make the name start with the visible text (for example "Free, book 09:30 with Dr ..."), and give the window toggle a distinct name such as "Show next arrivals" / "Hide next arrivals". No current requirement is lost.
+**Resolution:**
+
+### F-13 [P3] open - Board has no loading state
+
+**File:** app/front-desk/appointments/ (no `loading.tsx`); no `loading.tsx` exists under `app/`
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** The spec's In scope lists "Loading, empty, demo-mode and unexpected-error states, translated". Empty, demo-mode and error (shared `app/front-desk/error.tsx`) exist, but nothing renders while the server loads roughly ten queries, so navigating to Appointments shows the previous page until the board arrives. The implementation notes do not record this as a deliberate change.
+**Suggested fix:** Add a small translated `app/front-desk/appointments/loading.tsx`, or record in the spec that the default navigation pending state is accepted. No current requirement is lost.
+**Resolution:**
+
+### F-14 [P3] open - F1 loads doctor availability twice when a board slot is carried
+
+**File:** app/front-desk/page.tsx:127-129
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: performance)
+**Why it matters:** With a carried slot, the page calls `loadAvailability` with `perDoctor` 3 and again with `Infinity`, each doing one `bookable_doctors` RPC over 7 days and one `appointments` query, so the patient-open render does four round trips instead of two.
+**Suggested fix:** Call `loadAvailability(..., Infinity)` once and slice the first three slots per doctor for display, appending the carried match when it is not among them. No current requirement is lost.
+**Resolution:**
+
+### F-15 [P3] open - Board keeps refreshing every 30 seconds in hidden tabs, about ten database calls each time
+
+**File:** components/front-desk/board/LiveRefresh.tsx:22, lib/front-desk/board-data.ts:52-134
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: performance)
+**Why it matters:** Each `router.refresh()` re-runs `getStaffProfile` plus two settings reads, one services read, one appointments read, one `bookable_doctors` RPC per in-scope service (six with the seeded services, in parallel) and possibly a staff-names read. The interval runs regardless of tab visibility, so a forgotten background board costs about 20 database calls a minute indefinitely. Small at current scale; unverified at load.
+**Suggested fix:** Skip the interval refresh while `document.visibilityState === "hidden"` and refresh once on `visibilitychange` back to visible. No current requirement is lost.
+**Resolution:**
