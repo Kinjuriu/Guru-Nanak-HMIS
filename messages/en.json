@@ -8,7 +8,9 @@
   "nav": {
     "home": "Home",
     "patients": "Patients",
-    "children": "Children"
+    "children": "Children",
+    "myPatients": "My patients",
+    "shiftCover": "Shift cover"
   },
   "login": {
     "title": "Sign in",

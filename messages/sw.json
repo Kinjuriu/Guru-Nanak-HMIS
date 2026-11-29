@@ -8,7 +8,9 @@
   "nav": {
     "home": "Mwanzo",
     "patients": "Wagonjwa",
-    "children": "Watoto"
+    "children": "Watoto",
+    "myPatients": "Wagonjwa wangu",
+    "shiftCover": "Kujaza zamu"
   },
   "login": {
     "title": "Ingia",
