@@ -270,6 +270,70 @@
       "walkInsWaiting": "{count, plural, =0 {Hakuna wagonjwa wasio na miadi wanaosubiri.} one {Mgonjwa # asiye na miadi anasubiri.} other {Wagonjwa # wasio na miadi wanasubiri.}}",
       "minimise": "Ficha",
       "restore": "Onyesha"
+    },
+    "inbox": {
+      "title": "{count, plural, =0 {Maombi ya kuthibitisha} other {Maombi ya kuthibitisha (#)}}",
+      "empty": "Hakuna maombi ya miadi yanayosubiri.",
+      "channel": {
+        "phone": "Simu",
+        "whatsapp": "WhatsApp",
+        "online": "Mtandaoni"
+      },
+      "language": {
+        "en": "Kiingereza",
+        "sw": "Kiswahili"
+      },
+      "from": "Kutoka {phone}",
+      "urgent": "Huenda ni dharura: mpigie simu sasa.",
+      "read": "Soma kwa Claude",
+      "reading": "Inasoma...",
+      "readAs": "Claude ameelewa hivi:",
+      "unknownService": "huduma haieleweki",
+      "noDay": "siku haijatajwa",
+      "atTime": "saa {time}",
+      "time": {
+        "morning": "asubuhi",
+        "afternoon": "mchana",
+        "evening": "jioni",
+        "any": "wakati wowote"
+      },
+      "forWhom": {
+        "self": "kwa ajili yake mwenyewe",
+        "child": "kwa ajili ya mtoto",
+        "parent": "kwa ajili ya mzazi",
+        "spouse": "kwa ajili ya mwenzi",
+        "other": "kwa ajili ya mtu mwingine"
+      },
+      "unsure": "Claude hana uhakika. Angalia ujumbe kabla ya kuthibitisha.",
+      "noMatch": "Hakuna mgonjwa mwenye nambari hii. Tafuta au sajili mgonjwa kwanza kwenye Wagonjwa au Watoto.",
+      "note": {
+        "notBookable": "Huduma hii haipangwi kutoka kwenye maombi. Ipange kupitia Wagonjwa.",
+        "noSlots": "Hakuna muda wazi katika siku 7 zijazo kwa huduma hii.",
+        "unavailable": "Muda wazi haupatikani kwa sasa."
+      },
+      "whichPatient": "Miadi ni ya nani?",
+      "whichSlot": "Chagua muda",
+      "suggested": "unapendekezwa",
+      "ownNumber": "nambari yake",
+      "guardian": "mlezi ({relationship})",
+      "child": "mtoto",
+      "confirm": "Thibitisha na utume SMS",
+      "saving": "Inahifadhi...",
+      "closeSure": "Ndiyo, funga ombi hili bila kupanga miadi",
+      "close": "Funga bila kupanga miadi",
+      "errors": {
+        "invalid": "Angalia ombi na ujaribu tena.",
+        "alreadyHandled": "Mtu mwingine tayari ameshughulikia ombi hili.",
+        "declined": "Claude hakuweza kusoma ujumbe huu. Usome mwenyewe na upange kupitia Wagonjwa.",
+        "claudeFailed": "Imeshindwa kumfikia Claude. Jaribu tena baadaye kidogo.",
+        "notLinked": "Mgonjwa huyo hajaunganishwa na nambari hii.",
+        "notBookable": "Ombi hili haliwezi kupangwa kutoka kwenye maombi.",
+        "selectPatient": "Chagua miadi ni ya nani.",
+        "selectSlot": "Chagua muda.",
+        "slotTaken": "Muda huo umechukuliwa. Chagua muda mwingine.",
+        "confirmRequired": "Weka alama kuthibitisha kufunga ombi hili.",
+        "unexpected": "Kuna tatizo. Jaribu tena."
+      }
     }
   },
   "notes": {

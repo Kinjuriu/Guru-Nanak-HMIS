@@ -126,3 +126,51 @@
 **Why it matters:** Each `router.refresh()` re-runs `getStaffProfile` plus two settings reads, one services read, one appointments read, one `bookable_doctors` RPC per in-scope service (six with the seeded services, in parallel) and possibly a staff-names read. The interval runs regardless of tab visibility, so a forgotten background board costs about 20 database calls a minute indefinitely. Small at current scale; unverified at load.
 **Suggested fix:** Skip the interval refresh while `document.visibilityState === "hidden"` and refresh once on `visibilitychange` back to visible. No current requirement is lost.
 **Resolution:**
+
+### F-17 [P3] open - Claude reader's worst case can outlast the route's maxDuration, and a missing API key reports "unexpected"
+
+**File:** lib/ai/booking-request.ts:39-40, app/front-desk/appointments/page.tsx:23
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** The client uses a 60-second timeout with one retry (SDK backoff of about 0.5 s, longer if the API sends `retry-after`), so a slow Claude call can take more than 120 s plus the database reads, while the page sets `maxDuration = 120`. On Vercel the function is then killed and the clerk gets a generic failure instead of the "Could not reach Claude" message. Separately, `new Anthropic(...)` and `loadPrompt()` run outside the `try`, so a missing `ANTHROPIC_API_KEY` throws a non-`BookingReadFailure` error and shows "Something went wrong" rather than `claudeFailed`.
+**Suggested fix:** Raise `maxDuration` above the worst case (for example 150) or lower the per-attempt timeout to about 50 s; move the client construction inside the `try` that maps to `BookingReadFailure("failed")`. No current requirement is lost.
+**Resolution:**
+
+### F-18 [P3] open - Compensating delete after a lost confirm race is not checked
+
+**File:** lib/front-desk/request-actions.ts:110-113
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** When the conditional request update claims no row, the action deletes the appointment it just created but ignores the delete's error. If that delete fails, a confirmed appointment stays on the board with no audit row and no request pointing at it, and the clerk is told only "already handled". Rare (needs a race plus a failed delete), and the spec already records the transactional database function as the stronger fix.
+**Suggested fix:** Check the delete result and, on failure, log it and return `unexpected` so the clerk looks at the board; or adopt the `confirm_booking_request()` database function requested in `docs/handoff.md`. No current requirement is lost.
+**Resolution:**
+
+### F-19 [P3] open - Server lets an already-read request be sent to Claude again
+
+**File:** lib/front-desk/request-actions.ts:38-49
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: performance)
+**Why it matters:** The spec offers Read with Claude only on a request with no valid reading, but the action checks only `status = 'new'`. A stale card (another clerk already read it) or a direct action call makes a second paid Claude call and silently replaces the existing reading. Front desk only and each call is a deliberate click, so the cost is small.
+**Suggested fix:** Select `parsed` too and return the current state without calling Claude when `parseReading(request.parsed)` is already valid. No current requirement is lost.
+**Resolution:**
+
+### F-20 [P3] open - Inbox loader runs three phone queries per request, including an unused last-visit lookup
+
+**File:** lib/front-desk/requests-data.ts:46-48, lib/front-desk/requests-data.ts:96, app/front-desk/appointments/page.tsx:47
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: performance)
+**Why it matters:** For every open request, `phoneCandidates` calls `searchByPhone`, which runs the patients and guardians queries and then `lastVisits`, whose result the inbox never shows. Requests from the same phone are not de-duplicated, and the page reads `services` again after `loadInbox` already did. With a handful of seeded requests this is a few extra round trips on each 30-second refresh; it grows linearly with open requests (the list is also unbounded). Unverified at load.
+**Suggested fix:** Memoise candidates per phone inside `loadInbox`, and give `searchByPhone` an option to skip `lastVisits` (or query patients and guardians directly here); reuse one services read for both the code map and the labels. No current requirement is lost.
+**Resolution:**
+
+### F-21 [P3] open - Slot choices show only the suggestion's day and the first four slots per doctor
+
+**File:** lib/front-desk/requests-data.ts:121, lib/front-desk/requests-data.ts:128
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** The spec (In scope, Slot choices) offers free slots on the preferred day, or over the next 7 days when no day is given or that day is full. The loader keeps only slots on the suggested slot's day, and per doctor only the first four plus the suggestion. With no preferred day the clerk sees a single day. With a preferred afternoon or exact time, the list shows each doctor's first four morning slots plus the one suggested slot, and hides the other slots in the requested window. If the caller wants another day or time, the clerk cannot confirm from the inbox and has to close the request and book through Patients. Booking still re-validates on the server, so this is a usability and spec gap, not a data risk.
+**Suggested fix:** Group the choices by day across the loaded 7-day range (or at least the preferred day plus the next free day), and pick each doctor's visible slots around the preferred time instead of the first four of the day. Alternatively, record in the spec that a single day is the intended scope. No current requirement is lost.
+**Resolution:**
+
+### F-22 [P3] open - Claude reader failures are swallowed without any server log
+
+**File:** lib/ai/booking-request.ts:50, lib/ai/booking-request.ts:59, lib/front-desk/request-actions.ts:50
+**Found:** 2026-11-29 by /audit independent (scope: current; lens: quality)
+**Why it matters:** Every API error (bad or missing key, 400 from the schema, rate limit, timeout), a non-`end_turn` stop such as `max_tokens`, unparsable JSON and a reading that fails validation all become `BookingReadFailure("failed")` with nothing logged. The action then maps this to "Could not reach Claude". Unlike the inbox's own `failed()` helper, which logs the error message, an operator cannot tell a configuration fault from an outage or a schema drift, which matters before the judged demo.
+**Suggested fix:** Before throwing, log a short message: the SDK error's class or status, or the `stop_reason`, or "invalid reading". Never log the message text or the phone number. No current requirement is lost.
+**Resolution:**

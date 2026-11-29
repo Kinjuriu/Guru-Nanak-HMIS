@@ -31,3 +31,6 @@ coverage/
 .idea/
 Thumbs.db
 *.dmg
+
+# Local demo runbook (contains the demo password)
+DEMO.md
