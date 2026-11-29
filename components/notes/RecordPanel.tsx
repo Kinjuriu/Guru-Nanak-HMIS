@@ -9,16 +9,12 @@ import { cn } from "@/lib/utils";
 import { DraftingState } from "./DraftingState";
 
 // Error codes returned by /api/visit-note/draft and /from-photo, plus the browser's own.
-export type DraftError =
-  | "whisperDown"
-  | "notHeard"
-  | "declined"
-  | "claudeDown"
-  | "badPhoto"
-  | "noConsent"
-  | "failed"
-  | "micBlocked"
-  | "notSupported";
+const SERVER_ERRORS = ["whisperDown", "notHeard", "declined", "claudeDown", "badPhoto", "noConsent", "failed"] as const;
+export type ServerDraftError = (typeof SERVER_ERRORS)[number];
+type DraftError = ServerDraftError | "micBlocked" | "notSupported";
+
+const isServerError = (value: unknown): value is ServerDraftError =>
+  (SERVER_ERRORS as readonly unknown[]).includes(value);
 
 type Phase = "idle" | "recording" | "drafting";
 
@@ -74,12 +70,16 @@ export function RecordPanel({ visitId, consent }: { visitId: string; consent: bo
     setError(null);
     try {
       const res = await fetch(url, { method: "POST", body });
-      const data: { noteId?: string; error?: DraftError } = await res.json().catch(() => ({}));
+      if (res.status === 401) {
+        router.push("/login");
+        return;
+      }
+      const data: { noteId?: string; error?: unknown } = await res.json().catch(() => ({}));
       if (res.ok && data.noteId) {
         router.push(`/visits/${visitId}/draft?note=${data.noteId}`);
         return;
       }
-      setError(data.error ?? "failed");
+      setError(isServerError(data.error) ? data.error : "failed");
     } catch {
       setError("failed");
     }
