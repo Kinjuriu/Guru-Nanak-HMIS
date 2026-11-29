@@ -266,6 +266,70 @@
       "walkInsWaiting": "{count, plural, =0 {No walk-ins waiting.} one {# walk-in waiting.} other {# walk-ins waiting.}}",
       "minimise": "Hide",
       "restore": "Show"
+    },
+    "inbox": {
+      "title": "{count, plural, =0 {Requests to confirm} other {Requests to confirm (#)}}",
+      "empty": "No booking requests are waiting.",
+      "channel": {
+        "phone": "Phone call",
+        "whatsapp": "WhatsApp",
+        "online": "Online"
+      },
+      "language": {
+        "en": "English",
+        "sw": "Kiswahili"
+      },
+      "from": "From {phone}",
+      "urgent": "Possible emergency: call back now.",
+      "read": "Read with Claude",
+      "reading": "Reading...",
+      "readAs": "Claude read this as:",
+      "unknownService": "service not clear",
+      "noDay": "no day given",
+      "atTime": "at {time}",
+      "time": {
+        "morning": "morning",
+        "afternoon": "afternoon",
+        "evening": "evening",
+        "any": "any time"
+      },
+      "forWhom": {
+        "self": "for themselves",
+        "child": "for a child",
+        "parent": "for a parent",
+        "spouse": "for a spouse",
+        "other": "for someone else"
+      },
+      "unsure": "Claude was unsure. Check the message before confirming.",
+      "noMatch": "No patient has this phone number. Find or register the patient in Patients or Children first.",
+      "note": {
+        "notBookable": "This service is not booked from the inbox. Book it through Patients.",
+        "noSlots": "No free slots in the next 7 days for this service.",
+        "unavailable": "Free slots are not available right now."
+      },
+      "whichPatient": "Who is the appointment for?",
+      "whichSlot": "Choose a slot",
+      "suggested": "suggested",
+      "ownNumber": "own number",
+      "guardian": "guardian ({relationship})",
+      "child": "child",
+      "confirm": "Confirm and send SMS",
+      "saving": "Saving...",
+      "closeSure": "Yes, close this request without booking",
+      "close": "Close without booking",
+      "errors": {
+        "invalid": "Check the request and try again.",
+        "alreadyHandled": "Someone has already handled this request.",
+        "declined": "Claude could not read this message. Read it yourself and book through Patients.",
+        "claudeFailed": "Could not reach Claude. Try again in a moment.",
+        "notLinked": "That patient is not linked to this phone number.",
+        "notBookable": "This request cannot be booked from the inbox.",
+        "selectPatient": "Choose who the appointment is for.",
+        "selectSlot": "Choose a slot.",
+        "slotTaken": "That time was just taken. Choose another slot.",
+        "confirmRequired": "Tick the box to confirm closing this request.",
+        "unexpected": "Something went wrong. Try again."
+      }
     }
   },
   "notes": {

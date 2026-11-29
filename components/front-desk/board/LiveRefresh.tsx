@@ -18,6 +18,7 @@ export function LiveRefresh({ note }: { note: string }) {
     const channel = supabase
       .channel("front-desk-board")
       .on("postgres_changes", { event: "*", schema: "public", table: "appointments" }, refresh)
+      .on("postgres_changes", { event: "*", schema: "public", table: "booking_requests" }, refresh)
       .subscribe();
     const interval = setInterval(() => router.refresh(), 30_000);
     return () => {
