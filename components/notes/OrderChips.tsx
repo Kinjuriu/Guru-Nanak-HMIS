@@ -82,7 +82,7 @@ export function OrderChips({
             <Chip
               chip={chip}
               onToggle={() => toggle(i)}
-              label={`${t(`kinds.${chip.kind}`)} · ${chip.kind === "admission" && ward ? `${ward.name}. ${chip.detail}` : chip.detail}`}
+              label={`${t(`kinds.${chip.kind}`)} · ${chip.detail}`}
             />
             {chip.kind === "admission" && chip.checked && (
               <div className="grid grid-cols-2 gap-2 border border-t-0 border-input bg-surface p-3">
