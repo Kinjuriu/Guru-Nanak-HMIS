@@ -247,7 +247,8 @@
       "photoAlt": "Mgonjwa amekataa? Piga picha ya maelezo",
       "photo": "Piga picha ya maelezo",
       "photoHint": "Piga picha wazi ya ukurasa mzima.",
-      "typeInstead": "Andika maelezo badala yake"
+      "typeInstead": "Andika maelezo badala yake",
+      "photoAi": "Maelezo yako yaliyoandikwa yatasomwa na AI ili kupunguza uandishi. Unakagua kila neno kabla ya kuhifadhi."
     },
     "drafting": {
       "title": "Tunaandaa rasimu yako",

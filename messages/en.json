@@ -247,7 +247,8 @@
       "photoAlt": "Patient said no? Photograph notes",
       "photo": "Photograph notes",
       "photoHint": "Take a clear photo of the whole page.",
-      "typeInstead": "Type the note instead"
+      "typeInstead": "Type the note instead",
+      "photoAi": "Your written notes will be read by AI to save typing. You check every word before saving."
     },
     "drafting": {
       "title": "Drafting your note",

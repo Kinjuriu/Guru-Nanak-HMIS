@@ -192,6 +192,7 @@ export function RecordPanel({ visitId, consent }: { visitId: string; consent: bo
       {!recording && (
         <div className={cn("flex flex-col gap-2", consent && "mt-auto")}>
           {!consent && <p className="text-[13px] text-muted-foreground">{t("record.photoHint")}</p>}
+          <p className="text-[13px] text-muted-foreground">{t("record.photoAi")}</p>
           {photoInput}
           {!consent && (
             <a href={`/visits/${visitId}/draft`} className={cn(buttonVariants({ variant: "outline" }), "w-full")}>
