@@ -117,12 +117,12 @@ export async function searchByPhone(
   return { rows: shown.map((r) => ({ ...r, lastVisit: visits.get(r.patient.id) ?? null })), truncated };
 }
 
-// Staff names come from a narrow database function; the front desk cannot read
-// the staff table. A missing function only costs the display name.
+// The front desk cannot read the staff table; staff_directory (migration 003)
+// exposes id and name to every signed-in role. A failure only costs the name.
 export async function staffNames(supabase: SupabaseClient, ids: string[]): Promise<Map<string, string>> {
   const names = new Map<string, string>();
   if (ids.length === 0) return names;
-  const { data, error } = await supabase.rpc("staff_display_names", { p_ids: ids });
+  const { data, error } = await supabase.from("staff_directory").select("id, full_name").in("id", ids);
   if (error) return names;
   for (const row of (data ?? []) as { id: string; full_name: string }[]) names.set(row.id, row.full_name);
   return names;
