@@ -1,18 +1,19 @@
-import { getLocale } from "next-intl/server";
+import { getLocale, getTranslations } from "next-intl/server";
 import { loadVisitForNote } from "@/app/api/visit-note/_lib/context";
 import { loadVisit } from "@/app/visits/[visitId]/visit";
 import { CallInForm } from "@/components/doctor/CallInForm";
 import { doctorCopy } from "@/components/doctor/copy";
 import { NextPatient } from "@/components/doctor/NextPatient";
-import { NotePanel } from "@/components/doctor/NotePanel";
+import { NotePanel, type ApprovedSummary } from "@/components/doctor/NotePanel";
 import { PatientChart } from "@/components/doctor/PatientChart";
 import { Queue } from "@/components/doctor/Queue";
 import { Banner } from "@/components/layout/Banner";
 import { PageContainer } from "@/components/layout/PageContainer";
 import { getStaffProfile } from "@/lib/auth/session";
 import { demoNow } from "@/lib/demo-clock";
+import { formatTime } from "@/lib/front-desk/format";
 import { createClient } from "@/lib/supabase/server";
-import { loadQueue, loadVisitExtras } from "./queue";
+import { loadApprovedNote, loadQueue, loadVisitExtras } from "./queue";
 
 type Params = Promise<Record<string, string | string[] | undefined>>;
 const first = (value: string | string[] | undefined) => (Array.isArray(value) ? value[0] : value);
@@ -43,9 +44,30 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   const next = queue.find((q) => q.status === "checked_in");
 
   const visitId = selected?.visitId ?? null;
-  const [visit, note, extras] = visitId
-    ? await Promise.all([loadVisit(supabase, visitId), loadVisitForNote(supabase, visitId), loadVisitExtras(supabase, visitId)])
-    : [null, null, null];
+  const [visit, note, extras, approvedNote] = visitId
+    ? await Promise.all([
+        loadVisit(supabase, visitId),
+        loadVisitForNote(supabase, visitId),
+        loadVisitExtras(supabase, visitId),
+        loadApprovedNote(supabase, visitId),
+      ])
+    : [null, null, null, null];
+
+  let approved: ApprovedSummary | null = null;
+  if (visitId && approvedNote) {
+    const t = await getTranslations("notes.draft");
+    const kind = (k: string) => (["lab", "imaging", "prescription", "follow_up"].includes(k) ? t(`kinds.${k as "lab"}`) : k);
+    const ward = approvedNote.admission?.ward;
+    approved = {
+      href: `/visits/${visitId}/draft?note=${approvedNote.id}`,
+      time: approvedNote.approvedAt ? formatTime(new Date(approvedNote.approvedAt), locale) : null,
+      assessment: approvedNote.assessment,
+      orders: approvedNote.orders.map((o) => `${kind(o.kind)}: ${o.detail}`),
+      admission: approvedNote.admission
+        ? copy.admitted(ward ? (locale === "sw" ? ward.name_sw : ward.name_en) : "", approvedNote.admission.bed)
+        : null,
+    };
+  }
 
   const callInHere =
     selected?.status === "checked_in" ? (
@@ -71,7 +93,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
             )}
           </section>
         )}
-        {selected && <NotePanel visitId={visit ? visitId : null} copy={copy} />}
+        {selected && <NotePanel visitId={visit ? visitId : null} approved={approved} copy={copy} />}
       </PageContainer>
       {next && (
         <NextPatient

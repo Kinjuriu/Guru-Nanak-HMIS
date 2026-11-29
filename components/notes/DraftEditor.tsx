@@ -23,6 +23,7 @@ export function DraftEditor({
   transcript,
   wards,
   defaultWardId,
+  doneHref,
 }: {
   visitId: string;
   noteId: string | null;
@@ -32,6 +33,7 @@ export function DraftEditor({
   transcript: string | null;
   wards: Ward[];
   defaultWardId: string;
+  doneHref: string | null;
 }) {
   const t = useTranslations("notes.draft");
   const router = useRouter();
@@ -75,7 +77,7 @@ export function DraftEditor({
       }
       const data: { noteId?: string; error?: unknown } = await res.json().catch(() => ({}));
       if (res.ok && data.noteId) {
-        router.replace(`/visits/${visitId}/draft?note=${data.noteId}`);
+        router.replace(doneHref ?? `/visits/${visitId}/draft?note=${data.noteId}`);
         router.refresh();
         return;
       }

@@ -130,3 +130,51 @@ export async function loadVisitExtras(supabase: SupabaseClient, visitId: string)
     }),
   };
 }
+
+export interface ApprovedNote {
+  id: string;
+  approvedAt: string | null;
+  assessment: string;
+  orders: { kind: string; detail: string }[];
+  admission: { ward: Names | null; bed: string | null } | null;
+}
+
+interface AdmissionRow {
+  services: Names | Names[] | null;
+  beds: { label: string } | { label: string }[] | null;
+}
+
+// The approved note for this visit with the orders and admission it created, or null
+// while the note is still to be written.
+export async function loadApprovedNote(supabase: SupabaseClient, visitId: string): Promise<ApprovedNote | null> {
+  const { data: note, error } = await supabase
+    .from("visit_notes")
+    .select("id, approved_at, final")
+    .eq("visit_id", visitId)
+    .eq("status", "approved")
+    .order("approved_at", { ascending: false })
+    .limit(1)
+    .maybeSingle<{ id: string; approved_at: string | null; final: { assessment?: string } | null }>();
+  if (error) throw new Error("Could not load the note");
+  if (!note) return null;
+
+  const [orders, admission] = await Promise.all([
+    supabase.from("orders").select("kind, detail").eq("visit_id", visitId).neq("kind", "admission").order("ordered_at"),
+    supabase
+      .from("admissions")
+      .select("services(name_en, name_sw), beds(label)")
+      .eq("visit_id", visitId)
+      .order("admitted_at", { ascending: false })
+      .limit(1)
+      .maybeSingle<AdmissionRow>(),
+  ]);
+  if (orders.error || admission.error) throw new Error("Could not load orders");
+
+  return {
+    id: note.id,
+    approvedAt: note.approved_at,
+    assessment: note.final?.assessment?.trim() ?? "",
+    orders: (orders.data ?? []) as { kind: string; detail: string }[],
+    admission: admission.data ? { ward: one(admission.data.services), bed: one(admission.data.beds)?.label ?? null } : null,
+  };
+}

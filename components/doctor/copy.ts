@@ -33,6 +33,9 @@ const en = {
   callIn: "Call in",
   callInError: "Could not call this patient in. They may already be in service or no longer checked in.",
   selectPatient: "Select a patient from the queue.",
+  noteApprovedAt: (time: string) => `Note approved at ${time}`,
+  admitted: (ward: string, bed: string | null) => `Admitted: ${ward}${bed ? `, ${bed}` : ""}`,
+  viewNote: "View note",
 };
 
 type Copy = typeof en;
@@ -69,6 +72,9 @@ const sw: Copy = {
   callIn: "Mwite",
   callInError: "Imeshindikana kumwita mgonjwa huyu. Huenda tayari anahudumiwa au hayupo tena kwenye foleni.",
   selectPatient: "Chagua mgonjwa kwenye foleni.",
+  noteApprovedAt: (time) => `Maelezo yameidhinishwa saa ${time}`,
+  admitted: (ward, bed) => `Amelazwa: ${ward}${bed ? `, ${bed}` : ""}`,
+  viewNote: "Tazama maelezo",
 };
 
 export function doctorCopy(locale: string): Copy {

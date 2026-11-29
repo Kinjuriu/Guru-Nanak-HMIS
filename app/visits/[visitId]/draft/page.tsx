@@ -61,6 +61,15 @@ export default async function Page({ params, searchParams }: PageProps<"/visits/
   if (!visit) notFound();
   const shortName = `${visit.patient.first_name[0]}. ${visit.patient.last_name}`;
 
+  // Doctors go back to this patient on their desktop queue; others to their home.
+  const { data: link } = await supabase
+    .from("visits")
+    .select("appointment_id")
+    .eq("id", visit.id)
+    .maybeSingle<{ appointment_id: string | null }>();
+  const doneHref =
+    profile.role === "doctor" && link?.appointment_id ? `/doctor?appointment=${link.appointment_id}` : null;
+
   let note: NoteRow | null = null;
   const noteId = typeof query.note === "string" ? query.note : null;
   if (noteId) {
@@ -119,7 +128,7 @@ export default async function Page({ params, searchParams }: PageProps<"/visits/
             <p>{t("noOrders")}</p>
           )}
         </section>
-        <a href={homeForRole(profile.role)} className="mt-2 inline-flex h-11 items-center justify-center border border-primary bg-surface px-5 font-semibold">
+        <a href={doneHref ?? homeForRole(profile.role)} className="mt-2 inline-flex h-11 items-center justify-center border border-primary bg-surface px-5 font-semibold">
           {t("back")}
         </a>
       </PageContainer>
@@ -155,6 +164,7 @@ export default async function Page({ params, searchParams }: PageProps<"/visits/
         transcript={note?.transcript ?? null}
         wards={wards.map(({ id, name, beds }): Ward => ({ id, name, beds }))}
         defaultWardId={defaultWard?.id ?? ""}
+        doneHref={doneHref}
       />
     </PageContainer>
   );
