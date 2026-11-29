@@ -9,6 +9,7 @@
     "home": "Mwanzo",
     "patients": "Wagonjwa",
     "children": "Watoto",
+    "appointments": "Miadi"
     "myPatients": "Wagonjwa wangu",
     "shiftCover": "Kujaza zamu"
   },
@@ -136,7 +137,9 @@
       "unassigned": "Hajapangiwa",
       "pending": "Inahifadhi...",
       "noService": "Hakuna huduma za wagonjwa wa nje.",
-      "unavailable": "Muda wazi bado haupatikani: hifadhidata haimruhusu mpokeaji kusoma zamu za madaktari. Timu ya data imeombwa kuiwezesha."
+      "unavailable": "Muda wazi bado haupatikani: hifadhidata haimruhusu mpokeaji kusoma zamu za madaktari. Timu ya data imeombwa kuiwezesha.",
+      "pickPatient": "Tafuta mgonjwa wa {time} na {doctor}, kisha fungua rekodi yake kupanga miadi.",
+      "slotGone": "Muda huo hauko wazi tena. Chagua muda mwingine."
     },
     "booked": {
       "confirmed": "Miadi imepangwa: {service} na {doctor}, {date} saa {time}.",
@@ -219,6 +222,50 @@
     "errorPage": {
       "title": "Kuna tatizo kwenye skrini hii.",
       "retry": "Jaribu tena"
+    },
+    "board": {
+      "title": "Leo, {day}",
+      "service": "Huduma",
+      "allServices": "Huduma zote",
+      "show": "Onyesha",
+      "checkInWalkIn": "Pokea mgonjwa asiye na miadi",
+      "stripLabel": "Hali ya leo kwa ufupi",
+      "active": "Ziara zinazoendelea",
+      "waiting": "Wanaosubiri",
+      "averageWait": "Muda wa wastani wa kusubiri",
+      "minutes": "Dakika {count}",
+      "state": {
+        "emergency": "Dharura",
+        "waiting": "Anasubiri",
+        "inService": "Anahudumiwa"
+      },
+      "gridCaption": "Miadi kwa muda na daktari au huduma",
+      "time": "Muda",
+      "status": {
+        "requested": "Imeombwa · inahitaji kuthibitishwa",
+        "confirmed": "Imethibitishwa",
+        "checked_in": "Amefika",
+        "in_service": "Anahudumiwa",
+        "done": "Imekamilika",
+        "no_show": "Hakufika",
+        "cancelled": "Imeghairiwa"
+      },
+      "emergency": "Dharura",
+      "busy": "Ana mgonjwa",
+      "free": "Wazi",
+      "bookFree": "Panga saa {time} na {doctor}",
+      "shiftsUnavailable": "Zamu za madaktari haziwezi kusomwa, kwa hivyo muda wazi hauonyeshwi.",
+      "empty": "Hakuna daktari kazini na hakuna miadi iliyopangwa kwa mwonekano huu.",
+      "liveNote": "Inajisasisha yenyewe. Visanduku vya mistari ni muda wazi; chagua kimoja kupanga miadi.",
+      "nextArrivals": "Moja kwa moja · wanaowasili",
+      "arrived": "amefika",
+      "notArrived": "hajafika",
+      "noArrivals": "Hakuna wanaowasili saa ijayo.",
+      "freeNow": "Wako wazi sasa: {names}.",
+      "nobodyFree": "Hakuna daktari aliye wazi sasa.",
+      "walkInsWaiting": "{count, plural, =0 {Hakuna wagonjwa wasio na miadi wanaosubiri.} one {Mgonjwa # asiye na miadi anasubiri.} other {Wagonjwa # wasio na miadi wanasubiri.}}",
+      "minimise": "Ficha",
+      "restore": "Onyesha"
     }
   },
   "notes": {

@@ -13,6 +13,7 @@ function navItemsFor(role: RoleName): NavItem[] {
   if (role === "front_desk") {
     return [
       { href: "/front-desk", labelKey: "nav.patients" },
+      { href: "/front-desk/appointments", labelKey: "nav.appointments" },
       { href: "/front-desk/children", labelKey: "nav.children" },
     ];
   }

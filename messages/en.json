@@ -9,6 +9,7 @@
     "home": "Home",
     "patients": "Patients",
     "children": "Children",
+    "appointments": "Appointments"
     "myPatients": "My patients",
     "shiftCover": "Shift cover"
   },
@@ -136,7 +137,9 @@
       "unassigned": "Unassigned",
       "pending": "Saving...",
       "noService": "No outpatient services are available.",
-      "unavailable": "Free slots are not available yet: the database does not let the front desk read doctors' shifts. The data team has been asked to enable it."
+      "unavailable": "Free slots are not available yet: the database does not let the front desk read doctors' shifts. The data team has been asked to enable it.",
+      "pickPatient": "Find the patient for {time} with {doctor}, then open their record to book.",
+      "slotGone": "That slot is no longer free. Choose another time."
     },
     "booked": {
       "confirmed": "Appointment booked: {service} with {doctor}, {date} at {time}.",
@@ -219,6 +222,50 @@
     "errorPage": {
       "title": "Something went wrong on this screen.",
       "retry": "Try again"
+    },
+    "board": {
+      "title": "Today, {day}",
+      "service": "Service",
+      "allServices": "All services",
+      "show": "Show",
+      "checkInWalkIn": "Check in walk-in",
+      "stripLabel": "Today at a glance",
+      "active": "Active visits",
+      "waiting": "Waiting",
+      "averageWait": "Average wait",
+      "minutes": "{count} min",
+      "state": {
+        "emergency": "Emergency",
+        "waiting": "Waiting",
+        "inService": "In service"
+      },
+      "gridCaption": "Appointments by time and doctor or service",
+      "time": "Time",
+      "status": {
+        "requested": "Requested · needs confirming",
+        "confirmed": "Confirmed",
+        "checked_in": "Checked in",
+        "in_service": "In service",
+        "done": "Done",
+        "no_show": "No-show",
+        "cancelled": "Cancelled"
+      },
+      "emergency": "Emergency",
+      "busy": "Busy",
+      "free": "Free",
+      "bookFree": "Book {time} with {doctor}",
+      "shiftsUnavailable": "Doctors' shifts cannot be read, so free slots are not shown.",
+      "empty": "No doctors are on shift and no appointments are booked for this view.",
+      "liveNote": "Updates automatically. Dashed cells are free slots; select one to book.",
+      "nextArrivals": "Live · next arrivals",
+      "arrived": "arrived",
+      "notArrived": "not arrived",
+      "noArrivals": "No arrivals in the next hour.",
+      "freeNow": "Free now: {names}.",
+      "nobodyFree": "No doctor is free right now.",
+      "walkInsWaiting": "{count, plural, =0 {No walk-ins waiting.} one {# walk-in waiting.} other {# walk-ins waiting.}}",
+      "minimise": "Hide",
+      "restore": "Show"
     }
   },
   "notes": {

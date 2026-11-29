@@ -29,7 +29,17 @@ function Hidden({ patientId, phone, serviceId }: Context) {
   );
 }
 
-export function BookingForm({ context, groups, languageName }: { context: Context; groups: SlotGroup[]; languageName: string }) {
+export function BookingForm({
+  context,
+  groups,
+  languageName,
+  preselect,
+}: {
+  context: Context;
+  groups: SlotGroup[];
+  languageName: string;
+  preselect?: string;
+}) {
   const t = useTranslations("frontDesk");
   const [state, action, pending] = useActionState<FormState, FormData>(bookAppointment, undefined);
   const error = !pending ? state?.error : undefined;
@@ -45,7 +55,14 @@ export function BookingForm({ context, groups, languageName }: { context: Contex
             <div className="flex flex-wrap gap-1.5">
               {group.slots.map((slot) => (
                 <label key={slot.value} className="cursor-pointer">
-                  <input type="radio" name="slot" value={slot.value} required className="peer sr-only" />
+                  <input
+                    type="radio"
+                    name="slot"
+                    value={slot.value}
+                    defaultChecked={slot.value === preselect}
+                    required
+                    className="peer sr-only"
+                  />
                   <span className="inline-flex min-h-11 items-center border border-primary bg-surface px-3 text-sm text-primary peer-checked:bg-primary peer-checked:text-primary-foreground peer-focus-visible:outline-2 peer-focus-visible:outline-offset-2 peer-focus-visible:outline-ring">
                     {slot.label}
                   </span>

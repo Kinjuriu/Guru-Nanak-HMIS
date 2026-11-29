@@ -14,6 +14,7 @@ import { findings, isUndecided } from "@/lib/front-desk/duplicates";
 import { isUuid } from "@/lib/front-desk/ids";
 import { normalizePhone } from "@/lib/front-desk/phone";
 import { getPatient, getPatients, getSetting, searchByPhone, staffNames, RESULT_LIMIT } from "@/lib/front-desk/queries";
+import { formatTime, formatWeekday, nairobiDay } from "@/lib/front-desk/format";
 import { fullName } from "@/lib/front-desk/types";
 import { createClient } from "@/lib/supabase/server";
 
@@ -48,6 +49,17 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
   const phoneInvalid = rawPhone !== "" && phone === null;
   const patientParam = first(params.patient);
   const patientId = isUuid(patientParam) ? patientParam : null;
+
+  // A free slot picked on the appointments board travels through search and Open
+  // links; booking re-validates it, so it carries no authority.
+  const slotParam = first(params.slot) ?? "";
+  const [slotDoctor, slotIso] = slotParam.split("|");
+  const slotStart = new Date(slotIso ?? "");
+  const carriedService = first(params.service);
+  const carry: Record<string, string> =
+    isUuid(slotDoctor) && !Number.isNaN(slotStart.getTime()) && isUuid(carriedService)
+      ? { service: carriedService, slot: `${slotDoctor}|${slotStart.toISOString()}` }
+      : {};
 
   const search = phone ? await searchByPhone(supabase, phone, now) : null;
   const rows = search?.rows ?? [];
@@ -88,6 +100,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
 
   const patient = patientId ? await getPatient(supabase, patientId) : null;
   let panel: React.ReactNode = null;
+  let slotGone = false;
   let confirmation: ConfirmationData | null = null;
   if (patient) {
     const { data: serviceData, error: serviceError } = await supabase
@@ -107,10 +120,24 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
       services[0]?.id;
     const minutes = Number(await getSetting<number>(supabase, "appointment_minutes", 30)) || 30;
     let availability: Availability = { doctors: [], slots: new Map() };
+    let preselect: string | undefined;
     let unavailable = false;
     if (serviceId) {
       try {
         availability = await loadAvailability(supabase, serviceId, now, minutes, 3);
+        if (carry.slot && carry.service === serviceId) {
+          const full = await loadAvailability(supabase, serviceId, now, minutes, Infinity);
+          const match = (full.slots.get(slotDoctor) ?? []).find((s) => s.startsAt.getTime() === slotStart.getTime());
+          if (match) {
+            const shown = availability.slots.get(slotDoctor) ?? [];
+            if (!shown.some((s) => s.startsAt.getTime() === match.startsAt.getTime())) {
+              availability.slots.set(slotDoctor, [...shown, match].sort((a, b) => a.startsAt.getTime() - b.startsAt.getTime()));
+            }
+            preselect = carry.slot;
+          } else {
+            slotGone = true;
+          }
+        }
       } catch (error) {
         if (!(error instanceof BookingUnavailable)) throw error;
         unavailable = true;
@@ -124,6 +151,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
         serviceId={serviceId}
         availability={availability}
         unavailable={unavailable}
+        preselect={preselect}
         now={now}
         locale={locale}
       />
@@ -161,6 +189,13 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
     }
   }
 
+  let pickNote: string | null = null;
+  if (carry.slot && !patient) {
+    const doctor = (await staffNames(supabase, [slotDoctor])).get(slotDoctor) ?? "";
+    const day = nairobiDay(slotStart) === nairobiDay(now) ? t("booking.today") : formatWeekday(slotStart, locale);
+    pickNote = t("booking.pickPatient", { time: `${day} ${formatTime(slotStart, locale)}`, doctor });
+  }
+
   return (
     <PageContainer className="lg:flex-row lg:flex-wrap lg:items-start">
       <section className="flex min-w-0 flex-[999_1_560px] flex-col gap-4">
@@ -171,7 +206,10 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
           submitLabel={t("search.submit")}
           value={rawPhone}
           error={phoneInvalid ? t("errors.invalidPhone") : null}
+          hidden={carry}
         />
+        {pickNote && <Banner variant="success">{pickNote}</Banner>}
+        {slotGone && <Banner>{t("booking.slotGone")}</Banner>}
         {confirmation && <Confirmation data={confirmation} locale={locale} />}
         {duplicateCheckFailed && <Banner>{t("dup.warning")}</Banner>}
         <DuplicateBanner items={bannerItems} />
@@ -179,7 +217,7 @@ export default async function Page({ searchParams }: { searchParams: Params }) {
         {rows.length > 0 && (
           <>
             <p className="text-sm text-muted-foreground">{t("results.count", { count: rows.length })}</p>
-            <ResultsTable rows={rows} phone={phone ?? ""} locale={locale} linked={linked} />
+            <ResultsTable rows={rows} phone={phone ?? ""} locale={locale} linked={linked} extra={carry} />
             {search?.truncated && (
               <p className="text-sm text-muted-foreground">{t("results.truncated", { count: RESULT_LIMIT })}</p>
             )}

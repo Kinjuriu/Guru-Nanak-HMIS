@@ -10,11 +10,13 @@ export async function ResultsTable({
   phone,
   locale,
   linked,
+  extra = {},
 }: {
   rows: ResultRow[];
   phone: string;
   locale: string;
   linked: Map<string, string>;
+  extra?: Record<string, string>;
 }) {
   const t = await getTranslations("frontDesk.results");
   const now = demoNow();
@@ -57,7 +59,7 @@ export async function ResultsTable({
               </TableCell>
               <TableCell>
                 <a
-                  href={`/front-desk?${new URLSearchParams({ phone, patient: patient.id }).toString()}`}
+                  href={`/front-desk?${new URLSearchParams({ phone, patient: patient.id, ...extra }).toString()}`}
                   aria-label={t("openFor", { name })}
                   className={buttonVariants({ size: "sm" })}
                 >

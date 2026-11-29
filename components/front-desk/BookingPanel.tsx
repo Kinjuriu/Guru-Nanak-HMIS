@@ -18,6 +18,7 @@ export async function BookingPanel({
   serviceId,
   availability,
   unavailable,
+  preselect,
   now,
   locale,
 }: {
@@ -27,6 +28,7 @@ export async function BookingPanel({
   serviceId: string;
   availability: Availability;
   unavailable: boolean;
+  preselect?: string;
   now: Date;
   locale: string;
 }) {
@@ -75,7 +77,12 @@ export async function BookingPanel({
       ) : groups.length === 0 ? (
         <p>{t("booking.noSlots")}</p>
       ) : (
-        <BookingForm context={context} groups={groups} languageName={t(`languages.${patient.preferred_language}`)} />
+        <BookingForm
+          context={context}
+          groups={groups}
+          languageName={t(`languages.${patient.preferred_language}`)}
+          preselect={preselect}
+        />
       )}
       <WalkInForm context={context} doctors={availability.doctors} />
     </aside>
