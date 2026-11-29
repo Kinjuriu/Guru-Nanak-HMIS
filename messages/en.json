@@ -218,5 +218,47 @@
       "title": "Something went wrong on this screen.",
       "retry": "Try again"
     }
+  },
+  "notes": {
+    "patientCard": {
+      "meta": "{sex}, {age} · {number} · {service}",
+      "lastVisit": "Last visit {date}: {summary}",
+      "firstVisit": "No earlier visits"
+    },
+    "consent": {
+      "yesTitle": "Consent to record: yes",
+      "yesGiven": ", given {date}. Tell the patient you are starting.",
+      "yesNoDate": ". Tell the patient you are starting.",
+      "noTitle": "Consent to record: no",
+      "noBody": ". Do not record this visit. Photograph your handwritten notes instead."
+    },
+    "record": {
+      "title": "Record visit",
+      "start": "Start recording",
+      "startHint": "Tap to start. English, Kiswahili or both.",
+      "stop": "Stop recording",
+      "stopHint": "Tap to stop and draft the note",
+      "recording": "Recording · English and Kiswahili",
+      "timer": "Recording time",
+      "micBlocked": "The microphone is blocked. Allow it in the browser settings, or photograph or type the note.",
+      "notSupported": "This browser cannot record audio. Photograph or type the note instead.",
+      "photoAlt": "Patient said no? Photograph notes",
+      "photo": "Photograph notes",
+      "photoHint": "Take a clear photo of the whole page.",
+      "typeInstead": "Type the note instead"
+    },
+    "drafting": {
+      "title": "Drafting your note",
+      "body": "This takes about 15 to 30 seconds. Keep this screen open."
+    },
+    "errors": {
+      "whisperDown": "Speech to text is not working right now, so no draft was made. Type the note instead.",
+      "notHeard": "The recording could not be understood. Record again, or type the note.",
+      "declined": "Claude could not draft this note. Type it yourself in the same sections.",
+      "claudeDown": "Note drafting is not working right now. Type the note yourself in the same sections.",
+      "badPhoto": "That photo could not be used. Take it again as a JPEG or PNG, or type the note.",
+      "noConsent": "This patient did not agree to recording. Photograph or type the note instead.",
+      "failed": "Something went wrong and no draft was made. Try again, or type the note."
+    }
   }
 }
