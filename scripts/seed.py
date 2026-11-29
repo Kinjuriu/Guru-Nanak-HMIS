@@ -592,7 +592,7 @@ def build(day: date, stage: str, ref):
     med_bed = {b["label"]: b["id"] for b in beds if b["ward"] == "MED_WARD"}
     ward_docs = [OT, WA, OT, S("Dr Ali Hassan"), WA, OT]
     for i, (p, bed_no, days_in, reason) in enumerate(ward_patients):
-        admitted = ts(d(1 - days_in), 15 if days_in > 1 else 22)
+        admitted = ts(d(1 - days_in), 15) if days_in > 1 else ts(d(-1), 22)
         v = add_visit(p, svc["MED_WARD"], ward_docs[i], admitted, {"bp": "130/84", "pulse": 86, "temp": 37.2})
         D.admissions.append(dict(id=uid("admission", p["id"]), patient_id=p["id"], visit_id=v["id"], ward_id=svc["MED_WARD"],
                                  bed_id=med_bed[f"Bed {bed_no}"], admitted_by=ward_docs[i], admitted_at=admitted,
