@@ -29,6 +29,8 @@ Rules:
 9. If a section has nothing in the transcript, write "Not discussed." and add a gap.
 10. Keep each section short: a few plain sentences, no bullet symbols, no headings inside the text.
 11. `language_detected` is "en", "sw" or "mixed", describing the transcript.
+12. The transcript comes from speech recognition and has no speaker labels. Work out who is the clinician and who is the patient (or relative) from what they say.
+13. The transcript may contain speech-recognition errors. Correct obvious medical mishearings only when the intended word is clear from context (for example "city head" for "CT head", "am low di pin" for "amlodipine"), and add a gap for each one in the form "Heard X, wrote Y". These gaps come right after any allergy clashes. If you are not sure what was meant, keep the words as heard and add a gap asking the clinician to check.
 
 ## User message
 

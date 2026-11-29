@@ -1,24 +1,24 @@
 {
-  "complaint": "Follow-up review of hypertension, one month after hydrochlorothiazide was added.",
-  "history": "52-year-old woman with known hypertension. Hydrochlorothiazide 25 mg daily was added last month. She reports taking it every morning and passing urine frequently, but otherwise feels well. No headaches. Previous BP was 162/100.",
+  "complaint": "Hypertension follow-up, one month after starting a water tablet (hydrochlorothiazide).",
+  "history": "52-year-old woman with known hypertension. She takes hydrochlorothiazide 25 mg every morning. She reports passing urine frequently but feels well and has no headaches. Her previous blood pressure was 162/100.",
   "examination": "Triage readings: BP 158/98, pulse 74, weight 78 kg. No other examination findings recorded.",
-  "assessment": "Hypertension, improved from last visit (162/100) but still not at target per clinician.",
-  "plan": "Clinician recommended adding amlodipine 5 mg once daily. Patient declined amlodipine this month because of cost. Agreed instead on lifestyle measures: reduce salt intake, no added salt at the table, and walk 30 minutes most days. Continue hydrochlorothiazide 25 mg daily. Review in 4 weeks to recheck BP, and discuss amlodipine again if BP is still high.",
+  "assessment": "Hypertension, improved on hydrochlorothiazide (162/100 down to 158/98) but still above target, as stated by the clinician.",
+  "plan": "The clinician proposed adding amlodipine 5 mg once daily. The patient declined because she cannot afford another tablet this month, so amlodipine was not started. Continue hydrochlorothiazide. Lifestyle advice given: reduce salt, do not add salt at the table, and walk 30 minutes most days. Review in 4 weeks. If BP is still high, amlodipine will be discussed again.",
   "orders": [
     {
       "kind": "prescription",
-      "detail": "Hydrochlorothiazide 25 mg once daily (continue current medicine)"
+      "detail": "Continue hydrochlorothiazide 25 mg once daily"
     },
     {
       "kind": "follow_up",
-      "detail": "Review in 4 weeks to recheck blood pressure"
+      "detail": "Review in 4 weeks for blood pressure check"
     }
   ],
   "gaps": [
-    "Allergies not asked about in recording; none on file, confirm",
-    "No examination findings recorded beyond triage BP, pulse and weight",
-    "Frequent urination on hydrochlorothiazide reported; no further assessment documented",
-    "Other current medicines not confirmed in recording"
+    "Examination findings beyond triage vitals not mentioned in recording",
+    "Allergies not asked about in recording (none listed in patient context)",
+    "Other current medicines not confirmed in recording",
+    "Kidney function and electrolytes on hydrochlorothiazide not discussed"
   ],
   "language_detected": "en"
 }

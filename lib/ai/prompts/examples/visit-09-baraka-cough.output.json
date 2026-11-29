@@ -1,13 +1,13 @@
 {
-  "complaint": "Cough for one week in a 5-year-old boy, worse at night and after running.",
-  "history": "History given by father (Mr Wekesa). Baraka has had a cough for one week. No fever currently. The cough occurs at night and after running. Father reports an occasional whistling sound (wheeze) at night. Family history of asthma in the mother. No known allergies, current medicines or conditions are listed in the patient context.",
-  "examination": "Triage readings: temperature 37.2 °C, pulse 104/min, respiratory rate 24/min, weight 18 kg. On auscultation, mild bilateral wheeze. Breathing not fast.",
-  "assessment": "Possible early asthma triggered by a cold, as stated by clinician.",
+  "complaint": "Cough for one week, worse at night and after running.",
+  "history": "5-year-old boy brought by his father, Mr Wekesa. Cough for one week, mainly at night and after running. No fever currently. Father reports an occasional whistling sound when he breathes at night. Mother has asthma. No known allergies, current medicines or conditions in the patient record.",
+  "examination": "Triage readings: temperature 37.2°C, pulse 104/min, respiratory rate 24/min, weight 18 kg. On auscultation, mild bilateral wheeze. Breathing not fast.",
+  "assessment": "Possible early asthma triggered by a cold.",
   "plan": "Salbutamol inhaler with spacer, two puffs when coughing or wheezing, up to four times a day. Review in two weeks to assess progress.",
   "orders": [
     {
       "kind": "prescription",
-      "detail": "Salbutamol inhaler with spacer, 2 puffs as needed for cough or wheeze, up to 4 times a day (strength per puff not stated)"
+      "detail": "Salbutamol inhaler with spacer, 2 puffs as needed for cough or wheeze, up to four times a day"
     },
     {
       "kind": "follow_up",
@@ -15,12 +15,12 @@
     }
   ],
   "gaps": [
-    "Oxygen saturation not recorded; relevant for a child with wheeze",
-    "Warning signs and when to return early (fast breathing, difficulty breathing, poor response to inhaler) not discussed in recording",
-    "Spacer and inhaler technique teaching not documented",
-    "Allergies not asked about in recording; context lists none, please confirm",
-    "Previous wheeze episodes, eczema or other atopy, and known triggers not asked",
-    "Salbutamol strength per puff not stated"
+    "Oxygen saturation not recorded; check SpO2 given the wheeze",
+    "Allergies not asked in recording; record shows none, please confirm",
+    "Salbutamol inhaler strength (mcg per puff) not stated",
+    "No safety-netting advice recorded (when to return urgently, e.g. difficulty breathing or no relief from inhaler)",
+    "Inhaler and spacer technique teaching not documented",
+    "Previous wheezing episodes and personal atopy (eczema, hay fever) not asked"
   ],
   "language_detected": "en"
 }

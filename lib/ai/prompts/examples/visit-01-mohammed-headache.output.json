@@ -1,9 +1,9 @@
 {
-  "complaint": "Headache for about one week, worse in the mornings.",
-  "history": "48-year-old man with hypertension since 2021 on amlodipine 5 mg daily. Headache since last week, worse in the mornings (\"mornings are worse\"). Denies vomiting and reports no eye problems. Asked about arm or leg weakness, but no clear answer was recorded. His amlodipine ran out last week and he did not get a refill. Recorded allergies are sulfa drugs and penicillin (from linked record). Patient consented to the consultation being recorded.",
-  "examination": "Triage readings: BP 188/118 mmHg, temperature 36.8 °C, weight 84 kg. No physical examination findings were discussed in the recording.",
-  "assessment": "Not stated by clinician. The clinician described the blood pressure as very high and said they were worried given the headache. CT head was requested to rule out bleeding.",
-  "plan": "Admit to the medical ward for close blood pressure monitoring. The patient agreed. CT scan of the head to exclude bleeding and a kidney function test. Restart amlodipine 5 mg daily today. The nurse will take the patient to the ward.",
+  "complaint": "Headache for one week, worse in the mornings.",
+  "history": "48-year-old man with hypertension since 2021, on amlodipine 5 mg daily. Reports headache since last week, worst in the mornings. Denies vomiting and visual problems. He ran out of amlodipine last week and did not get a refill, so he has been off treatment for about a week. He did not clearly answer the question about weakness in the arms or legs. Recorded allergies: sulfa drugs and penicillin (from linked record).",
+  "examination": "Triage readings: BP 188/118 mmHg, temperature 36.8 °C, weight 84 kg. No physical examination findings were stated in the recording.",
+  "assessment": "Clinician noted very high blood pressure with headache in a patient off his antihypertensive for a week, and was concerned enough to exclude intracranial bleeding. No formal diagnosis stated.",
+  "plan": "Admit to the medical ward for close blood pressure monitoring. CT head to exclude bleeding. Kidney function test. Restart amlodipine 5 mg daily today. Patient agreed and will be taken to the ward by the nurse.",
   "orders": [
     {
       "kind": "admission",
@@ -23,12 +23,12 @@
     }
   ],
   "gaps": [
-    "Clinician's assessment or working diagnosis not stated",
-    "No physical or neurological examination recorded, including fundoscopy; limb weakness not clearly answered by patient",
-    "Pulse, respiratory rate and oxygen saturation not mentioned in recording",
-    "Repeat blood pressure measurement not mentioned",
-    "Allergies (sulfa, penicillin from linked record) not confirmed with patient during consultation",
-    "Chest pain, shortness of breath and confusion not asked about"
+    "Working diagnosis not stated by clinician",
+    "No physical or neurological examination findings recorded, including fundoscopy",
+    "Pulse, respiratory rate and oxygen saturation not mentioned; only a single triage BP was recorded, with no repeat reading",
+    "Patient did not clearly answer whether he has limb weakness; confirm",
+    "Chest pain, breathlessness and urine changes not asked about",
+    "Allergies (sulfa, penicillin) not confirmed with patient during visit"
   ],
   "language_detected": "mixed"
 }

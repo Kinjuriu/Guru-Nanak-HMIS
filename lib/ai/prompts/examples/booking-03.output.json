@@ -4,8 +4,8 @@
   "preferred_time": "afternoon",
   "for_whom": "parent",
   "patient_name": null,
-  "reason": "diabetes consultation for mother",
+  "reason": "diabetes follow-up",
   "urgent": false,
   "language": "sw",
-  "confidence": 0.85
+  "confidence": 0.9
 }

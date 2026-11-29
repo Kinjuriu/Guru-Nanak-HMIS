@@ -4,7 +4,7 @@
   "preferred_time": "morning",
   "for_whom": "child",
   "patient_name": "Baraka",
-  "reason": "cough, check-up (asked for 'Monday' on a Monday: assumed next Monday 2026-12-07, but may mean today, so please confirm)",
+  "reason": "cough, check-up (asked for 'Monday'; sent on Monday 30 Nov, so taken as next Monday 7 Dec; confirm whether today was meant)",
   "urgent": false,
   "language": "en",
   "confidence": 0.55

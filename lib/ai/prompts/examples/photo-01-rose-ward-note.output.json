@@ -1,9 +1,9 @@
 {
   "complaint": "Shortness of breath on exertion, better than on admission.",
-  "history": "66-year-old woman on the medical ward (bed 5), admitted with heart failure. Breathlessness on exertion has improved since admission. Patient declined audio recording; note is written.",
-  "examination": "Blood pressure 132/80, pulse 88. Crackles at both lung bases. Ankle swelling reduced. Weight 71 kg (down 1 kg).",
+  "history": "66-year-old woman on the medical ward, bed 5, with known heart failure, currently on furosemide 40 mg daily. Breathlessness on exertion has improved since admission. The patient declined audio recording, so this note is from the written page.",
+  "examination": "Blood pressure 132/80, pulse 88. Crackles at both lung bases. Ankle swelling reduced. Weight 71 kg, down 1 kg.",
   "assessment": "Congestive cardiac failure, improving.",
-  "plan": "Furosemide 40 mg once daily. Continue [unclear] 2.5 mg once daily. Fluid restriction 1.5 L per day. Daily weight. Review in 1 week in medical clinic after discharge.",
+  "plan": "Furosemide 40 mg once daily. Continue [unclear] 2.5 mg once daily. Fluid limit of 1.5 litres per day. Weigh daily. Review in 1 week in the medical clinic after discharge.",
   "orders": [
     {
       "kind": "prescription",
@@ -11,18 +11,18 @@
     },
     {
       "kind": "prescription",
-      "detail": "Continue [unclear] 2.5 mg once daily (drug name crossed out on page)"
+      "detail": "[unclear] 2.5 mg once daily (continue)"
     },
     {
       "kind": "follow_up",
-      "detail": "Review in 1 week in medical clinic after discharge"
+      "detail": "Review in 1 week in the medical clinic after discharge"
     }
   ],
   "gaps": [
-    "Line 7: second drug name is scribbled out and cannot be read; check the page and confirm the drug continued at 2.5 mg once daily.",
-    "Oxygen saturation, respiratory rate and temperature not recorded for a patient with breathlessness.",
-    "No kidney function or electrolyte results noted for a patient on furosemide.",
-    "Planned discharge date not stated."
+    "Rx line: the name of the second medicine (2.5 mg once daily) is crossed out and cannot be read. Check the page.",
+    "Oxygen saturation, respiratory rate and temperature are not recorded, and they are relevant to breathlessness.",
+    "Allergy status is not documented. Confirm whether the patient has no known allergies.",
+    "Planned discharge date is not stated."
   ],
   "language_detected": "en"
 }

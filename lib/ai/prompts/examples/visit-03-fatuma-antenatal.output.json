@@ -1,9 +1,9 @@
 {
-  "complaint": "Routine antenatal review at 28 weeks of pregnancy. Patient reports feeling well.",
-  "history": "42-year-old woman, 28 weeks pregnant. She feels well and reports good fetal movements, especially at night. She denies headache and bleeding. She reports mild leg swelling in the evenings only. She takes her iron tablets (ferrous sulphate and folic acid) every morning.",
-  "examination": "BP 124/80 (stated by clinician, matches triage). Triage pulse 84, weight 71 kg. Fundal height 28 cm. Fetal heart rate 142 bpm, described as normal.",
-  "assessment": "Clinician stated that everything is fine (normal antenatal review at 28 weeks).",
-  "plan": "Continue ferrous sulphate and folic acid daily. Blood test today to check haemoglobin. Return in four weeks. Advised to come immediately if she notices bleeding or severe headache.",
+  "complaint": "Routine antenatal visit at 28 weeks of pregnancy. Patient reports feeling well.",
+  "history": "42-year-old woman, 28 weeks pregnant. She reports feeling well with active fetal movements, especially at night. She denies headache and vaginal bleeding. She reports mild leg swelling in the evenings only. She is taking her iron tablets (ferrous sulphate and folic acid) every morning.",
+  "examination": "Triage readings: BP 124/80, pulse 84, weight 71 kg. Clinician confirmed BP 124/80 as fine. Fundal height 28 cm. Fetal heart rate 142, normal.",
+  "assessment": "Clinician stated everything is fine at this 28-week antenatal review.",
+  "plan": "Continue iron and folic acid supplements. Blood test today to check haemoglobin level. Return in four weeks. Patient advised to come immediately if she notices bleeding or severe headache.",
   "orders": [
     {
       "kind": "lab",
@@ -11,7 +11,7 @@
     },
     {
       "kind": "prescription",
-      "detail": "Continue ferrous sulphate and folic acid, once daily in the morning (dose not stated)"
+      "detail": "Continue ferrous sulphate and folic acid daily (existing medicine; dose not stated)"
     },
     {
       "kind": "follow_up",
@@ -19,12 +19,11 @@
     }
   ],
   "gaps": [
-    "Leg swelling reported but no oedema examination documented",
-    "Urine protein check not mentioned in recording",
-    "Allergies not asked in recording (patient context lists none)",
-    "Dose/strength of ferrous sulphate and folic acid not stated",
-    "Temperature not mentioned in recording",
-    "Fetal presentation not mentioned in recording"
+    "Urine protein (dipstick) not mentioned in recording; relevant given leg swelling and maternal age",
+    "Leg swelling not examined or graded in recording",
+    "Fetal lie and presentation not documented",
+    "Allergies not asked about in recording",
+    "Temperature not recorded"
   ],
   "language_detected": "mixed"
 }

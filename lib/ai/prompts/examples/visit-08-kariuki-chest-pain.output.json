@@ -1,9 +1,9 @@
 {
-  "complaint": "Central chest pain for about one hour, described as \"something heavy sitting on it\", radiating to the left arm.",
-  "history": "39-year-old male smoker. Central chest heaviness started about one hour ago, radiating to the left arm, with profuse sweating and mild shortness of breath. No previous similar episodes. Father had a heart attack at age 50. Nausea was asked about but the patient did not answer.",
+  "complaint": "Central chest pain for about one hour, radiating to the left arm.",
+  "history": "39-year-old man, smoker, with central chest pain that started about an hour ago, described as \"something heavy sitting on it\", radiating to the left arm. Associated with heavy sweating and mild shortness of breath. No previous episodes. Father had a heart attack at age 50. No known allergies or current medicines in patient record.",
   "examination": "Triage readings: BP 152/94, pulse 104, SpO2 95%, respiratory rate 22. Chest sounds clear. Heart sounds normal, no murmur.",
-  "assessment": "Clinician is concerned the chest pain may be cardiac in origin. No specific diagnosis stated.",
-  "plan": "ECG now and troponin blood test. Aspirin 300 mg chewed now. Admit to the medical ward for monitoring. Give oxygen if saturation falls below 94%. Patient agreed to the plan.",
+  "assessment": "Clinician concerned the chest pain could be cardiac in origin.",
+  "plan": "ECG now and troponin blood test. Aspirin 300 mg chewed now. Admit to the medical ward for monitoring. Oxygen if saturation falls below 94%. Patient agreed.",
   "orders": [
     {
       "kind": "lab",
@@ -15,11 +15,11 @@
     },
     {
       "kind": "prescription",
-      "detail": "Aspirin 300 mg chewed, single dose now"
+      "detail": "Aspirin 300 mg chewed, stat"
     },
     {
       "kind": "prescription",
-      "detail": "Oxygen if SpO2 falls below 94%"
+      "detail": "Oxygen if SpO2 below 94%"
     },
     {
       "kind": "admission",
@@ -27,12 +27,12 @@
     }
   ],
   "gaps": [
-    "Allergies not asked in recording before aspirin given; confirm no aspirin/NSAID allergy",
-    "ECG result and interpretation not recorded",
+    "Allergies not asked in recording; confirm no aspirin allergy",
+    "ECG findings not recorded",
+    "Nausea asked about but patient did not answer",
+    "Only triage vitals available; repeat BP, pulse, temperature not recorded by clinician",
     "Current medicines not asked in recording",
-    "Specific working diagnosis not stated; clarify suspected diagnosis",
-    "Triage BP 152/94 and pulse 104 not commented on; repeat vitals and temperature not recorded",
-    "Other cardiac risk factors (hypertension, diabetes, cholesterol) and nausea not documented"
+    "Smoking history details (amount, duration) not discussed"
   ],
   "language_detected": "en"
 }

@@ -1,26 +1,26 @@
 {
-  "complaint": "Follow-up of burning on passing urine and urinary frequency, partially improved on ciprofloxacin.",
-  "history": "29-year-old woman on day 3 of ciprofloxacin 500 mg twice daily. She reports the burning on passing urine is \"a bit better, but still there\" and she is still passing urine frequently. She denies back pain and reports feeling warm last night. Urine culture grew E. coli resistant to ciprofloxacin.",
-  "examination": "Triage readings: BP 110/70, pulse 88, temperature 37.4 °C, weight 61 kg. No physical examination findings were mentioned in the recording.",
-  "assessment": "Not stated by clinician.",
-  "plan": "Stop ciprofloxacin because the urine culture grew E. coli resistant to it. Start nitrofurantoin 100 mg twice daily for five days. Patient advised to drink plenty of water. She should return immediately if she develops back pain, fever or vomiting, and return in one week if not fully better.",
+  "complaint": "Follow-up of burning on passing urine and urinary frequency, currently on day 3 of ciprofloxacin.",
+  "history": "29-year-old woman on ciprofloxacin 500 mg twice daily, now day 3. She reports that the burning on passing urine is a bit better but still present, and she is still passing urine many times. She felt warm last night. She denies back pain. Urine culture has grown E. coli resistant to ciprofloxacin.",
+  "examination": "Triage readings: BP 110/70, pulse 88, temperature 37.4 °C, weight 61 kg. No examination findings were stated in the recording.",
+  "assessment": "Clinician stated that the urine culture grew E. coli resistant to ciprofloxacin, so the antibiotic needs to be changed. No formal diagnosis was named.",
+  "plan": "Stop ciprofloxacin. Start nitrofurantoin 100 mg twice daily for five days. Drink plenty of water. Return immediately if back pain, fever or vomiting develop. Review in one week if not fully better.",
   "orders": [
     {
       "kind": "prescription",
-      "detail": "Nitrofurantoin 100 mg twice daily for 5 days (replaces ciprofloxacin, which is stopped)"
+      "detail": "Nitrofurantoin 100 mg twice daily for 5 days"
     },
     {
       "kind": "follow_up",
-      "detail": "Review in one week if symptoms not fully resolved; return sooner if back pain, fever or vomiting"
+      "detail": "Review in 1 week if not fully better; return immediately if back pain, fever or vomiting"
     }
   ],
   "gaps": [
-    "Assessment or diagnosis not stated by clinician",
-    "No physical examination findings recorded (for example renal angle or suprapubic tenderness)",
-    "Pregnancy status not asked; relevant to nitrofurantoin use",
+    "Allergies not asked in recording; context lists none. Confirm before nitrofurantoin",
+    "Pregnancy status not asked",
+    "Formal diagnosis not stated by clinician (e.g. type of urinary infection)",
+    "No examination findings recorded (e.g. abdominal or loin tenderness)",
     "Patient did not answer about vomiting",
-    "Allergies not asked in recording; patient context lists none",
-    "Culture sensitivity to nitrofurantoin not confirmed in recording"
+    "Duration of urinary symptoms not stated"
   ],
   "language_detected": "en"
 }

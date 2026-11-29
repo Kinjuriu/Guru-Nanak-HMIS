@@ -25,6 +25,11 @@ from faster_whisper import WhisperModel
 
 PORT = 8001
 MODEL_SIZE = "small"
+# Clinical words Whisper tends to mishear (for example "CT head" as "city head").
+INITIAL_PROMPT = (
+    "CT head, blood pressure, BP, pulse, hypertension, amlodipine, paracetamol, "
+    "Medical ward, Maternity ward."
+)
 
 log = logging.getLogger("transcribe")
 model = None
@@ -43,7 +48,7 @@ app = FastAPI(lifespan=lifespan)
 
 
 def _transcribe(path):
-    segments, info = model.transcribe(path, vad_filter=True)
+    segments, info = model.transcribe(path, vad_filter=True, initial_prompt=INITIAL_PROMPT)
     text = " ".join(s.text.strip() for s in segments).strip()
     return {"text": text, "language": info.language, "seconds": round(info.duration, 2)}
 

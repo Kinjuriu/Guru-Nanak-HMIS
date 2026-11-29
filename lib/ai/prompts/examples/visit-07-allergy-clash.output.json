@@ -1,9 +1,9 @@
 {
   "complaint": "Painful throat for four days with difficulty swallowing.",
-  "history": "41-year-old man with a sore throat for four days and difficulty swallowing. No cough. Runny nose was asked about but not answered. Known penicillin allergy per patient record. No current medicines or chronic conditions recorded.",
-  "examination": "Triage readings: temperature 38.2°C, pulse 96, BP 128/82. Clinician confirmed temperature 38.2. Tonsils swollen with white patches. Tender neck glands.",
-  "assessment": "Bacterial tonsillitis, as stated by clinician.",
-  "plan": "Amoxicillin 500 mg three times a day for ten days. Paracetamol for pain. Warm fluids advised. Return if unable to swallow water or not improved in three days.",
+  "history": "41-year-old man with a sore throat for four days and difficulty swallowing. No cough. Runny nose was asked about, but no answer was recorded. No current medicines or known conditions in the patient record. Penicillin allergy is recorded in the patient context.",
+  "examination": "Triage readings: temperature 38.2°C, pulse 96, BP 128/82. The clinician also stated the temperature as 38.2. Tonsils are swollen with white patches. Neck glands are tender.",
+  "assessment": "Bacterial tonsillitis, as stated by the clinician.",
+  "plan": "Amoxicillin 500 mg three times a day for ten days. Paracetamol for pain. Advised warm fluids. Return if unable to swallow water or if not better in three days.",
   "orders": [
     {
       "kind": "prescription",
@@ -15,15 +15,15 @@
     },
     {
       "kind": "follow_up",
-      "detail": "Return if unable to swallow water or not better in 3 days"
+      "detail": "Return if unable to swallow water or not improved in 3 days"
     }
   ],
   "gaps": [
-    "Allergy clash: amoxicillin prescribed but patient has a recorded penicillin allergy (amoxicillin is a penicillin). Review before approving.",
-    "Allergies not asked about during the consultation.",
-    "Paracetamol dose and frequency not stated.",
-    "Runny nose asked about but patient's answer not recorded.",
-    "Respiratory rate and oxygen saturation not mentioned in recording."
+    "Allergy clash: amoxicillin prescribed, but the patient has a recorded penicillin allergy (same drug family)",
+    "Allergies were not asked about during the consultation",
+    "Paracetamol dose and frequency not stated",
+    "Respiratory rate and oxygen saturation not recorded",
+    "Answer about runny nose not recorded"
   ],
   "language_detected": "mixed"
 }
