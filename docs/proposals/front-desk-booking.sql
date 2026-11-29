@@ -1,4 +1,6 @@
--- Proposal from the app track (Charles) for the data track (Stephane). NOT APPLIED.
+-- Proposal from the app track (Charles) for the data track (Stephane).
+-- Applied as supabase/migrations/005_front_desk_booking.sql without staff_display_names
+-- (names come from the staff_directory view). Kept for the record.
 -- Why: on the live project the front desk role cannot read `shifts` (0 rows) or
 -- `staff` (own row only), so the F1 booking panel cannot list doctors or free
 -- slots, and screens cannot show a doctor's or decider's name. These two
